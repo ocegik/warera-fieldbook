@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 500" fill="none" stroke="#e6dfcd" stroke-opacity=".115" stroke-width=".8">
+  <defs>
+    <path id="curve" d="M-180 80 Q-15 228 140 152 T362 187 C425 256 532 142 630 208 S726 227 818 181 S961 208 994 104 Q1036 15 1168 60 C1220 74 1214 132 1294 198 S1382 180 1418 315 S1532 416 1700 350"/>
+    <g id="ridges">
+      <use xlink:href="#curve"/><use xlink:href="#curve" transform="translate(1 9) scale(.996 1.01)"/>
+      <use xlink:href="#curve" transform="translate(5 19) scale(.991 1.022)"/><use xlink:href="#curve" transform="translate(10 28) scale(.985 1.035)"/>
+      <use xlink:href="#curve" transform="translate(17 37) scale(.979 1.047)"/>
+    </g>
+    <g id="slope">
+      <use xlink:href="#ridges"/><use xlink:href="#ridges" transform="translate(22 47) scale(.973 1.06)"/>
+      <use xlink:href="#ridges" transform="translate(45 99) scale(.944 1.13)"/>
+    </g>
+  </defs>
+  <g transform="rotate(-28 980 220)">
+    <use xlink:href="#slope" transform="translate(-100 -310) scale(1.15 .83)"/>
+    <use xlink:href="#slope" transform="translate(-40 -150) scale(1.06 .9)"/>
+    <use xlink:href="#slope"/>
+    <use xlink:href="#slope" transform="translate(80 171) scale(.92 1.18)"/>
+    <use xlink:href="#slope" transform="translate(180 367) scale(.82 1.35)"/>
+  </g>
+</svg>

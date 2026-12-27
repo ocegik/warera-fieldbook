@@ -1,0 +1,348 @@
+.levelPage,
+.wealthPage {
+  max-width: 1130px;
+  margin: 10px auto;
+}
+.wealthPage {
+  max-width: 920px;
+}
+#main :is(.levelPage, .wealthPage) h1 {
+  font: 700 clamp(2.65rem, 5vw, 4rem)/1.02 var(--headline);
+  text-transform: uppercase;
+  margin: 12px 0 22px;
+}
+#main .levelPage h2 {
+  font: 700 1.65rem/1.05 var(--headline);
+  text-transform: uppercase;
+  margin: 0;
+}
+.levelPage :is(.card, article) p,
+.wealthPage p {
+  color: #c2c5c8;
+  line-height: 1.55;
+  margin: 10px 0 17px;
+  font-size: 0.97rem;
+}
+.levelPage small,
+.wealthPage small {
+  font-size: 0.8rem;
+  color: #b8bbc2;
+}
+.levelPage a:not(.levelNav a, .levelTools div a) {
+  display: inline-flex;
+  color: #ffa271;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.levelNav,
+.levelColumns,
+.levelTools > div,
+.wePair,
+#engineInputs,
+.levelRanks > div {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.levelNav {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 19px;
+}
+.levelNav a,
+.levelTools div a {
+  padding: 12px;
+  border-radius: 7px;
+  background: #1b1d20;
+  border: 1px solid #36393c;
+}
+.levelNav a {
+  font: 700 1.1rem var(--headline);
+  text-transform: uppercase;
+  text-align: center;
+}
+.levelNav a[aria-current],
+.levelNav a:hover,
+.levelTools div a:hover {
+  border-color: #fb8449;
+  color: #ff925e;
+  background: #3b251d;
+}
+.levelColumns {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 19px;
+}
+.levelPage .card,
+.wealthPage .card {
+  padding: clamp(16px, 2vw, 26px);
+  margin: 0 0 18px;
+  border: 1px solid #383a3c;
+  background: #191b1d;
+  border-radius: 11px;
+}
+.levelHeader,
+.levelPlan article,
+.levelEnd,
+#engineOut div,
+.weActions,
+#weActivity {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.levelHeader .itemArt {
+  width: 57px;
+  height: 57px;
+  object-fit: contain;
+}
+.levelHeader small,
+.levelTools div small {
+  display: block;
+  color: #ff9b62;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font: 500 0.75rem var(--mono);
+  margin-bottom: 5px;
+}
+.levelHeader > b {
+  margin-left: auto;
+  font: 500 1rem var(--mono);
+  color: #82d6b3;
+  white-space: nowrap;
+}
+.levelPlan article {
+  border-top: 1px solid #ffffff19;
+  align-items: flex-start;
+  padding: 18px 0;
+}
+.levelPlan input[type="checkbox"] {
+  accent-color: #ee7847;
+  width: 19px;
+  height: 19px;
+  margin: 2px 0;
+  flex: none;
+}
+.levelPlan article label {
+  cursor: pointer;
+  color: #fff;
+  font-weight: 650;
+  font-size: 1.03rem;
+}
+.levelPlan article:has(:checked) label {
+  color: #8bdfbb;
+}
+#main .levelPlan article p {
+  font-size: 0.93rem;
+  margin: 6px 0;
+}
+.levelEnd,
+.weActions {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+#engineInputs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#engineInputs label:first-child {
+  grid-column: 1/-1;
+}
+#engineInputs label,
+.wePair label {
+  font-size: 0.86rem;
+  color: #dbdde1;
+}
+#engineInputs :is(input, select),
+.wePair input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+#rawLabel span,
+#engineRecipe {
+  text-transform: capitalize;
+}
+#engineOut {
+  padding: 14px;
+  background: #101214;
+  margin: 15px 0 10px;
+  border-radius: 7px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+#engineOut div {
+  margin-bottom: 9px;
+  color: #8cd6c0;
+  font-size: 1rem;
+}
+.engine a,
+.xpBox a {
+  margin-top: 15px;
+}
+.engine small,
+.xpBox small {
+  display: block;
+  margin: 8px 0;
+}
+.xpBox > div {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr 1fr;
+  border-bottom: 1px solid #ffffff19;
+  padding: 10px 0;
+  font-size: 0.9rem;
+}
+.xpBox b {
+  text-align: right;
+}
+.levelTools > div {
+  margin: 16px 0;
+}
+.levelTools b,
+.levelTools span {
+  display: block;
+  margin-top: 6px;
+}
+.levelTools span {
+  font-size: 0.85rem;
+  color: #bbbfc6;
+}
+.levelTools svg {
+  width: 17px;
+  height: 17px;
+}
+.levelRanks > div {
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.levelRanks span {
+  display: flex;
+  justify-content: space-between;
+  background: #101214;
+  padding: 9px;
+  font-size: 0.82rem;
+  border-radius: 5px;
+}
+.levelRanks b {
+  color: #ffc06b;
+}
+.wePair {
+  align-items: center;
+  gap: 18px;
+}
+.wePair small {
+  display: block;
+  margin-top: 5px;
+}
+#weDelta {
+  padding: 17px;
+  border-radius: 8px;
+  background: #101214;
+  overflow-wrap: anywhere;
+}
+#weDelta strong {
+  display: block;
+  font: 500 clamp(1.1rem, 2vw, 1.62rem) var(--mono);
+  margin: 5px 0;
+}
+.weActions {
+  margin-top: 20px;
+  justify-content: flex-start;
+}
+#weActivity {
+  flex-wrap: wrap;
+}
+#weActivity input {
+  flex: 1;
+  min-width: min(100%, 195px);
+}
+#weRows {
+  margin-top: 13px;
+}
+#weRows small {
+  display: block;
+  margin: 10px 0;
+}
+@media (max-width: 790px) {
+  .levelColumns,
+  .wePair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .wePair {
+    gap: 12px;
+  }
+  .levelTools > div,
+  .levelRanks > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .levelNav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .levelNav a {
+    padding: 9px 3px;
+  }
+  .levelPlan article {
+    gap: 10px;
+  }
+  .levelHeader .itemArt {
+    width: 38px;
+    height: 38px;
+  }
+}
+@media (max-width: 460px) {
+  .levelTools > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .levelRanks span {
+    padding: 6px;
+  }
+  .levelHeader {
+    gap: 8px;
+  }
+}
+#xpGuide {
+  background: #101214;
+  border-radius: 7px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+#xpGuide > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#xpGuide label {
+  font-size: 0.85rem;
+  color: #e2e2e2;
+}
+#xpGuide input {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+}
+#main #xpGuide p {
+  color: #a3dfcf;
+  font-size: 0.92rem;
+  margin: 12px 0 6px;
+}
+#xpGuide small a {
+  font-size: inherit;
+}
+.guideShortcuts {
+  display: flex;
+  gap: 8px 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+}
+.guideShortcuts a {
+  font-size: 0.88rem;
+  color: #ffab7c;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.guideShortcuts svg {
+  width: 17px;
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vercel/
+.env*
+.DS_Store
+.openai/
+previews/
+HANDOFF.md
+NEXT_CHAT.md
+*.log
+*.zip
+*.pem
+*.key
+.npmrc

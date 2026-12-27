@@ -1,0 +1,246 @@
+{
+  "source": "https://api2.warera.io/trpc/gameConfig.getGameConfig",
+  "updatedAt": "2026-12-08T11:20:36.619Z",
+  "items": {
+    "knife": {
+      "attack": [
+        21,
+        40
+      ],
+      "criticalChance": [
+        1,
+        5
+      ]
+    },
+    "gun": {
+      "attack": [
+        51,
+        60
+      ],
+      "criticalChance": [
+        6,
+        10
+      ]
+    },
+    "rifle": {
+      "attack": [
+        71,
+        90
+      ],
+      "criticalChance": [
+        11,
+        15
+      ]
+    },
+    "sniper": {
+      "attack": [
+        101,
+        130
+      ],
+      "criticalChance": [
+        16,
+        20
+      ]
+    },
+    "tank": {
+      "attack": [
+        141,
+        170
+      ],
+      "criticalChance": [
+        26,
+        35
+      ]
+    },
+    "jet": {
+      "attack": [
+        221,
+        300
+      ],
+      "criticalChance": [
+        41,
+        50
+      ]
+    },
+    "helmet1": {
+      "criticalDamages": [
+        1,
+        15
+      ]
+    },
+    "helmet2": {
+      "criticalDamages": [
+        16,
+        30
+      ]
+    },
+    "helmet3": {
+      "criticalDamages": [
+        31,
+        50
+      ]
+    },
+    "helmet4": {
+      "criticalDamages": [
+        71,
+        90
+      ]
+    },
+    "helmet5": {
+      "criticalDamages": [
+        91,
+        110
+      ]
+    },
+    "helmet6": {
+      "criticalDamages": [
+        121,
+        150
+      ]
+    },
+    "chest1": {
+      "armor": [
+        1,
+        5
+      ]
+    },
+    "chest2": {
+      "armor": [
+        6,
+        10
+      ]
+    },
+    "chest3": {
+      "armor": [
+        11,
+        15
+      ]
+    },
+    "chest4": {
+      "armor": [
+        21,
+        30
+      ]
+    },
+    "chest5": {
+      "armor": [
+        36,
+        50
+      ]
+    },
+    "chest6": {
+      "armor": [
+        56,
+        70
+      ]
+    },
+    "boots1": {
+      "dodge": [
+        1,
+        5
+      ]
+    },
+    "boots2": {
+      "dodge": [
+        6,
+        10
+      ]
+    },
+    "boots3": {
+      "dodge": [
+        11,
+        15
+      ]
+    },
+    "boots4": {
+      "dodge": [
+        21,
+        25
+      ]
+    },
+    "boots5": {
+      "dodge": [
+        31,
+        40
+      ]
+    },
+    "boots6": {
+      "dodge": [
+        51,
+        60
+      ]
+    },
+    "gloves1": {
+      "precision": [
+        1,
+        5
+      ]
+    },
+    "gloves2": {
+      "precision": [
+        6,
+        10
+      ]
+    },
+    "gloves3": {
+      "precision": [
+        11,
+        15
+      ]
+    },
+    "gloves4": {
+      "precision": [
+        21,
+        25
+      ]
+    },
+    "gloves5": {
+      "precision": [
+        31,
+        40
+      ]
+    },
+    "gloves6": {
+      "precision": [
+        51,
+        60
+      ]
+    },
+    "pants1": {
+      "armor": [
+        1,
+        5
+      ]
+    },
+    "pants2": {
+      "armor": [
+        6,
+        10
+      ]
+    },
+    "pants3": {
+      "armor": [
+        11,
+        15
+      ]
+    },
+    "pants4": {
+      "armor": [
+        21,
+        30
+      ]
+    },
+    "pants5": {
+      "armor": [
+        36,
+        50
+      ]
+    },
+    "pants6": {
+      "armor": [
+        56,
+        70
+      ]
+    }
+  }
+}

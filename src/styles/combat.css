@@ -1,0 +1,1084 @@
+#toolsNav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: none;
+  margin-right: auto;
+  position: relative;
+}
+#toolsNav a {
+  font-size: 0.85rem;
+  gap: 7px;
+  white-space: nowrap;
+  padding: 8px 11px;
+  border-radius: 5px;
+}
+#toolsNav a.selected,
+#toolsNav a:hover {
+  color: #ff925e;
+  background: #ff783021;
+}
+#toolsNav a svg {
+  color: inherit;
+  width: 16px;
+  height: 16px;
+}
+@media (min-width: 1021px) and (max-width: 1280px) {
+  #primary {
+    gap: 14px;
+  }
+  #masthead #menu {
+    margin-left: 14px;
+  }
+  #masthead #lookup {
+    margin-right: 6px;
+  }
+  #lookup kbd {
+    display: none;
+  }
+  #primary a,
+  #masthead #menu {
+    font-size: 0.87rem;
+  }
+  #masthead .wordmark {
+    font-size: 1.14rem;
+  }
+}
+body[data-section='combat'] {
+  --max: 1520px;
+  --gutter: max(3.5vw, (100vw - var(--max))/2);
+}
+body[data-section='combat'] #masthead {
+  --height: 64px;
+}
+#simLab {
+  --thin: #ffffff15;
+  --dim: #acaeb3;
+  font-variant-numeric: tabular-nums;
+}
+.simToolbar,
+.simButtons,
+.simTitle,
+.simTitle h2,
+.simSwitch,
+.simLine,
+.simOwner,
+.simCaption,
+.simScale,
+.simLink,
+.simFoot,
+.simFront,
+.simBloc a,
+.simKpis small {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.simToolbar {
+  margin: 7px 0 18px;
+  flex-wrap: wrap;
+}
+#simLab h1 {
+  font: 800 clamp(2rem, 3vw, 2.9rem) / 1 var(--headline);
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  margin: 0;
+}
+#simLab button,
+#simLab select,
+#simLab input,
+.simTitle button {
+  font-size: 0.86rem;
+  gap: 6px;
+  padding: 7px 10px;
+}
+#simLab .simButtons button {
+  padding: 10px 15px;
+}
+#simLab button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+.simKpis {
+  display: grid;
+  grid-template-columns: 1.15fr repeat(4, 1fr) 1.1fr;
+  border: 1px solid #414141;
+  background: linear-gradient(110deg, #39251d, #1e1f21 20%, #1b1c1e);
+  border-radius: 10px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.simKpis > div {
+  padding: 14px clamp(10px, 1.45vw, 26px);
+  border-left: 1px solid var(--thin);
+}
+.simKpis > div:first-child {
+  border: 0;
+  box-shadow: inset 3px 0 var(--orange);
+}
+.simKpis small,
+.simTabs small,
+.simPieces small,
+.simInset h3 {
+  font: 700 0.96rem/1.3 var(--headline);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #c2c3c6;
+}
+.simKpis small {
+  justify-content: flex-start;
+  gap: 7px;
+}
+.simKpis small svg {
+  width: 16px;
+  height: 16px;
+}
+.simKpis strong {
+  font: 500 clamp(1.25rem, 1.95vw, 1.95rem) / 1.18 var(--mono);
+  letter-spacing: -0.045em;
+  margin-top: 6px;
+  display: block;
+  overflow-wrap: anywhere;
+}
+.simKpis .heat,
+.simTabs button[aria-pressed='true'] b,
+.simLink {
+  color: #ff915c;
+}
+.simBox .gain,
+.simKpis .gain {
+  color: #76e1b0;
+}
+.simBox .loss,
+.simKpis .loss {
+  color: #ff8f8d;
+}
+.simGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.01fr 1.09fr;
+  gap: 15px;
+}
+.simBox {
+  border: 1px solid #36383b;
+  background: #191b1d;
+  border-radius: 10px;
+  min-width: 0;
+  overflow: hidden;
+}
+.simTitle {
+  min-height: 57px;
+  background: linear-gradient(0deg, #202225, #242628);
+  border-bottom: 1px solid var(--thin);
+  padding: 9px 16px;
+}
+.simTitle h2,
+#simLab .simTitle h2 {
+  font: 700 1.32rem/1.1 var(--headline);
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+  margin: 0;
+  justify-content: flex-start;
+  overflow-wrap: anywhere;
+}
+.simTitle svg {
+  color: var(--gold);
+}
+#simLab .simSwitch {
+  gap: 2px;
+  padding: 2px;
+  border-radius: 6px;
+  background: #121315;
+}
+#simLab .simSwitch button {
+  color: #bfc1c6;
+  background: transparent;
+  text-transform: uppercase;
+  border: 0;
+  font: 700 0.88rem/1 var(--headline);
+  letter-spacing: 0.04em;
+  padding: 7px 10px;
+  border-radius: 4px;
+}
+#simLab .simSwitch button:is(:hover, [aria-pressed='true']) {
+  background: #3b3f44;
+  color: #fff;
+}
+.simPieces,
+.simTabs,
+.simFields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  padding: 16px 16px 0;
+}
+#simLab .simPieces button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 2px 9px;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--rarity) 19%, transparent), transparent 73%),
+    #121417;
+  border: 1px solid color-mix(in srgb, var(--rarity) 40%, #252729);
+  box-shadow: inset 0 -2px color-mix(in srgb, var(--rarity) 77%, transparent);
+}
+#simLab .simPieces button:hover {
+  border-color: var(--rarity);
+  background-color: #202126;
+}
+.simPieces small {
+  font-size: 0.83rem;
+  color: #c6c9d2;
+}
+.simPieces .itemArt,
+.simPieces button > span {
+  width: 100%;
+  height: clamp(50px, 4.5vw, 73px);
+  object-fit: contain;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  filter: drop-shadow(0 4px 4px #0007);
+}
+.simPieces b {
+  color: var(--rarity);
+  font-size: 0.86rem;
+}
+.simPieces em {
+  font: 500 0.69rem/1.4 var(--mono);
+  color: #dedfe1;
+}
+.simInset {
+  padding: 14px 17px;
+  font-size: 0.88rem;
+}
+.simLine {
+  font-size: 0.86rem;
+  min-height: 29px;
+  color: #c4c6ca;
+}
+.simLine b,
+.simFront strong,
+.simBloc b,
+.simCaption strong {
+  font: 500 0.85rem var(--mono);
+  color: var(--ink);
+}
+.simInset h3 {
+  border-top: 1px solid var(--thin);
+  padding: 13px 0 5px;
+  margin: 10px 0 0;
+}
+#simLab .simSupply {
+  display: grid;
+  grid-template-columns: 31px 1fr 53%;
+  gap: 8px;
+  align-items: center;
+  margin: 6px 0;
+  font-size: 0.88rem;
+  color: #c3c6cb;
+}
+.simSupply .itemArt {
+  width: 31px;
+  height: 31px;
+  object-fit: contain;
+}
+#simLab select {
+  padding-right: 27px;
+}
+.simFields {
+  grid-template-columns: 1fr 1fr;
+  padding: 0;
+  margin: 14px 0 4px;
+  gap: 12px;
+}
+.simFields label,
+.simOwner label {
+  font-size: 0.8rem;
+  color: #bfc1c6;
+  min-width: 0;
+}
+.simFields input,
+#simLab .simFields input {
+  width: 100%;
+  display: block;
+  margin: 5px 0 0;
+  font-family: var(--mono);
+}
+.simOwner {
+  padding: 13px 16px 10px;
+  border-bottom: 1px solid var(--thin);
+}
+.simOwner b {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.simOwner label {
+  flex: none;
+}
+#simLab #sim-level {
+  width: 67px;
+  margin-left: 5px;
+  font-family: var(--mono);
+}
+.simRanks > div {
+  display: grid;
+  grid-template-columns: minmax(104px, 1.6fr) minmax(41px, 0.75fr) 1.15fr 30px 19px 30px;
+  gap: 5px;
+  align-items: center;
+  padding: 0 14px;
+  height: 46px;
+  border-bottom: 1px solid var(--thin);
+  font-size: 0.86rem;
+}
+.simRanks > div > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.simRanks svg {
+  width: 17px;
+  color: var(--stat);
+}
+.simRanks b,
+.simRanks strong {
+  font: 500 0.85rem var(--mono);
+  text-align: center;
+}
+.simRanks b {
+  color: var(--stat);
+  text-align: right;
+}
+#simLab .simRanks button {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 1.05rem;
+}
+.simPips {
+  margin: 0 5px;
+  display: flex;
+  gap: 2px;
+  transform: skew(-12deg);
+}
+.simPips i {
+  height: 11px;
+  background: #37393d;
+  flex: 1;
+}
+.simPips .on {
+  background: var(--stat);
+}
+#simLab details {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  font-size: 0.85rem;
+}
+#simLab summary {
+  font-weight: 550;
+  color: #ceced1;
+}
+.simLink {
+  font-weight: 600;
+  margin-top: 14px;
+  justify-content: flex-start;
+  font-size: 0.87rem;
+}
+.simLink svg {
+  width: 16px;
+}
+.simTabs {
+  gap: 6px;
+}
+#simLab .simTabs button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  background: #111315;
+  padding: 10px 2px;
+  border: 1px solid #34373b;
+}
+#simLab .simTabs button:is(:hover, [aria-pressed='true']) {
+  border-color: #f17943;
+  background: #35251f;
+}
+.simTabs b {
+  font: 500 clamp(0.84rem, 1.13vw, 1.15rem) var(--mono);
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.simTabs span,
+.simCaption small,
+.simScale span {
+  color: var(--dim);
+  font-size: 0.76rem;
+}
+.simCaption {
+  margin: 4px 0 10px;
+}
+.simHist {
+  height: 78px;
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  background: linear-gradient(transparent 96%, #ffffff0a 96%) 0 0/100% 25%;
+  border-bottom: 1px solid #ffffff24;
+}
+.simHist i {
+  flex: 1;
+  background: linear-gradient(#ffab72, #fd6935);
+  border-radius: 2px 2px 0 0;
+}
+#simChart {
+  min-height: 132px;
+}
+.simScale {
+  margin: 6px 0 14px;
+  align-items: flex-start;
+}
+.simScale span:nth-child(2) {
+  text-align: center;
+}
+.simScale span:last-child {
+  text-align: right;
+}
+.simScale b {
+  display: block;
+  font: 500 0.8rem var(--mono);
+  color: #f4f3f1;
+}
+.simBar {
+  display: flex;
+  border-radius: 3px;
+  height: 8px;
+  overflow: hidden;
+  margin-bottom: 9px;
+}
+.simDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 9px;
+  border-radius: 2px;
+}
+.simBox p,
+#simLab p {
+  color: var(--muted);
+  font-size: 0.84rem;
+  margin: 9px 0;
+  line-height: 1.5;
+}
+#simLab #simSend {
+  margin-top: 15px;
+  width: 100%;
+  min-height: 39px;
+}
+.simFoot {
+  margin: 14px 0;
+  color: var(--muted);
+  font: 500 0.73rem/1.6 var(--mono);
+}
+.simFoot button {
+  flex: none;
+}
+#simLab .simDelta {
+  border-left: 3px solid var(--gold);
+  background: #282421;
+  padding: 8px 12px;
+  margin-top: 0;
+}
+#dialog:has(#simSearch, #simSave, #simPieceForm) {
+  width: min(95vw, 580px);
+}
+#simChoices button {
+  display: grid;
+  width: 100%;
+  justify-content: start;
+  text-align: left;
+  margin: 10px 0;
+  gap: 4px;
+}
+#simChoices .itemArt {
+  margin-right: 9px;
+}
+#simChoices small {
+  white-space: normal;
+}
+#simSearch .row,
+#simChoices,
+#simPieceForm select,
+#simSaves {
+  margin: 14px 0;
+}
+#simSaves .simLine {
+  margin: 10px 0;
+}
+#simSaves .simLine span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+#simFronts {
+  margin: 18px 0;
+}
+#simRanked {
+  margin: 13px 0;
+}
+.simFront {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 0.7fr 0.75fr 0.9fr;
+  font-size: 0.93rem;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.simFront strong {
+  text-align: right;
+}
+.simFront span {
+  color: #bfc2c8;
+}
+.simFront:hover b,
+.simBloc a:hover span {
+  color: var(--gold);
+}
+.simBloc {
+  max-height: 310px;
+  overflow: auto;
+}
+.simBloc a {
+  position: relative;
+  padding: 12px 0;
+}
+.simBloc i {
+  height: 2px;
+  background: #76ceae;
+  position: absolute;
+  bottom: 0;
+}
+@media (max-width: 1200px) {
+  .simRanks > div {
+    grid-template-columns: 1fr 48px 30px 20px 30px;
+    padding: 0 10px;
+  }
+  .simPips {
+    display: none;
+  }
+  .simGrid {
+    gap: 10px;
+  }
+  .simTitle,
+  .simInset {
+    padding-inline: 10px;
+  }
+  .simPieces,
+  .simTabs {
+    padding-inline: 10px;
+  }
+  .simKpis small {
+    font-size: 0.84rem;
+  }
+  #simLab .simSwitch button {
+    padding: 7px;
+  }
+  .refreshBar:has(#toolsNav:not([hidden])) {
+    flex-wrap: wrap;
+  }
+  #toolsNav {
+    order: 5;
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 1000px) {
+  .simGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .simGrid .simBox:last-child {
+    grid-column: 1/-1;
+  }
+  .simKpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .simKpis > div:nth-child(n + 4) {
+    border-top: 1px solid var(--thin);
+  }
+  .simFront {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .simFront b {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 720px) {
+  .simGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .simKpis > div {
+    padding: 9px;
+  }
+  .simKpis strong {
+    font-size: clamp(1rem, 4.5vw, 1.3rem);
+  }
+  .simKpis small svg {
+    display: none;
+  }
+  .simToolbar {
+    margin: 0 0 12px;
+    gap: 13px;
+  }
+  #simLab .simButtons {
+    width: 100%;
+    gap: 6px;
+  }
+  #simLab .simButtons button {
+    padding: 9px 6px;
+    font-size: 0.79rem;
+    flex: auto;
+  }
+  #simLab .simButtons svg {
+    width: 15px;
+  }
+  .simFront {
+    gap: 6px;
+    font-size: 0.82rem;
+  }
+  .simFront strong {
+    font-size: 0.78rem;
+  }
+  .simFoot {
+    flex-wrap: wrap;
+  }
+  .simTitle h2,
+  #simLab .simTitle h2 {
+    font-size: 1.17rem;
+  }
+  .simTitle .accent {
+    flex: none;
+  }
+  .simBloc a {
+    flex-wrap: wrap;
+  }
+  .simPieces .itemArt {
+    height: 68px;
+  }
+  #simLab .simSwitch button {
+    padding: 8px 11px;
+  }
+  .simKpis small {
+    font-size: 0.74rem;
+    letter-spacing: 0.03em;
+  }
+}
+@media (max-width: 380px) {
+  #simLab .simButtons svg,
+  .simTitle h2 svg {
+    display: none;
+  }
+  #simLab .simSwitch button {
+    padding: 8px;
+  }
+  .simRanks > div {
+    gap: 3px;
+  }
+  .simPieces em {
+    font-size: 0.62rem;
+  }
+}
+#toolsNav {
+  padding-bottom: 0;
+}
+#simLab .simJump {
+  display: none;
+}
+#simChoices small:empty {
+  display: none;
+}
+#simSkillPlan {
+  width: 100%;
+}
+#simSearch p {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+@media (max-width: 720px) {
+  #simLab .simJump {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  #simLab .simJump button[aria-pressed='true'] {
+    background: #43261d;
+    color: #ff9f69;
+    border-color: #bf6138;
+  }
+  #simLab .simGrid[data-active='0'] .simBox:not(:nth-child(1)),
+  #simLab .simGrid[data-active='1'] .simBox:not(:nth-child(2)),
+  #simLab .simGrid[data-active='2'] .simBox:not(:nth-child(3)) {
+    display: none;
+  }
+  #simLab .simRanks button {
+    height: 36px;
+  }
+  body[data-section='world'] #intel .card table {
+    font-size: 0.8rem;
+  }
+  body[data-section='world'] #intel td,
+  body[data-section='world'] #intel th {
+    padding-inline: 5px;
+  }
+}
+.fleetKpis {
+  margin-top: 12px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.fleetKpis strong {
+  font-size: 1.29rem;
+}
+@media (max-width: 1050px) {
+  .fleetKpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 580px) {
+  .fleetKpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.simReading {
+  font: 500 0.74rem var(--mono);
+  color: #b5c2c9;
+  margin: 0 0 13px;
+}
+.simReading svg {
+  width: 15px;
+  color: #9cdaba;
+}
+.simTabs[data-count='4'] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.simTabs[data-count='4'] b {
+  font-size: clamp(0.8rem, 1vw, 1rem);
+}
+@media (max-width: 475px), (min-width: 1001px) and (max-width: 1220px) {
+  .simTabs[data-count='4'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.simBulk,
+.simUnits,
+.simRank,
+.ecoBand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.simBulk {
+  margin: 12px 14px 0;
+  font-size: 0.88rem;
+}
+#simLab .simBulk select {
+  flex: 1;
+  max-width: 68%;
+}
+#simLab .simPieces {
+  padding-top: 10px;
+}
+#simLab .simPieces .piecePrice {
+  height: auto;
+  font: 500 0.68rem/1.45 var(--mono);
+  color: #b6bcc5;
+  filter: none;
+}
+#simLab .simPieces .itemArt {
+  height: clamp(45px, 3.9vw, 61px);
+}
+#simLab .simNote,
+.simEco small,
+.simQuote small {
+  display: block;
+  color: #b7bdc2;
+  font-size: 0.77rem;
+  line-height: 1.45;
+  margin: 6px 0;
+}
+.simNote a,
+.simBudget a {
+  color: #ffa875;
+}
+.simUnits {
+  justify-content: flex-start;
+  margin: 9px 0;
+  font: 500 0.71rem var(--mono);
+}
+.simUnits span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.simUnits .itemArt {
+  width: 21px;
+  height: 21px;
+  object-fit: contain;
+}
+.simRank {
+  padding-top: 10px;
+  border-top: 1px solid var(--thin);
+  font-size: 0.79rem;
+  color: #ffbc76;
+}
+#simLab .simRank button {
+  font-size: 0.8rem;
+}
+#simLab .ecoBand {
+  margin: 0;
+  background: #21262a;
+  padding: 9px 15px;
+  font: 700 1rem var(--headline);
+  color: #89caee;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+#simLab .simRanks > div {
+  height: 40px;
+}
+.simEco {
+  font-size: 0.81rem;
+}
+.simBudget {
+  margin: 13px 13px 0;
+  border-radius: 7px;
+  padding: 13px;
+  background: #ff897708;
+  border: 1px solid #ea817442;
+  font-size: 0.85rem;
+}
+.simBudget.within {
+  background: #7bedb108;
+  border-color: #7bedb136;
+}
+.simBudget .simCaption {
+  margin: 0;
+}
+.simBudget .simBar {
+  margin: 10px 0 6px;
+  background: #33383b;
+  height: 5px;
+}
+.simBudget .simBar i {
+  background: #ff8f8d;
+}
+.simBudget.within .simBar i {
+  background: #76e1b0;
+}
+#simLab .simBudget p {
+  margin: 7px 0;
+  font-size: 0.85rem;
+  color: #dedfe1;
+  line-height: 1.45;
+}
+.simBudget small {
+  display: block;
+  color: #c1c5cc;
+  font-size: 0.76rem;
+}
+.simBudget a {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.8rem;
+}
+.simQuote,
+#rankForm {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+.simQuote input,
+#rankForm input {
+  width: 100%;
+  margin-top: 5px;
+}
+#rollMarket {
+  color: #efc490;
+  font-size: 0.89rem;
+}
+#rollTable {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(103px, 1fr));
+  max-height: 205px;
+  gap: 6px;
+  overflow: auto;
+}
+#rollTable button {
+  display: grid;
+  font-size: 0.87rem;
+  gap: 3px;
+}
+#rollTable button[aria-pressed='true'] {
+  border-color: var(--orange);
+}
+#rollTable span {
+  color: #abc6cf;
+}
+.simCompare {
+  display: block;
+  margin-bottom: 12px;
+}
+@media (max-width: 380px) {
+  #simLab .simPieces .piecePrice {
+    font-size: 0.61rem;
+  }
+  #simLab .simPieces {
+    gap: 5px;
+    padding-inline: 7px;
+  }
+}
+
+.simActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.simBudget .simActions a {
+  margin: 0;
+}
+#simLab #simCap {
+  color: #ffad7d;
+  border-color: #995733;
+  font-size: 0.8rem;
+}
+#workPlan button {
+  display: block;
+  margin-top: 14px;
+}
+#workOutput {
+  color: #9ce4c5;
+  font-weight: 600;
+}
+#simLab #simWork {
+  margin-top: 6px;
+}
+#simLab .simNote a {
+  display: inline;
+}
+#warRanks button {
+  display: grid;
+  width: 100%;
+  gap: 7px;
+  justify-items: start;
+  text-align: left;
+  white-space: normal;
+  margin: 10px 0;
+}
+#warRanks small {
+  color: #c9cace;
+  line-height: 1.5;
+}
+#warRanks strong {
+  font-size: 0.8rem;
+  color: #97e5cb;
+}
+#simLab #simRanksPlan {
+  padding: 6px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+@media (max-width: 360px) {
+  #simLab .simOwner {
+    padding-inline: 9px;
+    gap: 5px;
+  }
+}
+.simFields.simFunding {
+  margin: 0;
+  padding: 10px 14px 13px;
+  border-bottom: 1px solid var(--thin);
+  background: #151719;
+}
+#simLab .simBulk {
+  flex-wrap: nowrap;
+  gap: 7px;
+}
+#simLab .simBulk select {
+  min-width: 0;
+  width: 0;
+}
+#simLab .simBulk label {
+  white-space: nowrap;
+}
+#simLab .simBulk button {
+  color: #ffac80;
+}
+#dialog:has(#setRows) {
+  width: min(94vw, 540px);
+}
+#setRows button {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 6px 12px;
+  text-align: left;
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0;
+  white-space: normal;
+}
+#setRows span {
+  display: grid;
+  gap: 2px;
+}
+#setRows span + span {
+  text-align: right;
+}
+#setRows b {
+  color: var(--rarity);
+}
+#setRows strong {
+  color: #9ee1cb;
+  font: 500 0.93rem var(--mono);
+}
+#setRows em {
+  grid-column: 2/-1;
+  font: 500 0.78rem var(--display);
+  color: #fbb783;
+}
+#setRows small {
+  font-size: 0.78rem;
+  color: #bec4c9;
+}
+@media (max-width: 460px) {
+  #setRows button {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    font-size: 0.85rem;
+    padding: 9px;
+  }
+  #setRows em {
+    grid-column: 1/-1;
+  }
+  #setRows img {
+    display: none;
+  }
+  #setRows strong {
+    font-size: 0.8rem;
+  }
+  #simLab .simBulk {
+    margin-inline: 8px;
+  }
+}

@@ -1,0 +1,390 @@
+/* Keep illustrations clear of text and controls on the reference pages. */
+@media (min-width: 960px) {
+  #toolkit {
+    --illustration: url('/items/hammer.png');
+  }
+  .intelPage {
+    --illustration: url('/items/tank.png');
+  }
+  .rqHero {
+    --illustration: url('/items/case1.png');
+  }
+  #toolkit,
+  .intelPage,
+  .rqHero {
+    position: relative;
+    isolation: isolate;
+  }
+  #toolkit::before,
+  .intelPage::before,
+  .rqHero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 40%;
+    height: clamp(190px, 16vw, 222px);
+    right: 0;
+    top: -18px;
+    background:
+      var(--illustration) 72% 50% / auto 91% no-repeat,
+      radial-gradient(ellipse closest-side at 67% 55%, #e4925021, transparent),
+      url('/contours.svg') 60% 50% / auto 155% no-repeat;
+    mask-image: radial-gradient(ellipse 52% 66% at 58% 50%, black 52%, transparent);
+    pointer-events: none;
+  }
+  #rqSearch {
+    max-width: min(69%, 760px);
+  }
+  #toolkit .heading p,
+  .intelPage .heading p {
+    max-width: min(64%, 60ch);
+  }
+}
+#main #toolkit .lab > h3:first-child {
+  margin-top: 0;
+}
+#main .library {
+  max-width: var(--max);
+}
+.chapterGrid.grid {
+  gap: clamp(18px, 2vw, 32px);
+}
+.chapterGrid.grid .cover {
+  aspect-ratio: 2.48;
+}
+.chapterGrid.grid .chapterBody {
+  padding: clamp(18px, 1.7vw, 26px);
+}
+.chapterGrid.grid .chapterBody p {
+  color: #bdc0c4;
+  font-size: 0.99rem;
+  line-height: 1.55;
+  margin-top: 9px;
+}
+#handbook .grid .chapter h3 {
+  margin-top: 15px;
+}
+.subjects {
+  margin-block: clamp(14px, 1.5vw, 28px) clamp(24px, 2.4vw, 40px);
+}
+.supplyCover {
+  background:
+    url('/contours.svg') center / cover,
+    radial-gradient(ellipse at 65% 100%, #cb7739, transparent 75%),
+    #39251b;
+}
+.supplyCover img {
+  position: absolute;
+  height: 86%;
+  width: 47%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 7px #0006);
+  left: 18%;
+  top: 12%;
+}
+.supplyCover img:last-child {
+  left: 42%;
+  top: 4%;
+}
+.newGuide {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #151311e6;
+  border: 1px solid #ff99503d;
+  border-radius: 5px;
+  padding: 6px 10px;
+  z-index: 1;
+}
+.list .newGuide {
+  display: none;
+}
+
+/* Reading view */
+.reader {
+  max-width: 1130px;
+}
+.reader .lead {
+  color: #c9cacc;
+  max-width: 76ch;
+}
+.reader .lead a,
+#guideText a:not(.btn) {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-color: #ff793c66;
+}
+.reader .lead a:hover,
+#guideText a:not(.btn):hover {
+  text-decoration-color: currentColor;
+}
+.readerShortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.readerShortcuts button {
+  background: transparent;
+  color: var(--ink);
+  padding: 10px 14px;
+  gap: 9px;
+}
+.readerShortcuts svg,
+#supplyPlan h3 svg {
+  color: var(--gold);
+}
+.readerShortcuts button:hover {
+  border-color: var(--gold);
+}
+#screenTour,
+#screenHelp {
+  background: linear-gradient(125deg, #1e2023, #17191b 80%);
+  border-color: #ffffff24;
+}
+#screenTour {
+  margin-block: clamp(26px, 2.8vw, 44px) 22px;
+}
+#gameCheck {
+  margin-bottom: clamp(38px, 4.5vw, 78px);
+}
+.stepList button,
+#outline button {
+  color: #c3c5c8;
+}
+.stepList button:hover {
+  background: #ffffff0a;
+}
+.stepList button b {
+  background: #33363a;
+  color: #e4e4e2;
+}
+.stepList button[aria-pressed='true'] {
+  background: #ff732318;
+  border-color: #ff782863;
+}
+.stepList button[aria-pressed='true'] b {
+  background: var(--orange);
+}
+#outline button:hover {
+  color: var(--gold);
+}
+#guideText h2 {
+  margin: 1.9em 0 0.65em;
+}
+#guideText .writtenHead + h2 {
+  margin-top: 1em;
+}
+#guideText p,
+#guideText li {
+  line-height: 1.75;
+}
+#guideText p {
+  margin: 0 0 1.1em;
+}
+#guideText li + li {
+  margin-top: 0.75em;
+}
+@media (min-width: 801px) {
+  #main .reader h1 {
+    margin: 18px 0 22px;
+    font: 800 clamp(3.3rem, 5.1vw, 4.9rem) / 1 var(--headline);
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .readerTop {
+    margin-bottom: 36px;
+  }
+  #screenTour,
+  #gameCheck {
+    padding: clamp(24px, 2.35vw, 36px);
+  }
+  .tourHeading {
+    margin-bottom: 24px;
+  }
+  .tourHeading button {
+    padding: 10px;
+  }
+  .tourContent {
+    gap: clamp(24px, 3vw, 46px);
+  }
+  .stepList {
+    gap: 9px;
+  }
+}
+@media (min-width: 951px) {
+  .readerBody {
+    gap: clamp(42px, 5.4vw, 90px);
+  }
+  .contents {
+    padding-left: 24px;
+    border-left: 1px solid var(--line);
+    top: 105px;
+  }
+  #outline button {
+    padding: 9px 0;
+    line-height: 1.45;
+  }
+}
+@media (max-width: 500px) {
+  .readerShortcuts button {
+    font-size: 0.83rem;
+    gap: 6px;
+    padding: 10px 8px;
+  }
+  .readerShortcuts svg {
+    width: 16px;
+  }
+  #main .reader h1 {
+    line-height: 1.1;
+    font-size: 2.18rem;
+    text-wrap: balance;
+  }
+  .reader .lead {
+    font-size: 1.03rem;
+  }
+  #guideText h2 {
+    margin-top: 1.6em;
+  }
+  #guideText p,
+  #guideText li {
+    font-size: 1rem;
+    line-height: 1.68;
+  }
+}
+
+/* Inventory to production targets */
+#supplyPlan {
+  scroll-margin-top: 100px;
+  padding: clamp(18px, 2.3vw, 36px);
+  margin: 30px 0;
+  border-radius: 12px;
+  border: 1px solid #ffffff24;
+  background: linear-gradient(120deg, #202226, #17191b);
+  display: grid;
+  gap: 19px;
+}
+#supplyPlan h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 630 1.38rem/1.25 var(--display);
+  letter-spacing: -0.03em;
+}
+#supplyPlan label {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  font: 500 0.94rem/1.4 var(--display);
+}
+#supplyPlan :is(input, select) {
+  width: 100%;
+  font-size: 1rem;
+}
+.stockFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+#supplyPlan output,
+#supplyPlan output > span {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+#supplyPlan output {
+  flex-wrap: wrap;
+  background: #0f1012;
+  border-left: 3px solid var(--orange);
+  padding: 20px;
+  border-radius: 5px;
+  justify-content: space-around;
+  line-height: 1.3;
+}
+#supplyPlan small {
+  display: block;
+  font-size: 0.87rem;
+  color: #bfc1c6;
+  line-height: 1.55;
+}
+#supplyPlan output .itemArt {
+  width: 46px;
+  height: 46px;
+  margin: 0;
+}
+#supplyPlan output [aria-hidden] {
+  color: var(--gold);
+}
+@media (max-width: 625px) {
+  #supplyPlan {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  #supplyPlan output {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+  }
+  #supplyPlan output [aria-hidden] {
+    transform: rotate(90deg);
+    margin-left: 15px;
+  }
+  .stockFields {
+    align-items: end;
+  }
+}
+@media (min-width: 780px) and (max-width: 1190px) {
+  #toolkit .tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  #toolkit .tabs a {
+    justify-content: center;
+  }
+}
+@media (min-width: 1020px) {
+  .industryReader {
+    position: relative;
+    isolation: isolate;
+  }
+  .industryReader::before {
+    position: absolute;
+    content: '';
+    pointer-events: none;
+    z-index: -1;
+    top: 88px;
+    right: -2%;
+    width: 30%;
+    height: 245px;
+    background:
+      url('/items/pickaxe.png') 84% 20% / 57% auto no-repeat,
+      url('/items/steel.png') 14% 82% / 57% auto no-repeat,
+      radial-gradient(ellipse closest-side, #ff7b332b, transparent),
+      url('/contours.svg') center / cover;
+    mask-image: radial-gradient(ellipse 55% 65%, black 55%, transparent 96%);
+  }
+  #main .industryReader h1,
+  .industryReader .lead {
+    max-width: 72%;
+  }
+}
+@media (max-width: 380px) {
+  #supplyPlan {
+    padding: 13px;
+  }
+  #supplyPlan select {
+    font-size: 0.9rem;
+  }
+  .trainingHeading h2 small {
+    padding-right: 8px;
+    font-size: 0.78rem;
+  }
+  #main .trainingHeading h2 {
+    font-size: 1.68rem;
+    gap: 9px;
+  }
+}

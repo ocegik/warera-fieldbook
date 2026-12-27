@@ -1,0 +1,199 @@
+.desks {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #131616;
+  margin-bottom: 18px;
+}
+.desks a,
+.deskLinks a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #b7c0bc;
+  border-radius: 4px;
+}
+.desks .lucide {
+  width: 17px;
+  height: 17px;
+}
+.desks a:hover,
+.deskLinks a:hover {
+  color: white;
+  background: #222826;
+}
+.desks a[aria-current] {
+  color: var(--acc);
+  background: #262f20;
+}
+.deskTools,
+.deskLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+}
+.deskTools {
+  justify-content: space-between;
+}
+.deskTools select {
+  max-width: 100%;
+}
+.deskLinks a {
+  padding: 0 10px;
+  color: var(--acc);
+  font-size: 0.89rem;
+}
+.desk .dual {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 15px;
+  align-items: start;
+}
+.desk .dual > div {
+  min-width: 0;
+}
+#unitDetails .card,
+#directory .card {
+  margin-top: 16px;
+}
+.desk label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 12px 0;
+}
+.desk :is(input, textarea, select) {
+  width: 100%;
+  min-height: 44px;
+}
+.desk label :is(input, textarea, select) {
+  display: block;
+  margin-top: 5px;
+}
+.desk textarea {
+  resize: vertical;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid #3e4443;
+  border-radius: 5px;
+  padding: 12px;
+  font: 1rem/1.6 var(--display);
+}
+.desk textarea:focus {
+  outline: 2px solid var(--acc);
+}
+.desk #deskCountry {
+  width: auto;
+}
+.desk button {
+  min-height: 44px;
+}
+#unitForm button {
+  flex: none;
+}
+#unitMatches button {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  margin-top: 5px;
+}
+#storyPreview {
+  margin: 14px 0;
+}
+.desk :is(td, th) {
+  padding: 11px 8px;
+}
+.desk .cardtitle {
+  flex-wrap: wrap;
+}
+.desk h4 {
+  color: #dce4dc;
+  margin-bottom: 5px;
+}
+.desk p a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 1150px) {
+  .desks a {
+    font-size: 0.87rem;
+    gap: 6px;
+  }
+}
+@media (max-width: 800px) {
+  .desks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 13px;
+  }
+  .desk .dual {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .deskLinks {
+    gap: 2px 9px;
+  }
+  .deskLinks a {
+    padding: 0 5px;
+    font-size: 0.84rem;
+  }
+  .desk #deskCountry {
+    width: 100%;
+  }
+  .desk :is(td, th) {
+    padding: 10px 5px;
+    font-size: 0.82rem;
+  }
+}
+@media (max-width: 480px) {
+  .desks a {
+    font-size: 0.78rem;
+    gap: 4px;
+  }
+  .desks .lucide {
+    width: 14px;
+  }
+}
+@media (max-width: 370px) {
+  .desks .lucide {
+    display: none;
+  }
+  .desks a {
+    font-size: 0.76rem;
+  }
+}
+.jumpPool {
+  display: none;
+}
+.roleCard h2 {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.roleCard svg {
+  color: var(--acc);
+}
+.roleCard:hover {
+  border-color: #687b49;
+}
+@media (max-width: 800px) {
+  .jumpPool {
+    display: flex;
+    background: none;
+    border: 0;
+    align-items: center;
+    padding: 0 5px;
+    color: var(--acc);
+    font-size: 0.84rem;
+    font-weight: 500;
+  }
+  .desk .card {
+    scroll-margin-top: 70px;
+  }
+}

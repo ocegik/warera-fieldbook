@@ -1,0 +1,561 @@
+/* This route owns the viewport even when native full screen isn't available. */
+body[data-section='first-day'] {
+  min-height: 100dvh;
+}
+body[data-section='first-day'] :is(#masthead, #foot, #toast) {
+  display: none;
+}
+body[data-section='first-day'] #main {
+  padding: 0;
+}
+body[data-section='first-day'] #view {
+  max-width: none;
+}
+.firstDay {
+  --edge: max(5vw, (100vw - 1460px) / 2);
+  --pad: clamp(20px, 4vh, 50px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #0a0c10;
+  padding: var(--pad) var(--edge);
+}
+.firstDay:fullscreen {
+  overflow: auto;
+}
+.dayBackdrop,
+.dayBackdrop::before,
+.dayBackdrop::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+}
+.dayBackdrop {
+  z-index: -1;
+  overflow: hidden;
+}
+.dayBackdrop::before {
+  background: url('/screens/dec-battlefield.webp') 48% top / auto max(82%, 33vw) no-repeat;
+  filter: saturate(1.25) brightness(1.23);
+}
+.dayBackdrop::after {
+  background:
+    linear-gradient(0deg, #0a0c10 17%, transparent 69%),
+    linear-gradient(90deg, #090b10f7, #090b10bd 28%, transparent 67%),
+    linear-gradient(180deg, #090b10b5, transparent 21%);
+}
+.firstDay:not([data-scene='intro']) .dayBackdrop::before {
+  opacity: 0.26;
+  filter: blur(5px);
+}
+.firstDay:not([data-scene='intro']) .dayBackdrop {
+  background: url('/contours.svg') right bottom / auto 100% no-repeat;
+}
+.dayTop,
+.dayBrand,
+.dayTop a,
+.dayActions,
+.dayControls,
+.dayProgress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dayBrand {
+  margin-right: auto;
+  font: 800 1.65rem/1 var(--headline);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.dayBrand span {
+  margin-left: 5px;
+  padding: 4px 0 4px 18px;
+  border-left: 1px solid #ffffff54;
+  font: 500 0.78rem/1 var(--mono);
+  letter-spacing: 0.1em;
+}
+.dayTop button,
+.dayTop a,
+.dayActions button:not(.btn),
+.dayControls button:not(.btn) {
+  color: var(--ink);
+  font-weight: 600;
+  border: 1px solid #ffffff4a;
+  background: #101217ad;
+  border-radius: 7px;
+  height: 46px;
+  padding: 0 18px;
+}
+.dayTop .dayExpand {
+  width: 46px;
+  padding: 0;
+}
+.firstDay :is(button:not(.btn), a:not(.btn)):hover {
+  background: #31343a;
+  border-color: #ffffff85;
+}
+.firstDay .btn,
+.dayActions button:not(.btn) {
+  font-size: 1.09rem;
+  height: 56px;
+  padding: 0 26px;
+  gap: 14px;
+}
+.firstDay .btn svg {
+  stroke-width: 2.5;
+  width: 22px;
+  height: 22px;
+}
+.dayStage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-inline: 2vw;
+}
+.dayIntro,
+.dayLesson,
+.dayRecap {
+  padding-block: clamp(36px, 6vh, 84px);
+  margin-block: auto;
+}
+.firstDay h1 {
+  font: 800 clamp(3.5rem, 6.4vw, 7.2rem) / 0.96 var(--headline);
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  outline: none;
+}
+.firstDay h1 em {
+  font-style: normal;
+  color: #ff762f;
+  background: linear-gradient(#ffa052 4%, #ff6829 75%, #ef5116);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.dayWelcome,
+.dayStep {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  font: 500 clamp(0.79rem, 1.1vw, 1rem) / 1.45 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #ff9c67;
+}
+.dayWelcome::before,
+.dayStep::before {
+  content: '';
+  width: 40px;
+  height: 3px;
+  background: var(--orange);
+}
+.dayIntro h1 {
+  font-size: clamp(4.5rem, min(9vw, 15vh), 10.5rem);
+  line-height: 0.9;
+  margin-left: -0.02em;
+}
+.dayIntro h1 em {
+  display: block;
+  width: fit-content;
+  font-size: 1.33em;
+}
+.dayIntro h1 + p {
+  margin: clamp(20px, 3.6vh, 42px) 0;
+  font-size: clamp(1.18rem, 1.7vw, 1.55rem);
+  line-height: 1.45;
+  color: #e1e2e3;
+  max-width: 34ch;
+  text-wrap: balance;
+}
+.dayLesson,
+.dayRecap > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6vw;
+  align-items: center;
+}
+.firstDay :is(ul, ol) {
+  display: grid;
+  margin: 30px 0 0;
+  padding: 0;
+  gap: 18px;
+  list-style: none;
+  font-size: clamp(1.2rem, 1.65vw, 1.64rem);
+  line-height: 1.4;
+}
+.firstDay li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  color: #e0e2e5;
+  text-wrap: pretty;
+}
+.firstDay li b {
+  color: white;
+}
+.dayLesson li span {
+  font: 500 0.75em/1.8 var(--mono);
+  color: #ff965c;
+}
+.firstDay li svg {
+  margin-top: 0.14em;
+  width: 1.15em;
+  height: 1.15em;
+  color: #7adba2;
+  stroke-width: 2.4;
+}
+.dayLesson li:nth-child(2) svg {
+  color: #ffa15f;
+}
+.dayLesson li:nth-child(3) svg {
+  color: #64adff;
+}
+.dayLesson figure {
+  margin: 0;
+}
+.dayRecipe {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  text-align: center;
+  font-size: clamp(0.84rem, 2.8vw, 1.35rem);
+  font-weight: 640;
+}
+.dayRecipe img {
+  display: block;
+  width: 85%;
+  margin: auto;
+  filter: drop-shadow(0 8px 12px #0008);
+}
+.dayRecipe b {
+  font: 700 1.6em var(--headline);
+  color: var(--orange);
+}
+.dayRecap li strong {
+  color: #7adba2;
+}
+.dayCrop {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px #ffffff3d,
+    0 20px 65px #0008;
+  border-radius: 10px;
+  background: #101319;
+}
+.dayCrop > div,
+.dayCrop span {
+  position: absolute;
+}
+.dayCrop img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dayCrop span {
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 3px #ff8b43,
+    0 0 0 200vmax #06080c40;
+}
+.dayLesson figcaption {
+  text-align: center;
+  position: relative;
+  margin-top: 20px;
+  font-size: clamp(1rem, 1.25vw, 1.23rem);
+  color: #d0d2d5;
+}
+.dayRecap > div {
+  margin-top: clamp(30px, 6vh, 76px);
+  align-items: start;
+}
+.dayRecap section {
+  border-top: 1px solid #fff4;
+  padding-top: 24px;
+}
+.dayRecap h2 {
+  font: 700 2.25rem/1 var(--headline);
+  text-transform: uppercase;
+  color: #7adba2;
+}
+.dayRecap section + section :is(h2, svg) {
+  color: #ff9277;
+}
+.dayControls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  border-top: 1px solid #ffffff30;
+  padding-top: var(--pad);
+}
+.dayControls > button:first-child {
+  justify-self: start;
+}
+.dayControls .btn {
+  justify-self: end;
+}
+.dayProgress {
+  gap: 0;
+}
+.dayControls .dayProgress button,
+.firstDay .dayProgress button:hover {
+  width: clamp(32px, 3.6vw, 64px);
+  padding: 0 3px;
+  border: 0;
+  background: none;
+}
+.dayProgress button:empty::before {
+  content: '';
+  width: 100%;
+  height: 5px;
+  border-radius: 2px;
+  background: #cf602f;
+}
+.dayProgress button[aria-current] svg {
+  color: var(--orange);
+}
+.dayProgress button[aria-current]::before {
+  background: #ff8742;
+  box-shadow: 0 0 12px #ff64287a;
+}
+.dayProgress button[aria-current] ~ button::before {
+  background: #414347;
+}
+.dayControls .dayProgress button:hover::before {
+  background: white;
+}
+@media (max-width: 840px) and (orientation: portrait), (max-width: 620px) {
+  .dayStage {
+    padding-inline: 0;
+  }
+  .dayLesson,
+  .dayRecap > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .dayLesson figure {
+    width: min(100%, 440px);
+    justify-self: center;
+  }
+  .dayIntro,
+  .dayLesson,
+  .dayRecap {
+    padding-block: 30px;
+  }
+  .dayRecap section {
+    padding-top: 16px;
+  }
+  .dayRecap h2 {
+    font-size: 1.8rem;
+  }
+  .firstDay :is(ul, ol) {
+    gap: 12px;
+    margin-top: 18px;
+    font-size: 1.14rem;
+  }
+  .firstDay li {
+    gap: 10px;
+  }
+  .dayLesson figcaption {
+    margin-top: 14px;
+  }
+  .dayStep {
+    margin-bottom: 12px;
+  }
+  .dayControls {
+    grid-template-columns: 1fr auto;
+    padding-top: 0;
+    gap: 0;
+    border: none;
+  }
+  .dayProgress {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  .dayControls .dayProgress button,
+  .dayControls .dayProgress button:hover {
+    flex: 1;
+    padding: 0 3px;
+  }
+}
+@media (max-width: 600px) {
+  .firstDay {
+    --pad: 16px;
+  }
+  .dayTop,
+  .dayBrand,
+  .dayTop a {
+    gap: 8px;
+  }
+  .dayBrand {
+    font-size: 1.38rem;
+  }
+  .dayBrand img {
+    width: 26px;
+  }
+  .dayBrand span {
+    display: none;
+  }
+  .dayTop a,
+  .dayControls > button:not(.btn) {
+    padding-inline: 12px;
+  }
+  .dayBackdrop::before {
+    background-size: auto 55%;
+    background-position: 53% top;
+  }
+  .dayBackdrop::after {
+    background: linear-gradient(#080a0cb0, transparent 15%, #0a0c1022 23%, #0a0c10f5 55%, #0a0c10 68%);
+  }
+  .dayIntro {
+    margin-bottom: 0;
+    padding-top: 23vh;
+  }
+  .dayWelcome {
+    letter-spacing: 0.04em;
+    font-size: clamp(0.68rem, 2.7vw, 0.84rem);
+    gap: 9px;
+    margin-bottom: 16px;
+    text-shadow: 0 1px 4px black;
+  }
+  .dayWelcome::before {
+    width: 22px;
+  }
+  .dayIntro h1 {
+    font-size: 15vw;
+  }
+  .dayIntro h1 + p {
+    font-size: 1.13rem;
+    margin: 22px 0;
+  }
+  .dayLesson h1,
+  .dayRecap h1 {
+    font-size: clamp(2.5rem, 11.5vw, 3.5rem);
+  }
+  .dayActions {
+    gap: 9px;
+  }
+  .dayActions button {
+    flex: 1;
+  }
+  .firstDay .btn,
+  .dayActions button:not(.btn) {
+    font-size: 1rem;
+    gap: 8px;
+    padding: 0 12px;
+    height: 50px;
+  }
+}
+@media (max-height: 740px) {
+  .firstDay {
+    --pad: 12px;
+  }
+  .dayIntro,
+  .dayLesson,
+  .dayRecap {
+    padding-block: 18px;
+  }
+  .dayLesson,
+  .dayRecap > div {
+    gap: 16px;
+  }
+  .dayRecap > div,
+  .firstDay :is(ul, ol) {
+    margin-top: 14px;
+  }
+  .dayRecap section {
+    padding-top: 12px;
+  }
+  .firstDay :is(ul, ol) {
+    font-size: clamp(1rem, 2.5vh, 1.14rem);
+    gap: 9px;
+  }
+  .dayLesson figcaption {
+    margin-top: 10px;
+  }
+  .dayStep {
+    margin-bottom: 9px;
+  }
+}
+@media (max-height: 740px) and (max-width: 620px) {
+  .dayLesson figure {
+    max-width: 48vh;
+  }
+  .dayIntro {
+    padding-top: 17vh;
+  }
+  .dayIntro h1 {
+    font-size: min(15vw, 10vh);
+  }
+  .dayLesson h1,
+  .dayRecap h1 {
+    font-size: clamp(2rem, 6.1vh, 2.75rem);
+    text-wrap: initial;
+  }
+}
+@media (max-height: 520px) and (min-width: 621px) {
+  .dayLesson figure {
+    width: min(100%, 80vh);
+    justify-self: center;
+  }
+  .dayLesson h1,
+  .dayRecap h1 {
+    font-size: 2.1rem;
+  }
+  .dayIntro h1 {
+    font-size: 12vh;
+  }
+  .dayWelcome,
+  .dayIntro h1 + p {
+    margin-block: 10px;
+  }
+  .dayStage {
+    padding-inline: 0;
+  }
+  .dayControls .btn,
+  .dayActions button:not(.btn),
+  .dayIntro .btn {
+    height: 46px;
+    font-size: 1rem;
+    padding-inline: 12px;
+  }
+  .dayControls .dayProgress button,
+  .firstDay .dayProgress button:hover {
+    width: 26px;
+  }
+}
+@media (max-width: 370px) {
+  .dayActions button:not(.btn) svg {
+    display: none;
+  }
+  .firstDay .btn,
+  .dayActions button:not(.btn) {
+    font-size: 0.94rem;
+    padding-inline: 7px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-scene='intro'] .dayBackdrop::before {
+    animation: dayPan 12s ease-out both;
+  }
+  @keyframes dayPan {
+    from {
+      transform: scale(1.08);
+    }
+  }
+  .dayIntro,
+  .dayLesson,
+  .dayRecap {
+    animation: dayIn 360ms ease-out both;
+  }
+  @keyframes dayIn {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}

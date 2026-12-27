@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c0e0e" />
+    <meta
+      name="description"
+      content="Explore WarEra with an interactive map tour, rookie challenges and illustrated guides. Save your player to plan builds, compare company returns and follow military unit orders."
+    />
+    <title>ocegik.warera.tools</title>
+    <link rel="icon" href="/mark.svg" />
+  </head>
+  <body>
+    <header id="masthead">
+      <a class="wordmark" href="#rookie"
+        ><img src="/mark.svg" width="33" height="33" alt="" />ocegik<span>.warera.tools</span></a
+      >
+      <nav id="primary" aria-label="Main"></nav>
+      <button id="menu" aria-label="More pages" aria-controls="sidebar" aria-expanded="false"></button>
+      <div id="sidebar"><nav aria-label="All pages"></nav></div>
+      <button id="lookup" aria-label="Search ocegik.warera.tools"></button>
+      <button id="account" aria-haspopup="dialog" aria-label="Save player"></button>
+      <a class="playGame" href="https://app.warera.io/" target="_blank" rel="noopener noreferrer"
+        >Open WarEra <i data-lucide="arrow-up-right"></i
+      ></a>
+    </header>
+    <div class="refreshBar" hidden>
+      <small id="feedStatus" class="sync partial" role="status">Checking WarEra…</small>
+      <button id="sync" class="icon" aria-label="Refresh game data" title="Refresh game data"></button>
+    </div>
+    <main id="main">
+      <section id="home" hidden></section>
+      <section id="planner" hidden></section>
+      <section id="log" hidden></section>
+      <section id="handbook" hidden></section>
+      <section id="toolkit" hidden></section>
+      <section id="view" hidden></section>
+    </main>
+    <footer id="foot">
+      <a href="#rookie"><img src="/mark.svg" alt="" width="22" height="22" /> ocegik.warera.tools</a>
+      <span>Independent community guide</span><a href="#about">About &amp; credits</a>
+    </footer>
+    <dialog id="dialog"></dialog>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

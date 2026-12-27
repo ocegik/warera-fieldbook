@@ -1,0 +1,9 @@
+.openai/
+.env*
+previews/
+tests/
+scripts/
+dist/
+node_modules/
+/*.md
+.DS_Store

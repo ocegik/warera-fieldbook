@@ -1,0 +1,1341 @@
+/* Keep the full panorama behind the cover, with the vehicle clear of the headline. */
+.welcomeBand {
+  --inset: clamp(48px, 4.5vw, 80px);
+  margin-inline: calc(-1 * var(--gutter));
+  padding: var(--inset) var(--gutter) calc(var(--inset) + 54px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--bg);
+}
+.welcomeBand:before,
+.welcomeBand:after,
+.terrainLines {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.welcomeBand:before {
+  background: url('/screens/dec-battlefield.webp') 64% top / auto max(84%, 22vw) no-repeat;
+  filter: saturate(1.25) brightness(1.23);
+  mask-image: linear-gradient(black 61%, transparent max(84%, 22vw));
+}
+.welcomeBand:after {
+  background:
+    linear-gradient(0deg, var(--bg) 0%, #101113c4 11%, transparent 42%),
+    linear-gradient(90deg, #0c0e11 0%, #0c0e11ed 18%, #0c0e11ae 37%, transparent 68%),
+    linear-gradient(180deg, #080a0f42, transparent 30%);
+}
+.terrainLines {
+  z-index: 0;
+}
+.terrainLines::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/contours.svg') left bottom / auto 105% no-repeat;
+  mask-image: linear-gradient(90deg, #0008, transparent 44%);
+}
+.welcomeCopy {
+  position: relative;
+  width: fit-content;
+  max-width: 57%;
+}
+#main .welcomeCopy h1 {
+  font: 800 clamp(4.4rem, 6.7vw, 7rem) / 0.91 var(--headline);
+  text-transform: uppercase;
+  color: #f8f6f1;
+  letter-spacing: -0.017em;
+  margin: 20px 0 24px -0.025em;
+}
+.welcomeCopy h1 span {
+  display: block;
+  width: fit-content;
+  font-size: 1.56em;
+  color: var(--orange);
+  background: linear-gradient(#ff944a, #ff6325 72%, #f2581a);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 0.91;
+}
+.welcomeCopy p {
+  max-width: 39ch;
+  text-wrap: balance;
+  line-height: 1.55;
+  font-size: clamp(1.04rem, 1.36vw, 1.28rem);
+  color: #e0e1e1;
+}
+.dispatchGuide {
+  position: absolute;
+  right: var(--gutter);
+  bottom: calc(var(--inset) + 54px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 21px 18px 100px;
+  border-radius: 10px;
+  background: linear-gradient(115deg, #33251cd9, #141519ce 75%);
+  backdrop-filter: blur(14px);
+  border: 1px solid #ffdab345;
+  box-shadow: 0 8px 30px #0003;
+  font: 620 1.14rem/1.3 var(--display);
+  letter-spacing: -0.02em;
+}
+.dispatchGuide small,
+.newGuide {
+  display: block;
+  color: #ff935e;
+  font: 500 0.72rem/1.3 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.dispatchGuide small {
+  margin-bottom: 5px;
+}
+.dispatchGuide img {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  left: -4px;
+  top: 50%;
+  translate: 0 -50%;
+  filter: drop-shadow(0 8px 8px #0008);
+}
+.dispatchGuide svg {
+  color: var(--gold);
+  margin-left: 16px;
+  width: 22px;
+  height: 22px;
+}
+.dispatchGuide:hover {
+  border-color: var(--gold);
+  color: white;
+}
+.welcomeActions,
+.welcomeActions a,
+.trainingHeading,
+.trainingHeading :is(a, span),
+.tourNav,
+.tourNav a,
+.stopCount,
+.answers,
+.recipeDemo,
+.readGrid b {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.welcomeActions {
+  gap: 16px;
+  margin-top: 32px;
+}
+.welcomeActions :is(a, button) {
+  padding: 0 21px;
+  height: 53px;
+  border-radius: 6px;
+  font: 620 1rem var(--display);
+  gap: 16px;
+}
+.welcomeActions button {
+  background: #17191ca8;
+  border: 1px solid #ffffff51;
+}
+.welcomeActions button:hover {
+  border-color: var(--gold);
+}
+.welcomeActions button svg {
+  stroke-width: 2.5;
+}
+.trainingPath {
+  position: relative;
+  margin-top: -54px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 24px);
+  padding: 0;
+}
+.trainingPath button {
+  position: relative;
+  justify-content: flex-start;
+  padding: clamp(17px, 1.45vw, 26px) clamp(12px, 1.3vw, 20px);
+  border: 1px solid #ffffff21;
+  border-radius: 10px;
+  background: radial-gradient(ellipse at 5% 0%, #ffffff0b, transparent 75%), #191b1e;
+  box-shadow: 0 9px 28px #0002;
+  gap: clamp(9px, 0.95vw, 14px);
+  text-align: left;
+  color: #f0f0ed;
+  font-size: clamp(1rem, 1.36vw, 1.25rem);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+.trainingPath button:is([aria-current='step'], :hover) {
+  background: radial-gradient(ellipse at 0% 0%, #ff70232b, transparent 90%), #201d1c;
+  border-color: #ff80499c;
+}
+.trainingPath button[aria-current='step']:after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 12%;
+  right: 12%;
+  height: 3px;
+  background: var(--orange);
+  box-shadow: 0 -3px 15px #ff75295c;
+}
+.trainingPath button svg {
+  margin-left: auto;
+  color: #8b8d90;
+  width: 16px;
+}
+.trainingPath button:is([aria-current='step'], :hover) :is(small, svg) {
+  color: var(--gold);
+}
+.trainingPath small {
+  background: transparent;
+  padding: 0;
+}
+.trainingPath small,
+.stopCount,
+#exercise > div > small,
+.accountKicker {
+  display: block;
+  font: 500 0.72rem var(--mono);
+  color: #adafb2;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+.trainingPath img,
+.drillList img,
+.recipeDemo img,
+.readGrid img {
+  width: clamp(46px, 4.9vw, 74px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 5px #0006);
+}
+.trainingBlock,
+#tasks {
+  scroll-margin-top: 96px;
+  outline: none;
+}
+.trainingBlock {
+  margin: clamp(52px, 5.2vw, 90px) 0 clamp(68px, 6vw, 100px);
+}
+.trainingHeading {
+  justify-content: space-between;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+#main .trainingHeading h2 {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.3vw, 22px);
+  font: 700 clamp(1.9rem, 3.25vw, 3.4rem) / 1 var(--headline);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+.trainingHeading h2 small {
+  color: var(--gold);
+  font: 500 0.91rem var(--mono);
+  border-right: 2px solid var(--orange);
+  padding-right: 13px;
+  line-height: 1.6;
+}
+.trainingHeading span {
+  color: #bfc1c3;
+  font-size: 0.96rem;
+}
+.trainingHeading span svg,
+.trainingHeading a,
+.tourNav a:hover {
+  color: var(--gold);
+}
+.tourGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.92fr) minmax(360px, 1fr);
+  gap: clamp(24px, 2.2vw, 40px);
+  align-items: stretch;
+}
+.tourMap {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  align-self: start;
+  border: 1px solid #464847;
+  background: #131922;
+}
+.tourMap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.tourMap button {
+  position: absolute;
+  height: clamp(28px, 2.6vw, 40px);
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #ff854e;
+  color: white;
+  background: #171719f0;
+  font: 650 1rem var(--display);
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 3px 12px #000a,
+    0 0 0 5px #ff712732;
+  transition:
+    background 0.18s,
+    box-shadow 0.18s;
+}
+.tourMap button:is(:hover, [aria-pressed='true']) {
+  background: var(--orange);
+  color: #151517;
+  box-shadow:
+    0 0 0 5px #ff682960,
+    0 0 0 10px #ff682936,
+    0 2px 7px black;
+  border-color: #ff996d;
+}
+#enlargeTour {
+  transform: none;
+  border: 1px solid #ffffff59;
+  box-shadow: none;
+  border-radius: 7px;
+  top: 11%;
+  left: 2%;
+}
+.tourCard,
+.drill,
+.readGrid a {
+  border: 1px solid #343638;
+  background: #191b1d;
+  border-radius: 12px;
+}
+.tourCard {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 1.7vw, 29px);
+  gap: 12px;
+}
+.stopCount {
+  display: flex;
+  justify-content: space-between;
+  color: var(--gold);
+}
+.stopCount div {
+  display: flex;
+  gap: 4px;
+}
+.stopCount i {
+  width: clamp(13px, 1.2vw, 22px);
+  height: 5px;
+  border-radius: 1px;
+  background: #383b3e;
+}
+.stopCount .on {
+  background: var(--orange);
+}
+.tourCard h3,
+#exercise h3 {
+  font: 650 clamp(1.48rem, 2vw, 1.94rem) / 1.18 var(--display);
+  margin: 12px 0 7px;
+  letter-spacing: -0.035em;
+}
+.tourCard p,
+#exercise p,
+.readGrid span {
+  font-size: 1rem;
+  color: #c4c6c7;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.tourFocus,
+.statusBars {
+  margin: 16px 0 6px;
+}
+.tourFocus :is(p, .credit) {
+  display: none;
+}
+.shotPreview,
+.taskHelp button.shotPreview {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2.33;
+  border: 1px solid #47494b;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  cursor: zoom-in;
+  background: #101315;
+}
+.shotPreview .focusFrame {
+  display: block;
+  transform: translateY(clamp(min(0%, calc(100cqw / 2.33 - 100%)), calc(50cqw / 2.33 - var(--center)), 0%));
+}
+.shotPreview .focusFrame img {
+  max-width: none;
+}
+.shotPreview:hover,
+.taskHelp button.shotPreview:hover {
+  border-color: var(--gold);
+}
+.taskVisual {
+  display: grid;
+  grid-template-columns: minmax(180px, 40%) 1fr;
+  gap: 18px;
+  margin-bottom: 16px;
+  align-items: start;
+}
+.taskVisual p {
+  margin: 0;
+  font-size: 0.96rem;
+}
+.shotPreview svg {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  background: #14171bd9;
+  width: 27px;
+  height: 27px;
+  padding: 5px;
+  border-radius: 4px;
+}
+.taskHelp a {
+  margin-right: 14px;
+}
+@media (max-width: 1000px) {
+  .taskVisual {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .taskHelp button.shotPreview {
+    max-width: 440px;
+  }
+}
+.statusBars {
+  display: grid;
+  gap: 9px;
+}
+.statusBars > div {
+  display: grid;
+  grid-template-columns: max-content 1fr auto;
+  gap: 4px 9px;
+  align-items: center;
+}
+.statusBars svg {
+  color: var(--bar);
+  width: 17px;
+  height: 17px;
+}
+.statusBars b {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.statusBars span {
+  grid-column: 3;
+  color: var(--bar);
+  font-size: 0.88rem;
+}
+.statusBars small {
+  grid-area: 2/3;
+  text-align: right;
+  font: 500 0.76rem var(--mono);
+  color: #d4d5d6;
+}
+.statusBars > div > div {
+  grid-area: 2/1/2/3;
+  background: #343638;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.statusBars i {
+  height: 100%;
+  display: block;
+  background: var(--bar);
+}
+.barSource {
+  font-size: 0.76rem;
+  color: #a8aaad;
+  overflow-wrap: anywhere;
+}
+.tourNav {
+  margin-top: auto;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.tourNav a {
+  font-size: 0.9rem;
+  gap: 7px;
+}
+.tourNav button {
+  height: 40px;
+  padding: 0 12px;
+}
+.tourNav button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+#tourNext,
+.advance {
+  background: #ff682917;
+  color: var(--gold);
+  border-color: #ff682972;
+}
+#tourNext:hover,
+.advance:hover {
+  background: #ff682926;
+}
+#practice,
+#tasks,
+#reading {
+  border-top: 1px solid var(--line);
+  padding-top: 36px;
+}
+.drill {
+  display: grid;
+  grid-template-columns: 24% 1fr;
+  overflow: hidden;
+}
+.drillList {
+  display: grid;
+  background: #121416;
+}
+.drillList button {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  justify-content: flex-start;
+  padding: 12px 18px;
+  text-align: left;
+  gap: 12px;
+}
+.drillList svg {
+  margin-left: auto;
+  width: 16px;
+}
+.drillList .lucide-circle-check {
+  color: #70d694;
+}
+.drillList button:is(:hover, [aria-pressed='true']) {
+  color: var(--gold);
+  background: #ff682915;
+}
+.drillList img {
+  width: 46px;
+}
+#exercise {
+  padding: clamp(18px, 2.4vw, 42px);
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(16px, 3vw, 52px);
+  align-items: center;
+}
+#exercise .statusBars {
+  margin-top: 0;
+}
+#exercise > div > small:first-child {
+  color: var(--gold);
+}
+#exercise [role='status']:not(:empty) {
+  margin: 14px 0;
+  color: #ebebe6;
+}
+.answers {
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.answers button:disabled {
+  cursor: default;
+}
+.answers [data-right='true'] {
+  opacity: 1;
+  color: #81dbad;
+  border-color: #81dbad;
+}
+.answers [data-right='false'] {
+  color: #ff986b;
+  border-color: #ff986b;
+}
+.battleDemo {
+  width: 100%;
+  max-width: 330px;
+  display: block;
+  margin: auto;
+}
+.recipeDemo {
+  justify-content: center;
+  flex-wrap: wrap;
+  font-weight: 600;
+}
+#tasks + .taskLayout {
+  margin-top: 26px;
+}
+.readGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(14px, 1.65vw, 26px);
+}
+.readGrid a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(22px, 2vw, 32px);
+  gap: 13px;
+}
+.readGrid a:hover {
+  border-color: var(--gold);
+}
+.readGrid strong {
+  font-size: 1.15rem;
+}
+.readGrid b {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 0.91rem;
+  color: var(--gold);
+}
+@media (max-width: 1100px) {
+  .tourGrid {
+    gap: 15px;
+    grid-template-columns: 1.65fr minmax(315px, 1fr);
+  }
+  .tourCard {
+    padding: 18px;
+  }
+  .tourCard h3 {
+    margin-top: 10px;
+  }
+  .tourMap {
+    align-self: start;
+  }
+  .tourCard p {
+    font-size: 0.94rem;
+  }
+  .tourNav {
+    padding-top: 12px;
+  }
+  .statusBars {
+    gap: 7px;
+    margin-top: 13px;
+  }
+  .tourCard .statusBars small {
+    font-size: 0.68rem;
+  }
+  .readGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 920px) {
+  .tourGrid {
+    grid-template-columns: 1fr;
+  }
+  .tourCard {
+    display: block;
+  }
+  #tourNotes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 30px;
+    align-items: center;
+  }
+  .tourFocus,
+  .tourCard .statusBars {
+    grid-column: 2;
+    grid-row: 1/4;
+    margin: 0;
+  }
+  .barSource {
+    grid-column: 2;
+  }
+  .tourNav {
+    margin-top: 12px;
+  }
+  .drill {
+    grid-template-columns: 1fr;
+  }
+  .drillList {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .drillList button {
+    justify-content: center;
+    padding: 13px 5px;
+  }
+  .drillList svg {
+    margin: 0;
+  }
+  .drillList img {
+    width: 36px;
+  }
+}
+@media (max-width: 720px) {
+  .trainingHeading {
+    margin-bottom: 15px;
+    gap: 8px;
+  }
+  .trainingHeading span {
+    font-size: 0.88rem;
+  }
+  .trainingBlock {
+    margin: 44px 0 56px;
+    scroll-margin-top: 80px;
+  }
+  .tourMap button {
+    height: 28px;
+    font-size: 0.88rem;
+    box-shadow: 0 0 0 3px #ff682936;
+  }
+  #tourNotes {
+    display: block;
+  }
+  .tourCard .statusBars,
+  .tourFocus {
+    margin-top: 15px;
+  }
+  .tourFocus {
+    max-width: 380px;
+    margin-inline: auto;
+  }
+  #exercise {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .drillList button {
+    flex-direction: column;
+    font-size: 0.83rem;
+    gap: 5px;
+  }
+  .drillList svg {
+    display: none;
+  }
+  .answers button {
+    padding: 9px 12px;
+  }
+  #tasks {
+    gap: 12px;
+  }
+  #tasks #resumeTasks {
+    height: 42px;
+  }
+  .readGrid {
+    grid-template-columns: 1fr;
+  }
+  .readGrid a {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 5px 16px;
+    padding: 16px;
+  }
+  .readGrid img {
+    width: 60px;
+    grid-row: span 3;
+  }
+  .readGrid span {
+    font-size: 0.93rem;
+  }
+  #enlargeTour {
+    left: 6%;
+    top: 18%;
+  }
+}
+@media (max-width: 380px) {
+  .tourMap button {
+    height: 25px;
+  }
+  .drillList button {
+    font-size: 0.76rem;
+  }
+  .tourNav {
+    gap: 6px;
+  }
+  .tourNav a {
+    font-size: 0.82rem;
+  }
+  .answers {
+    gap: 5px;
+  }
+}
+#masthead #account {
+  height: 42px;
+  border: 1px solid #505357;
+  border-radius: 7px;
+  padding: 0 14px;
+  color: var(--ink);
+  font-size: 0.91rem;
+  font-weight: 600;
+  gap: 9px;
+  background: #1b1d20;
+}
+#account .lucide-user-round-plus {
+  color: var(--gold);
+}
+#masthead #account:hover {
+  border-color: var(--orange);
+}
+#account .portrait {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+}
+.accountName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 112px;
+}
+#dialog:has(#accountPanel) {
+  width: min(94vw, 520px);
+}
+#accountPanel .accountKicker {
+  color: var(--gold);
+  margin-top: 7px;
+}
+#accountPanel h2 {
+  font: 700 2.35rem var(--headline);
+  text-transform: uppercase;
+  margin: 8px 0 22px;
+}
+.savedEntry,
+#playerMatches button,
+.savedLinks,
+.savedLinks a,
+#accountSearch > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.savedEntry,
+#playerMatches button {
+  background: #111315;
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.savedEntry a,
+#playerMatches button > span:not(.portrait) {
+  flex: 1;
+}
+#playerMatches button {
+  width: 100%;
+  margin-bottom: 6px;
+  text-align: left;
+}
+#playerMatches button b {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--gold);
+  font-size: 0.83rem;
+}
+#playerMatches button:hover {
+  border-color: var(--gold);
+}
+#accountPanel small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 400;
+}
+#accountPanel .portrait {
+  margin: 0;
+}
+.savedLinks {
+  flex-wrap: wrap;
+  margin: 10px 0 15px;
+  gap: 8px 17px;
+}
+.savedLinks a,
+.savedLinks button {
+  background: none;
+  padding: 5px 0;
+  border: none;
+  color: var(--gold);
+  font-size: 0.88rem;
+}
+.savedEntry button {
+  padding: 7px;
+  font-size: 0.81rem;
+}
+#accountSearch {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+#accountSearch label {
+  font-weight: 650;
+  font-size: 1.2rem;
+}
+#accountSearch p {
+  font-size: 0.93rem;
+  margin: 6px 0 18px;
+}
+#accountQuery {
+  flex: 1;
+}
+#playerMatches {
+  margin: 14px 0;
+}
+@media (max-width: 1160px) {
+  #masthead #account {
+    padding: 0 9px;
+  }
+  .accountName {
+    max-width: 90px;
+  }
+}
+@media (max-width: 580px) {
+  #masthead #account {
+    height: 36px;
+    width: 36px;
+    padding: 0;
+    margin-left: 5px;
+  }
+  #account .accountName,
+  #account .lucide-chevron-down {
+    display: none;
+  }
+  #dialog:has(#accountPanel) {
+    padding: 16px;
+  }
+  .savedEntry {
+    padding: 9px;
+    gap: 6px;
+  }
+  #account .portrait {
+    height: 26px;
+    width: 26px;
+  }
+}
+[data-personal]:not(:empty),
+.savedPlayerLink,
+.unitStrip,
+.fromPlayer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+[data-personal]:not(:empty) {
+  margin-top: 16px;
+}
+.savedPlayerLink {
+  background: #111416de;
+  padding: 6px 13px;
+  border-radius: 6px;
+  font-size: 0.91rem;
+  font-weight: 560;
+}
+.savedPlayerLink .portrait {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+.unitStrip,
+.fromPlayer {
+  background: #fa78330c;
+  border: 1px solid #fa78334a;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin: 12px 0 20px;
+  font-size: 0.94rem;
+}
+.fromPlayer {
+  font-size: 0.86rem;
+  color: #e7c6b5;
+}
+.savedPlayerLink svg,
+.unitStrip svg {
+  color: var(--gold);
+}
+.unitStrip span {
+  margin-left: auto;
+}
+#sidebar .playGame {
+  display: flex;
+}
+.tourMap .pinLines g {
+  stroke: #ffd3be;
+  fill: #ff905d;
+  opacity: 0.85;
+}
+.tourMap .pinLines g.active {
+  stroke: #ff793f;
+  opacity: 1;
+}
+#main .reader .article {
+  background: transparent;
+}
+#guideText {
+  scroll-margin-top: 100px;
+}
+#guideText .writtenHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 0.78rem var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+}
+#guideText h2 {
+  font-size: clamp(1.42rem, 2vw, 1.85rem);
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+#guideText h3 {
+  margin-top: 24px;
+}
+#guideText p,
+#guideText li {
+  color: #c7c9ca;
+}
+#guideText strong {
+  color: var(--ink);
+  font-weight: 660;
+}
+#guideText li::marker {
+  font: 600 1rem var(--display);
+  color: var(--gold);
+}
+#personalGuide a {
+  margin-bottom: 18px;
+  border: 1px solid var(--line);
+  padding: 12px;
+}
+.rqAnswer .shotPreview {
+  max-width: 480px;
+  margin: 16px 0;
+}
+#salutation {
+  overflow-wrap: anywhere;
+}
+.baseEstimate {
+  margin: 14px 0;
+  padding: 14px;
+  display: grid;
+  gap: 9px;
+  border: 1px solid #48494b;
+  border-radius: 8px;
+}
+.baseEstimate small {
+  color: var(--muted);
+}
+.baseEstimate > div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#war .baseEstimate label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 0.88rem;
+}
+.baseEstimate label img {
+  height: 26px;
+  width: 26px;
+}
+.baseEstimate output {
+  font-size: 0.94rem;
+  color: var(--gold);
+}
+.baseEstimate button {
+  font-size: 0.9rem;
+}
+
+#batchCompanies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+#batchCompanies button {
+  font-size: 0.86rem;
+  padding: 7px 10px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+#batchCompanies [aria-pressed='true'] {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+#batchCompanies:empty {
+  display: none;
+}
+.trainingPath button {
+  min-height: 54px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tourMap button {
+    transition: none;
+  }
+}
+@media (max-width: 580px) {
+  #main .welcomeCopy .eyebrow {
+    text-shadow: 0 1px 4px black;
+  }
+  #main .welcomeCopy p {
+    text-shadow: 0 1px 3px black;
+  }
+}
+
+@media (max-width: 1100px) {
+  .trainingPath button svg {
+    display: none;
+  }
+  .trainingPath button {
+    padding-inline: 12px;
+  }
+  .dispatchGuide {
+    font-size: 1rem;
+    gap: 6px;
+    padding-left: 79px;
+  }
+  .dispatchGuide img {
+    width: 82px;
+    height: 82px;
+    left: -4px;
+  }
+}
+@media (max-width: 920px) {
+  .welcomeCopy p {
+    max-width: 36ch;
+  }
+  .trainingPath {
+    gap: 9px;
+  }
+  .trainingPath button {
+    gap: 7px;
+    font-size: 0.95rem;
+    padding: 17px 8px;
+  }
+  .trainingPath img {
+    width: 36px;
+  }
+  .trainingPath small {
+    font-size: 0.66rem;
+  }
+  .dispatchGuide {
+    padding: 14px 15px 14px 67px;
+    font-size: 0.95rem;
+  }
+  .dispatchGuide img {
+    width: 70px;
+    height: 70px;
+  }
+  .dispatchGuide svg {
+    margin-left: 3px;
+    width: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .welcomeBand {
+    padding-block: 52px 82px;
+  }
+  .welcomeBand:before {
+    mask-image: none;
+    background-size: auto 83%;
+    background-position: 67% top;
+  }
+  .welcomeBand:after {
+    background:
+      linear-gradient(0deg, var(--bg) 18%, #101113db 36%, transparent 77%),
+      linear-gradient(90deg, #0c0e11c7, #0c0e1180 36%, transparent 90%);
+  }
+  .welcomeCopy {
+    max-width: none;
+  }
+  #main .welcomeCopy h1 {
+    font-size: clamp(3.25rem, 12.8vw, 4.8rem);
+    margin: 20px 0;
+  }
+  .welcomeCopy .eyebrow {
+    font-size: 0.69rem;
+  }
+  .welcomeCopy p {
+    font-size: 1rem;
+    max-width: 42ch;
+  }
+  .welcomeActions {
+    margin-top: 24px;
+    gap: 12px;
+  }
+  .welcomeActions :is(a, button) {
+    font-size: 0.94rem;
+    height: 47px;
+    padding: 0 15px;
+    gap: 10px;
+  }
+  .dispatchGuide {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    margin-top: 32px;
+    max-width: 388px;
+    padding-left: 75px;
+    font-size: 1.02rem;
+  }
+  .dispatchGuide img {
+    width: 78px;
+    height: 78px;
+  }
+  .dispatchGuide svg {
+    margin-left: auto;
+  }
+  .trainingPath {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .trainingPath button {
+    gap: 12px;
+    padding: 16px;
+    font-size: 1rem;
+  }
+  .trainingPath img {
+    width: 46px;
+  }
+}
+@media (max-width: 510px) {
+  .welcomeBand:before {
+    background-position: 67% top;
+    background-size: auto 65%;
+  }
+  .welcomeBand:after {
+    background:
+      linear-gradient(0deg, var(--bg) 37%, #101113b0 52%, transparent 90%),
+      linear-gradient(90deg, #0c0e11b0, transparent 85%);
+  }
+  .welcomeBand {
+    padding-block: 48px 80px;
+  }
+  .welcomeCopy h1 {
+    text-shadow: 0 3px 19px #0005;
+  }
+  .welcomeCopy h1 span {
+    text-shadow: none;
+  }
+  .welcomeActions > :is(a, button) {
+    flex: 1;
+    padding: 0 6px;
+    white-space: nowrap;
+  }
+  .trainingPath {
+    gap: 9px;
+  }
+  .trainingPath button {
+    font-size: 0.91rem;
+    padding: 15px 9px;
+    gap: 7px;
+  }
+  .trainingPath img {
+    width: 36px;
+  }
+}
+@media (max-width: 380px) {
+  .welcomeActions {
+    gap: 8px;
+  }
+  .welcomeActions :is(a, button) {
+    font-size: 0.85rem;
+    gap: 6px;
+  }
+  .trainingPath button {
+    font-size: 0.82rem;
+    padding: 14px 6px;
+    gap: 4px;
+  }
+  .trainingPath img {
+    width: 30px;
+  }
+  .dispatchGuide {
+    font-size: 0.92rem;
+    padding-left: 60px;
+  }
+  .dispatchGuide img {
+    width: 64px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .welcomeBand:before {
+    animation: battlefield 1.4s ease-out;
+  }
+  @keyframes battlefield {
+    from {
+      transform: scale(1.04);
+      opacity: 0.65;
+    }
+  }
+  .trainingPath img,
+  .dispatchGuide img,
+  .dispatchGuide svg,
+  .welcomeActions svg {
+    transition: transform 220ms ease-out;
+  }
+  .trainingPath button:hover img,
+  .dispatchGuide:hover img {
+    transform: translateY(-4px) rotate(-5deg);
+  }
+  .dispatchGuide:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .welcomeActions button:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+/* A brief scattering of sparks over the light in the panorama. */
+@media (prefers-reduced-motion: no-preference) {
+  .terrainLines::after {
+    content: '';
+    position: absolute;
+    top: 57%;
+    left: 57%;
+    width: 2px;
+    height: 3px;
+    border-radius: 50%;
+    box-shadow:
+      1vw 0 #ffd19c,
+      2.5vw 20px #ff792d,
+      0 -60px #ff691f,
+      22vw 35px 1px #ff992f,
+      31vw -82px #ffae60,
+      36vw -40px #ffb45c,
+      -7vw 62px #ff9f52,
+      -4vw -95px 1px #ff792d,
+      6vw 26px #ffcc88,
+      36vw -9px 1px #ff7d22,
+      12vw -116px 1px #ffbd6c,
+      27vw -40px #ff792d,
+      2vw -113px #ffb269,
+      8vw -30px #ff7d22,
+      -9vw -26px #ffad54;
+    filter: drop-shadow(0 0 3px #ff6d17);
+    animation: sparks 4.8s ease-out both;
+  }
+  @keyframes sparks {
+    0% {
+      opacity: 0;
+      transform: translate(0, 3vh);
+    }
+    22% {
+      opacity: 0.93;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(3vw, -21vh);
+    }
+  }
+}
