@@ -153,6 +153,53 @@
 .welcomeActions button svg {
   stroke-width: 2.5;
 }
+#main #watchGuide {
+  padding: 0;
+  margin-top: 12px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+}
+#watchGuide small {
+  font: 500 0.8rem var(--mono);
+  color: #c1c1be;
+}
+#watchGuide svg,
+#main #watchGuide:hover,
+.videoGuide a {
+  color: var(--gold);
+}
+#dialog:has(.videoGuide) {
+  width: min(960px, 96vw, 140dvh);
+  max-height: 96dvh;
+  padding: clamp(12px, 2vw, 24px);
+}
+.videoGuide h2 {
+  margin: 0 48px 16px 0;
+  line-height: 1.25;
+  font-size: clamp(1.15rem, 3vw, 1.6rem);
+}
+.videoGuide iframe {
+  clear: both;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  border: 0;
+  background: black;
+}
+.videoGuide a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 12px;
+  font-weight: 600;
+}
+.videoGuide a:hover {
+  text-decoration: underline;
+}
 .trainingPath {
   position: relative;
   margin-top: -54px;
@@ -892,6 +939,11 @@
   }
   .accountName {
     max-width: 90px;
+  }
+}
+@media (min-width: 581px) and (max-width: 1020px), (min-width: 1401px) {
+  #account .lucide-user-round-plus + .accountName {
+    max-width: none;
   }
 }
 @media (max-width: 580px) {

@@ -48,6 +48,8 @@ See [methods and reference research](API-AND-METHODS.md). The simulator has its 
 
 ## New player guide
 
+Choose **Watch video guide** on the [welcome page](https://ocegik.warera.tools/#rookie) to play [Ocegik’s beginner guide](https://youtu.be/SsVOYuOkDQY). The YouTube player loads only when opened and stops when closed.
+
 Open [Survive your first day](https://ocegik.warera.tools/#first-day) or select **First day guide** on the welcome page. The eight short steps cover country chat, hourly recovery, missions, limestone, concrete and economy skills. Select **Do’s & don’ts** to skip to the summary. Use the arrow keys or the on-screen buttons to move between steps. **Exit** returns to Start here. The expand button uses the browser’s full-screen mode when available.
 
 [Your first four companies](https://ocegik.warera.tools/#guide/29) is a seven-step walkthrough and companion to [HiThere’s article](https://app.warera.io/article/6b25f710a050ad744f9d5cc6). Choose **Written guide** to jump past the screenshots. [Plan supplies](https://ocegik.warera.tools/#guide/29/supplies) calculates missing materials and production points for a break room or company. Inventory values only last while that chapter remains open. **Check now** reads the mission calendar and shows the next resets in the browser’s time zone.

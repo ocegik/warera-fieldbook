@@ -33,7 +33,7 @@ try {
     await page.reload()
     await visible('#resumeTasks')
     assert.equal(await page.getAttribute('html', 'lang'), code)
-    for (const width of [320, 390, 768, 1024, 1280, 1440]) {
+    for (const width of [320, 390, 768, 1024, 1280, 1281, 1401, 1440, 1536]) {
       await page.setViewportSize({ width, height: 840 })
       assert.ok(
         await page.evaluate(async () => {
@@ -52,6 +52,24 @@ try {
         code + ' ' + width
       )
     }
+    assert.equal(await page.locator('iframe').count(), 0)
+    await page.setViewportSize({ width: 320, height: 680 })
+    await page.click('#watchGuide')
+    const player = await visible('dialog[open] .videoGuide iframe')
+    const src = new URL(await player.getAttribute('src'))
+    assert.equal(src.origin + src.pathname, 'https://www.youtube-nocookie.com/embed/SsVOYuOkDQY')
+    assert.equal(await page.getAttribute('.videoGuide a', 'href'), 'https://youtu.be/SsVOYuOkDQY')
+    assert.ok(await page.evaluate(() => {
+      const dialog = document.querySelector('dialog')
+      return dialog.scrollWidth <= dialog.clientWidth && dialog.getBoundingClientRect().right <= innerWidth
+    }))
+    if (code === 'tr') {
+      assert.equal(await player.getAttribute('title'), 'WarEra başlangıç rehberi')
+      await page.keyboard.press('Escape')
+    } else await page.click('#close')
+    await page.waitForSelector('iframe', { state: 'detached' })
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'watchGuide')
+    await page.setViewportSize({ width: 1440, height: 840 })
     await visit('tools/batch', '#batchStock')
     await page.fill('#batchStock', '80')
     await page.fill('#batchPoints', '70')

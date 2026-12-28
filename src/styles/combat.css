@@ -2,6 +2,7 @@
   flex-wrap: wrap;
 }
 #toolsNav {
+  flex-shrink: 0;
   max-width: 100%;
   display: flex;
   align-items: center;

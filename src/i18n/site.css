@@ -57,7 +57,12 @@ html:not([lang='en']) #main :is(h1, h2, h3, button, .btn, strong) {
     margin-left: 12px;
   }
 }
-@media (min-width: 1021px) and (max-width: 1240px) {
+@media (min-width: 1501px) {
+  html[lang='tr'] #masthead #primary {
+    gap: 22px;
+  }
+}
+@media (min-width: 1021px) and (max-width: 1400px) {
   #masthead #account {
     width: 40px;
     padding: 0;

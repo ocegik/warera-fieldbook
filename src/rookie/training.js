@@ -82,10 +82,11 @@ export const welcome = (icon) => `
       <h1>Welcome to <span>WarEra</span></h1>
       <p>Learn the map, run your first company and prepare for your first battle.</p>
       <div class="welcomeActions">
-        <a class="btn" href="#first-day">${icon('CirclePlay')} First day guide</a>
+        <a class="btn" href="#first-day">${icon('BookOpen')} First day guide</a>
         <button id="startTour" data-go="tour">Map tour ${icon('ArrowRight')}</button>
       </div>
-    <div data-personal></div>
+      <button id="watchGuide" aria-haspopup="dialog">${icon('CirclePlay')} Watch video guide <small>9:25</small></button>
+      <div data-personal></div>
     </div>
     <a class="dispatchGuide" href="#guide/29">
       <img src="/items/steel.png" alt="" width="94" height="94">
@@ -153,6 +154,23 @@ export const readings = (icon) => `<section class="trainingBlock" id="reading" t
 export function training(root, context, target) {
   const { icon, paint, notify, profile } = context
   const find = (s) => root.querySelector(s)
+  find('#watchGuide').onclick = () => {
+    context.modal(`<div class="videoGuide">
+      <h2>WarEra beginner’s guide</h2>
+      <iframe title="WarEra beginner’s guide" src="https://www.youtube-nocookie.com/embed/SsVOYuOkDQY?autoplay=1&amp;playsinline=1"
+        referrerpolicy="strict-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      <a href="https://youtu.be/SsVOYuOkDQY" target="_blank" rel="noopener noreferrer">Watch on YouTube ${icon('ArrowUpRight')}</a>
+    </div>`)
+    const video = document.querySelector('.videoGuide')
+    const dialog = video.closest('dialog')
+    // Closing a native dialog alone would leave the player running in the background.
+    const close = () => dialog.close()
+    context.signal.addEventListener('abort', close, { once: true })
+    dialog.addEventListener('close', () => {
+      context.signal.removeEventListener('abort', close)
+      video.remove()
+    }, { once: true })
+  }
   function go(id) {
     const el = find('#' + id)
     el.focus({ preventScroll: true })
