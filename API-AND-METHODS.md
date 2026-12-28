@@ -1,5 +1,17 @@
 # ocegik.warera.tools · data and algorithms
 
+## Illustrated articles and guide revisions · 28 December 2026 UTC
+
+Matched the four supplied community texts to their original game articles through article.getArticlesPaginated and user.getUserLite. See each chapter’s sources in src/guides.json. Public settings were checked with gameConfig.getGameConfig, revision 8 December. The additional checks in scripts/check-rules.mjs cover mission rewards, skill unlocks, Break Room costs and capacity, territory penalties and timers.
+
+- Chapters 35 and 36 use the captured recruitment and equipment screens. The 250-coin goal is a player strategy. DESU’s HP observations are separate from the continuous model. The game settings give no rounding order.
+- Chapter 37 uses the three roles described by Khorne. The external planner blocked automated access. The guide derives its example from skill ranks and the Fieldbook instant-loot model. It makes no claim about the third-party optimizer’s outputs.
+- Chapter 38 separates public penalty fields from questions about exactly when they apply. No assumptions about simultaneous penalties or territorial outcomes were added to Combat.
+- Chapter 39 uses the captured concrete order book. Its optional live check requests up to eight offers and starts at 22 units. The test reproduces 12 × 1.924 + 10 × 1.925 = 42.338. Chapter 40 uses the captured Silver III board, two patch notes and optional reference prices for cases.
+- Chapter 16 retains historical context and compares reference returns. At 21:41 UTC itemTrading.getPrices returned lead 0.102525431, Ammo 0.825150923, Heavy ammo 3.172838701, fish 4.146750130 and cooked fish 8.313825571, rounded here to nine decimals. The formula subtracts ingredient cost and divides by processing PP. The comparison excludes wages, fees, market depth and downtime.
+
+All screenshots are existing local game captures, with attribution in src/guide-screens.js. No game action or private data is required.
+
 ## Combat, wealth and planning · 28 December 2026
 
 Rechecked the [published GET schema](https://api2.warera.io/docs/), [game settings](https://api2.warera.io/trpc/gameConfig.getGameConfig), [prices](https://api2.warera.io/trpc/itemTrading.getPrices), [reset times](https://api2.warera.io/trpc/gameConfig.getDates), public player, gear, company, battle and official article responses. The configuration still reports 8 December at 11:20 UTC. The latest seven official posts included the [Mastery update](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441) and [staff rule on automation](https://app.warera.io/article/6b16d6d6b6d5f27038788560). The [wealth privacy change](https://warera.io/en/articles/v0-28-3-beta-mu-types-league-b10133) is why the site uses local history. No game actions or private history requests were added.

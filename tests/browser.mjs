@@ -3,6 +3,7 @@ import { initial } from '../src/seeds.js'
 import { baseOptions, solve } from '../src/solver.js'
 import { quoteMatrix } from '../src/market.js'
 import assert from 'node:assert/strict'
+import chapters from '../src/guides.json' with { type: 'json' }
 import { chromium } from 'playwright-core'
 const url = new URL(process.env.FIELDBOOK_URL || 'http://127.0.0.1:4173/')
 assert.ok(['127.0.0.1', 'localhost'].includes(url.hostname), 'Run against a local preview.')
@@ -216,10 +217,10 @@ try {
   await visible('#resumeTasks')
   await page.goto(url.href + '#guides')
   await visible('#guideQuery')
-  assert.equal(await page.locator('.chapter').count(), 34)
+  assert.equal(await page.locator('.chapter').count(), chapters.length)
   assert.equal(
     new Set(await page.locator('.chapter>a').evaluateAll((links) => links.map((a) => a.hash))).size,
-    34
+    chapters.length
   )
   // The landing page reuses the chapter state. Check completion and undo at phone size.
   assert.deepEqual(await page.locator('.pathCards a').evaluateAll((as) => as.map((a) => a.hash)), [
@@ -300,9 +301,9 @@ try {
   await visible('#books.list')
   assert.equal(await page.inputValue('#guideQuery'), 'bounties')
   await page.click('.subjects [href="#guides/Builds"]')
-  await page.waitForSelector('#guideCount:text-is("4")')
+  await page.waitForSelector('#guideCount:text-is("5")')
   await page.click('#gridChoice')
-  for (let n = 1; n <= 34; n++) {
+  for (const { n } of chapters) {
     await page.goto(url.href + '#guide/' + n)
     await visible('#fav[data-save="' + n + '"]')
     assert.equal(await page.locator('#handbook a[href*="api2.warera.io"]').count(), 0)
@@ -360,6 +361,13 @@ try {
   await page.click('#fetchCheck')
   await visible('.quoteResults')
   assert.match(await page.innerText('.quoteResults'), /4 units have no quote/)
+  await fit()
+  await page.goto(url.href + '#guide/39')
+  await visible('#fav[data-save="39"]')
+  await page.click('#fetchCheck')
+  await visible('.quoteResults')
+  assert.equal(await page.inputValue('.tradeQty'), '22')
+  assert.match(await page.innerText('.quoteResults'), /42\.3380/)
   await fit()
   console.log('Passed guide library, bookmarks, mobile walkthroughs, zoom, map tour and order controls.')
   await page.setViewportSize({ width: 1280, height: 840 })

@@ -23,6 +23,26 @@ const country = panel('india', 802, 1240)
 const tasks = panel('tasks', 796, 1060)
 const supplies = panel('20-supplies', 774, 244)
 export const steps = {
+  hireGain: panel('20-staff', 640, 380)(
+    'Compare daily profit',
+    [4, 333, 630, 39],
+    'The middle card shows the highest daily gain. Compare the wage and Potential above it before choosing.'
+  ),
+  shields: panel('20-equipment', 732, 450)(
+    'Add the two shields',
+    [244, 119, 227, 34],
+    'Only the chest and pants have shield icons here. The gloves between them show Precision.'
+  ),
+  lootRate: combat(
+    'Find Loot chance',
+    [10, 1058, 592, 101],
+    'Read the ordinary and Elite Case chances separately. The skill panel shows both below Health.'
+  ),
+  sideBonus: panel('20-defense', 748, 628)(
+    'Find the flame',
+    [254, 367, 478, 32],
+    'Look just above Defend. The flame marks the bonus for each side. The bar above shows the damage split.'
+  ),
   metals: supplies(
     'Check your iron',
     [240, 164, 206, 48],
@@ -470,7 +490,13 @@ export const tours = {
   31: ['dec-20-wealth', 52, 'wealth chart bag packed price'],
   32: ['dec-workshop', 55, 'view work inputs wages price'],
   33: ['dec-fronts', 80, 'priorities sides bounty rate timer contracts'],
-  34: ['dec-combat', 36, 'profile skills attack dodge reset']
+  34: ['dec-combat', 36, 'profile skills attack dodge reset'],
+  35: ['dec-20-staff', 45, 'hireGain wages recruit staff'],
+  36: ['dec-20-equipment', 0, 'shields dodge packed'],
+  37: ['dec-economy', 44, 'skills attack lootRate reset'],
+  38: ['dec-20-defense', 55, 'sideBonus defend priorities border'],
+  39: ['dec-concrete', 88, 'concrete price volume confirm'],
+  40: ['dec-division', 19, 'division shares weekly unitOrders']
 }
 export const walkthrough = (n) => tours[n][2].split(' ').map((key) => steps[key])
 

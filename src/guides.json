@@ -32,7 +32,8 @@
   {
     "n": 7,
     "group": "Permanent war",
-    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Official · 2026-12-05 · v0.28.6-beta (Prestige -> Mastery)](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441)\n- [Official · 2026-11-30 · v0.28.5-beta (Xmas event)](https://warera.io/en/articles/v0-28-5-beta-xmas-event-cc4e1c)\n- [Official · 2026-11-16 · v0.28.3-beta (MU types & League)](https://warera.io/en/articles/v0-28-3-beta-mu-types-league-b10133)\n- [Warera Intel builder](https://intel.warera.wiki/builder)"
+    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Official · 2026-12-05 · v0.28.6-beta (Prestige -> Mastery)](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441)\n- [Official · 2026-11-30 · v0.28.5-beta (Xmas event)](https://warera.io/en/articles/v0-28-5-beta-xmas-event-cc4e1c)\n- [Official · 2026-11-16 · v0.28.3-beta (MU types & League)](https://warera.io/en/articles/v0-28-3-beta-mu-types-league-b10133)\n- [Warera Intel builder](https://intel.warera.wiki/builder)\n- [Official · v0.28.3 · Weekly draw and promotion](https://warera.io/en/articles/v0-28-3-beta-mu-types-league-b10133)\n- [Official · Weekly player league](https://warera.io/en/articles/v0-28-2-beta-yes-beta-106093)",
+    "edition": "28 Dec 2026"
   },
   {
     "n": 8,
@@ -47,22 +48,26 @@
   {
     "n": 10,
     "group": "First steps",
-    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Official · 2026-12-07 · Announcement from Staff: Clarification about sanctions and family groups](https://app.warera.io/article/6b16d6d6b6d5f27038788560)\n- [Official · 2026-12-09 · Announcement from Staff: New support system](https://warera.io/en/articles/announcement-from-staff-new-support-system-05edfb)\n- [Official · 2026-11-22 · v0.28.4-beta (Karma & more)](https://warera.io/en/articles/v0-28-4-beta-karma-more-giveaway-590b16)\n- [Official · 2026-11-30 · v0.28.5-beta (Xmas event)](https://warera.io/en/articles/v0-28-5-beta-xmas-event-cc4e1c)\n- [War Era terms](https://warera.io/en/terms)\n- [Official · 2026-11-02 · v0.27.4](https://warera.io/en/articles/v0-27-4-new-skins-giveaway-12ec9d)"
+    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Official · 2026-12-07 · Announcement from Staff: Clarification about sanctions and family groups](https://app.warera.io/article/6b16d6d6b6d5f27038788560)\n- [Official · 2026-12-09 · Announcement from Staff: New support system](https://warera.io/en/articles/announcement-from-staff-new-support-system-05edfb)\n- [Official · 2026-11-22 · v0.28.4-beta (Karma & more)](https://warera.io/en/articles/v0-28-4-beta-karma-more-giveaway-590b16)\n- [Official · 2026-11-30 · v0.28.5-beta (Xmas event)](https://warera.io/en/articles/v0-28-5-beta-xmas-event-cc4e1c)\n- [War Era terms](https://warera.io/en/terms)\n- [Official · 2026-11-02 · v0.27.4](https://warera.io/en/articles/v0-27-4-new-skins-giveaway-12ec9d)\n- [Staff · Shared networks · 19 Dec 2026](https://app.warera.io/article/6b26d2854eb33ac599ab39bd)",
+    "edition": "28 Dec 2026"
   },
   {
     "n": 11,
     "group": "First steps",
-    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Game calendar](https://api2.warera.io/trpc/gameConfig.getDates)\n- [Official · 2026-08-29 · v0.25.5](https://warera.io/en/articles/v0-25-5-4a2c5d)\n- [Official · 2026-12-05 · v0.28.6-beta (Prestige -> Mastery)](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441)\n- [Official · 2026-11-07 · v0.28.1-beta](https://warera.io/en/articles/v0-28-1-beta-6917aa)\n- [Official · 2026-11-22 · v0.28.4-beta (Karma & more)](https://warera.io/en/articles/v0-28-4-beta-karma-more-giveaway-590b16)\n- [Official · 2026-11-16 · v0.28.3-beta (MU types & League)](https://warera.io/en/articles/v0-28-3-beta-mu-types-league-b10133)"
+    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Game calendar](https://api2.warera.io/trpc/gameConfig.getDates)\n- [Official · 2026-08-29 · v0.25.5](https://warera.io/en/articles/v0-25-5-4a2c5d)\n- [Official · 2026-12-05 · v0.28.6-beta (Prestige -> Mastery)](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441)\n- [Official · 2026-11-07 · v0.28.1-beta](https://warera.io/en/articles/v0-28-1-beta-6917aa)\n- [Official · 2026-11-22 · v0.28.4-beta (Karma & more)](https://warera.io/en/articles/v0-28-4-beta-karma-more-giveaway-590b16)\n- [Official · 2026-11-16 · v0.28.3-beta (MU types & League)](https://warera.io/en/articles/v0-28-3-beta-mu-types-league-b10133)",
+    "edition": "28 Dec 2026"
   },
   {
     "n": 12,
     "group": "First steps",
-    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Game calendar](https://api2.warera.io/trpc/gameConfig.getDates)\n- [Official · 2026-11-30 · v0.28.5-beta (Xmas event)](https://warera.io/en/articles/v0-28-5-beta-xmas-event-cc4e1c)\n- [Official · 2026-11-16 · v0.28.3-beta (MU types & League)](https://warera.io/en/articles/v0-28-3-beta-mu-types-league-b10133)\n- [Official · 2026-12-05 · v0.28.6-beta (Prestige -> Mastery)](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441)\n- [Wiki · Player Stats](https://warera.wiki/en/player-stats)"
+    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Game calendar](https://api2.warera.io/trpc/gameConfig.getDates)\n- [Official · 2026-11-30 · v0.28.5-beta (Xmas event)](https://warera.io/en/articles/v0-28-5-beta-xmas-event-cc4e1c)\n- [Official · 2026-11-16 · v0.28.3-beta (MU types & League)](https://warera.io/en/articles/v0-28-3-beta-mu-types-league-b10133)\n- [Official · 2026-12-05 · v0.28.6-beta (Prestige -> Mastery)](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441)\n- [Wiki · Player Stats](https://warera.wiki/en/player-stats)",
+    "edition": "28 Dec 2026"
   },
   {
     "n": 13,
     "group": "Builds",
-    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Official · 2026-10-25 · v0.27](https://warera.io/en/articles/v0-27-0bfe36)\n- [Official · 2026-10-29 · v0.27.3](https://warera.io/en/articles/v0-27-3-41a461)\n- [Official · 2026-12-05 · v0.28.6-beta (Prestige -> Mastery)](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441)\n- [Official · 2026-11-07 · v0.28.1-beta](https://warera.io/en/articles/v0-28-1-beta-6917aa)\n- [Warera Intel builder](https://intel.warera.wiki/builder)"
+    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Official · 2026-10-25 · v0.27](https://warera.io/en/articles/v0-27-0bfe36)\n- [Official · 2026-10-29 · v0.27.3](https://warera.io/en/articles/v0-27-3-41a461)\n- [Official · 2026-12-05 · v0.28.6-beta (Prestige -> Mastery)](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441)\n- [Official · 2026-11-07 · v0.28.1-beta](https://warera.io/en/articles/v0-28-1-beta-6917aa)\n- [Warera Intel builder](https://intel.warera.wiki/builder)",
+    "edition": "28 Dec 2026"
   },
   {
     "n": 14,
@@ -72,17 +77,20 @@
   {
     "n": 15,
     "group": "Industry",
-    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Official · 2026-10-25 · v0.27](https://warera.io/en/articles/v0-27-0bfe36)\n- [Official · 2026-11-02 · v0.27.4](https://warera.io/en/articles/v0-27-4-new-skins-giveaway-12ec9d)\n- [Official · 2026-11-03 · v0.28 (Nuking movement](https://warera.io/en/articles/v0-28-nuking-movement-perf-eb4152)\n- [Official · 2026-11-30 · v0.28.5-beta (Xmas event)](https://warera.io/en/articles/v0-28-5-beta-xmas-event-cc4e1c)\n- [Official · 2026-12-05 · v0.28.6-beta (Prestige -> Mastery)](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441)\n- [Player · 2026-12-16 · Como usar seu PP para ganhar dinheiro](https://app.warera.io/article/6b2322f7a4fa14d89aa1f1d9)"
+    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Official · 2026-10-25 · v0.27](https://warera.io/en/articles/v0-27-0bfe36)\n- [Official · 2026-11-02 · v0.27.4](https://warera.io/en/articles/v0-27-4-new-skins-giveaway-12ec9d)\n- [Official · 2026-11-03 · v0.28 (Nuking movement](https://warera.io/en/articles/v0-28-nuking-movement-perf-eb4152)\n- [Official · 2026-11-30 · v0.28.5-beta (Xmas event)](https://warera.io/en/articles/v0-28-5-beta-xmas-event-cc4e1c)\n- [Official · 2026-12-05 · v0.28.6-beta (Prestige -> Mastery)](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441)\n- [Player · 2026-12-16 · Como usar seu PP para ganhar dinheiro](https://app.warera.io/article/6b2322f7a4fa14d89aa1f1d9)",
+    "edition": "28 Dec 2026"
   },
   {
     "n": 16,
     "group": "Industry",
-    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Item prices](https://api2.warera.io/trpc/itemTrading.getPrices)\n- [Player · 2026-12-16 · Como usar seu PP para ganhar dinheiro](https://app.warera.io/article/6b2322f7a4fa14d89aa1f1d9)\n- [Economy planner](https://war-era.vercel.app/economy)\n- [SpyWarEra economy](https://spywarera.com/economy)"
+    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Item prices](https://api2.warera.io/trpc/itemTrading.getPrices)\n- [Player · 2026-12-16 · Como usar seu PP para ganhar dinheiro](https://app.warera.io/article/6b2322f7a4fa14d89aa1f1d9)\n- [Economy planner](https://war-era.vercel.app/economy)\n- [SpyWarEra economy](https://spywarera.com/economy)",
+    "edition": "28 Dec 2026"
   },
   {
     "n": 17,
     "group": "Industry",
-    "refs": "\n\n### Sources and further reading\n\n- [Official · 2026-10-25 · v0.27](https://warera.io/en/articles/v0-27-0bfe36)\n- [Official · 2026-10-27 · v0.27.1](https://warera.io/en/articles/v0-27-1-036d7a)\n- [Official · 2026-10-29 · v0.27.3](https://warera.io/en/articles/v0-27-3-41a461)\n- [Official · 2026-11-02 · v0.27.4](https://warera.io/en/articles/v0-27-4-new-skins-giveaway-12ec9d)\n- [Official · 2026-11-30 · v0.28.5-beta (Xmas event)](https://warera.io/en/articles/v0-28-5-beta-xmas-event-cc4e1c)\n- [Official · 2026-12-05 · v0.28.6-beta (Prestige -> Mastery)](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441)\n- [Official · 2026-11-16 · v0.28.3-beta (MU types & League)](https://warera.io/en/articles/v0-28-3-beta-mu-types-league-b10133)\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)"
+    "refs": "\n\n### Sources and further reading\n\n- [Official · 2026-10-25 · v0.27](https://warera.io/en/articles/v0-27-0bfe36)\n- [Official · 2026-10-27 · v0.27.1](https://warera.io/en/articles/v0-27-1-036d7a)\n- [Official · 2026-10-29 · v0.27.3](https://warera.io/en/articles/v0-27-3-41a461)\n- [Official · 2026-11-02 · v0.27.4](https://warera.io/en/articles/v0-27-4-new-skins-giveaway-12ec9d)\n- [Official · 2026-11-30 · v0.28.5-beta (Xmas event)](https://warera.io/en/articles/v0-28-5-beta-xmas-event-cc4e1c)\n- [Official · 2026-12-05 · v0.28.6-beta (Prestige -> Mastery)](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441)\n- [Official · 2026-11-16 · v0.28.3-beta (MU types & League)](https://warera.io/en/articles/v0-28-3-beta-mu-types-league-b10133)\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)",
+    "edition": "28 Dec 2026"
   },
   {
     "n": 18,
@@ -92,12 +100,14 @@
   {
     "n": 19,
     "group": "Industry",
-    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Item prices](https://api2.warera.io/trpc/itemTrading.getPrices)\n- [Wiki · Trading Market](https://warera.wiki/en/trading-market)\n- [Wiki · Equipment Market](https://warera.wiki/en/equipment-market)\n- [Official · 2025-10-22 · v0.18.0-beta](https://app.warera.io/article/68f6919a45441446926f930e)\n- [Official · 2026-03-30 · v0.24.1-beta](https://warera.io/en/articles/v0-24-1-beta-0e4f3d)\n- [Official · 2026-11-22 · v0.28.4-beta (Karma & more)](https://warera.io/en/articles/v0-28-4-beta-karma-more-giveaway-590b16)\n- [Official · 2026-11-30 · v0.28.5-beta (Xmas event)](https://warera.io/en/articles/v0-28-5-beta-xmas-event-cc4e1c)\n- [Intel market averages](https://intel.warera.wiki/market)"
+    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Item prices](https://api2.warera.io/trpc/itemTrading.getPrices)\n- [Wiki · Trading Market](https://warera.wiki/en/trading-market)\n- [Wiki · Equipment Market](https://warera.wiki/en/equipment-market)\n- [Official · 2025-10-22 · v0.18.0-beta](https://app.warera.io/article/68f6919a45441446926f930e)\n- [Official · 2026-03-30 · v0.24.1-beta](https://warera.io/en/articles/v0-24-1-beta-0e4f3d)\n- [Official · 2026-11-22 · v0.28.4-beta (Karma & more)](https://warera.io/en/articles/v0-28-4-beta-karma-more-giveaway-590b16)\n- [Official · 2026-11-30 · v0.28.5-beta (Xmas event)](https://warera.io/en/articles/v0-28-5-beta-xmas-event-cc4e1c)\n- [Intel market averages](https://intel.warera.wiki/market)",
+    "edition": "28 Dec 2026"
   },
   {
     "n": 20,
     "group": "Combat",
-    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Official · 2026-03-21 · v0.24.0-beta (UPDATED)](https://warera.io/en/articles/v0-24-0-beta-updated-b25a08)\n- [Official · 2026-03-30 · v0.24.1-beta](https://warera.io/en/articles/v0-24-1-beta-0e4f3d)\n- [RealMarijn · Fight Skills Mechanics Guide](https://warera.io/en/articles/fighting-skills-mechanics-guide-ca4d94)\n- [Official · 2026-11-07 · v0.28.1-beta](https://warera.io/en/articles/v0-28-1-beta-6917aa)\n- [Combat simulator](https://war-era.vercel.app/combat)"
+    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Official · 2026-03-21 · v0.24.0-beta (UPDATED)](https://warera.io/en/articles/v0-24-0-beta-updated-b25a08)\n- [Official · 2026-03-30 · v0.24.1-beta](https://warera.io/en/articles/v0-24-1-beta-0e4f3d)\n- [RealMarijn · Fight Skills Mechanics Guide](https://warera.io/en/articles/fighting-skills-mechanics-guide-ca4d94)\n- [Official · 2026-11-07 · v0.28.1-beta](https://warera.io/en/articles/v0-28-1-beta-6917aa)\n- [Combat simulator](https://war-era.vercel.app/combat)\n- [DESU · Armor tests and screenshots · 3 Sep 2026](https://app.warera.io/article/6a992d1a4e938e233ca18ca3)",
+    "edition": "28 Dec 2026"
   },
   {
     "n": 21,
@@ -107,12 +117,14 @@
   {
     "n": 22,
     "group": "Combat",
-    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Wiki · Battle](https://warera.wiki/en/battle)\n- [Official · 2026-11-03 · v0.28 (Nuking movement](https://warera.io/en/articles/v0-28-nuking-movement-perf-eb4152)\n- [Official · 2026-11-16 · v0.28.3-beta (MU types & League)](https://warera.io/en/articles/v0-28-3-beta-mu-types-league-b10133)\n- [Official · 2026-10-25 · v0.27](https://warera.io/en/articles/v0-27-0bfe36)\n- [Official · 2026-10-14 · little update about Civil Wars & Moderation Survey](https://warera.io/en/articles/little-update-about-civil-wars-moderation-survey-a235ff)"
+    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Wiki · Battle](https://warera.wiki/en/battle)\n- [Official · 2026-11-03 · v0.28 (Nuking movement](https://warera.io/en/articles/v0-28-nuking-movement-perf-eb4152)\n- [Official · 2026-11-16 · v0.28.3-beta (MU types & League)](https://warera.io/en/articles/v0-28-3-beta-mu-types-league-b10133)\n- [Official · 2026-10-25 · v0.27](https://warera.io/en/articles/v0-27-0bfe36)\n- [Official · 2026-10-14 · little update about Civil Wars & Moderation Survey](https://warera.io/en/articles/little-update-about-civil-wars-moderation-survey-a235ff)\n- [Official · v0.25.3 · Order numbers](https://warera.io/en/articles/v0-25-3-beta-218cdb)",
+    "edition": "28 Dec 2026"
   },
   {
     "n": 23,
     "group": "Combat",
-    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Wiki · Military Unit](https://warera.wiki/en/military-unit)\n- [Official · 2026-11-16 · v0.28.3-beta (MU types & League)](https://warera.io/en/articles/v0-28-3-beta-mu-types-league-b10133)\n- [Official · 2026-11-22 · v0.28.4-beta (Karma & more)](https://warera.io/en/articles/v0-28-4-beta-karma-more-giveaway-590b16)\n- [Official · 2026-11-09 · v0.28.2 BETA (yes beta): Weekly  dmg leagues](https://warera.io/en/articles/v0-28-2-beta-yes-beta-106093)\n- [Official · 2026-12-05 · v0.28.6-beta (Prestige -> Mastery)](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441)\n- [Official · 2026-08-19 · v0.25.4-beta (Tournament register)](https://warera.io/en/articles/v0-25-4-beta-tournament-register-fc38e0)\n- [Player · 2026-12-14 · 292 units lost league gold last week. A guide to the unit league.](https://app.warera.io/article/6b2019aecce8e4afbe626ac6)"
+    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Wiki · Military Unit](https://warera.wiki/en/military-unit)\n- [Official · 2026-11-16 · v0.28.3-beta (MU types & League)](https://warera.io/en/articles/v0-28-3-beta-mu-types-league-b10133)\n- [Official · 2026-11-22 · v0.28.4-beta (Karma & more)](https://warera.io/en/articles/v0-28-4-beta-karma-more-giveaway-590b16)\n- [Official · 2026-11-09 · v0.28.2 BETA (yes beta): Weekly  dmg leagues](https://warera.io/en/articles/v0-28-2-beta-yes-beta-106093)\n- [Official · 2026-12-05 · v0.28.6-beta (Prestige -> Mastery)](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441)\n- [Official · 2026-08-19 · v0.25.4-beta (Tournament register)](https://warera.io/en/articles/v0-25-4-beta-tournament-register-fc38e0)\n- [Player · 2026-12-14 · 292 units lost league gold last week. A guide to the unit league.](https://app.warera.io/article/6b2019aecce8e4afbe626ac6)",
+    "edition": "28 Dec 2026"
   },
   {
     "n": 24,
@@ -137,7 +149,8 @@
   {
     "n": 28,
     "group": "Reference",
-    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Game calendar](https://api2.warera.io/trpc/gameConfig.getDates)\n- [Official API documentation](https://api2.warera.io/docs/)\n- [Official · 2026-12-05 · v0.28.6-beta (Prestige -> Mastery)](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441)\n- [Official · 2026-11-30 · v0.28.5-beta (Xmas event)](https://warera.io/en/articles/v0-28-5-beta-xmas-event-cc4e1c)\n- [Official · 2026-11-16 · v0.28.3-beta (MU types & League)](https://warera.io/en/articles/v0-28-3-beta-mu-types-league-b10133)\n- [Official · 2026-11-07 · v0.28.1-beta](https://warera.io/en/articles/v0-28-1-beta-6917aa)\n- [Official · 2026-11-03 · v0.28 (Nuking movement](https://warera.io/en/articles/v0-28-nuking-movement-perf-eb4152)\n- [Official · 2026-10-25 · v0.27](https://warera.io/en/articles/v0-27-0bfe36)\n- [Player · 2026-12-16 · Fastest Way to Level 25 (New Player Guide)](https://app.warera.io/article/6b21e70cfdbe937962563126)"
+    "refs": "\n\n### Sources and further reading\n\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Game calendar](https://api2.warera.io/trpc/gameConfig.getDates)\n- [Official API documentation](https://api2.warera.io/docs/)\n- [Official · 2026-12-05 · v0.28.6-beta (Prestige -> Mastery)](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441)\n- [Official · 2026-11-30 · v0.28.5-beta (Xmas event)](https://warera.io/en/articles/v0-28-5-beta-xmas-event-cc4e1c)\n- [Official · 2026-11-16 · v0.28.3-beta (MU types & League)](https://warera.io/en/articles/v0-28-3-beta-mu-types-league-b10133)\n- [Official · 2026-11-07 · v0.28.1-beta](https://warera.io/en/articles/v0-28-1-beta-6917aa)\n- [Official · 2026-11-03 · v0.28 (Nuking movement](https://warera.io/en/articles/v0-28-nuking-movement-perf-eb4152)\n- [Official · 2026-10-25 · v0.27](https://warera.io/en/articles/v0-27-0bfe36)\n- [Player · 2026-12-16 · Fastest Way to Level 25 (New Player Guide)](https://app.warera.io/article/6b21e70cfdbe937962563126)",
+    "edition": "28 Dec 2026"
   },
   {
     "n": 29,
@@ -169,5 +182,41 @@
     "n": 34,
     "group": "Builds",
     "refs": "\n\n### Sources and further reading\n\n- [Official · v0.28.6 · Mastery](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441)\n- [War Era game settings](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [RealMarijn · Fight Skills Mechanics Guide](https://warera.io/en/articles/fighting-skills-mechanics-guide-ca4d94)\n- [Gyro_Zeppeli · Using the Intel build tool](https://warera.io/en/articles/war-era-build-tool-guide-warera-intel-0f0c5d)"
+  },
+  {
+    "n": 35,
+    "group": "Industry",
+    "edition": "28 Dec 2026",
+    "refs": "### Sources and further reading\n\n- [TCHICOOO · The 250-coin goal](https://app.warera.io/article/6b149ec7b85e74775103b623)\n- [Official · v0.28.6 · Recruiting and training cards](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441)\n- [Official · v0.27 · Break Room, training and managers](https://warera.io/en/articles/v0-27-0bfe36)\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)"
+  },
+  {
+    "n": 36,
+    "group": "Combat",
+    "edition": "28 Dec 2026",
+    "refs": "### Sources and further reading\n\n- [DESU · Armor tests and screenshots · 3 Sep 2026](https://app.warera.io/article/6a992d1a4e938e233ca18ca3)\n- [RealMarijn · Combat formulas](https://warera.io/en/articles/fighting-skills-mechanics-guide-ca4d94)\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)"
+  },
+  {
+    "n": 37,
+    "group": "Builds",
+    "edition": "28 Dec 2026",
+    "refs": "### Sources and further reading\n\n- [Khorne · Skill Planner and its three goals](https://app.warera.io/article/6b1efc18b2a979bb386afeab)\n- [RealMarijn · Fight Skills Mechanics Guide](https://warera.io/en/articles/fighting-skills-mechanics-guide-ca4d94)\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)"
+  },
+  {
+    "n": 38,
+    "group": "Countries",
+    "edition": "28 Dec 2026",
+    "refs": "### Sources and further reading\n\n- [Igor_Stanislav · Ten open questions about war mechanics](https://app.warera.io/article/6b29fb6552b19e43c01cf976)\n- [Official · v0.25.3 · Order numbers](https://warera.io/en/articles/v0-25-3-beta-218cdb)\n- [Official · v0.24.7 · Law proposals and non-aggression](https://warera.io/en/articles/v0-24-7-beta-db536a)\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)"
+  },
+  {
+    "n": 39,
+    "group": "Industry",
+    "edition": "28 Dec 2026",
+    "refs": "### Sources and further reading\n\n- [In-game order screen · Fieldbook capture · 18 Dec 2026](/screens/dec-concrete.webp)\n- [Current concrete orders](#market/concrete)\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)"
+  },
+  {
+    "n": 40,
+    "group": "Combat",
+    "edition": "28 Dec 2026",
+    "refs": "### Sources and further reading\n\n- [MU League · Fieldbook capture · 18 Dec 2026](/screens/dec-division.webp)\n- [Official · v0.28.6 · Division rewards and member cap](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441)\n- [Official · v0.28.3 · Weekly draw and promotion](https://warera.io/en/articles/v0-28-3-beta-mu-types-league-b10133)"
   }
 ]

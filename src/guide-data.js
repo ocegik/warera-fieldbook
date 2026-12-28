@@ -48,6 +48,24 @@ function dates(d, elections) {
 }
 function rules(c, n) {
   const { user, battle, mu, mission, skills } = c
+  if (n === 36)
+    return data(
+      [
+        ['Base hit cost', number(battle.healthCost) + ' HP'],
+        ['Armor constant', number(skills.armor.softCap)],
+        ['Epic pants', c.items.pants4.dynamicStats.armor.map(number).join('–')]
+      ],
+      'These settings do not specify how the server rounds HP loss.'
+    )
+  if (n === 38)
+    return data(
+      [
+        ['Lost launch region', number(battle.lostAttackingRegionMalusPercent) + '%'],
+        ['Capital disconnected', number(battle.regionNotLinkedToCapitalMalusPercent) + '%'],
+        ['Occupation', number(battle.occupyingYourRegionsMalusPercent) + '%']
+      ],
+      'Check the actual bonus on your side before attacking. The settings do not explain how penalties combine.'
+    )
   if (n === 11)
     return data(
       ['daily', 'weekly', 'monthly'].map((k) => [
@@ -74,7 +92,7 @@ function rules(c, n) {
       ],
       'These are standard battle values. Armor and Dodge can lower the Health you spend.'
     )
-  if ([2, 13, 14, 34].includes(n))
+  if ([2, 13, 14, 34, 37].includes(n))
     return data(
       [
         ['Reset cooldown', number(user.resetSkillDaysCooldown) + ' days'],
@@ -216,7 +234,19 @@ function checkFor(n) {
       [url('country.getAllCountries'), url('region.getRegionsObject')],
       india
     ]
-  if (n === 19)
+  if (n === 40)
+    return [
+      'Check case prices',
+      [links.prices],
+      (p) => data(
+        [
+          [item('case1') + 'Case', fmt(price(p.case1), 4) + ' coins'],
+          [item('case2') + 'Elite Case', fmt(price(p.case2), 4) + ' coins']
+        ],
+        'Reference prices per case. Check the actual reward and available buyers before counting any income.'
+      )
+    ]
+  if (n === 19 || n === 39)
     return [
       'Price a concrete order',
       [url('tradingOrder.getTopOrders', { itemCode: 'concrete', limit: 8 })],
@@ -238,7 +268,7 @@ function checkFor(n) {
   if (n === 12 || n === 29) return ['Check mission resets', [links.dates], (d) => dates(d, false)]
   if (n === 24 || n === 25) return ['Check election dates', [links.dates], (d) => dates(d, true)]
   if ([10, 28].includes(n)) return ['Latest official announcements', [official], latest]
-  if (n === 17)
+  if (n === 17 || n === 35)
     return [
       'Check hiring benchmarks',
       [url('gameStat.getPpMoneyValue'), url('managerOffer.getWageStats', {})],
@@ -272,7 +302,7 @@ function checkFor(n) {
       9: 'Check the first recipes',
       11: 'Compare mission rewards',
       23: 'Check unit healing'
-    }[n] || ([20, 22].includes(n) ? 'Check battle rules' : 'Check skill reset rules'),
+    }[n] || ([20, 22, 36, 38].includes(n) ? 'Check battle rules' : 'Check skill reset rules'),
     [links.cfg],
     (c) => rules(c, n)
   ]
@@ -290,7 +320,7 @@ export function mountCheck(container, n, icon) {
     button.disabled = true
     const previous = {
       side: out.querySelector('.tradeSide')?.value,
-      qty: out.querySelector('.tradeQty')?.value
+      qty: out.querySelector('.tradeQty')?.value ?? (n === 39 ? 22 : undefined)
     }
     out.replaceChildren()
     status.textContent = 'Checking WarEra…'

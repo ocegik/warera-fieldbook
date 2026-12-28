@@ -63,6 +63,12 @@ The [interface catalogs](src/i18n/) use English messages as keys. Update the tra
 | 32 | [Fund a kit from company output](src/guides/en/32.md) |
 | 33 | [Will the bounty cover my costs?](src/guides/en/33.md) |
 | 34 | [Spend your next Mastery point](src/guides/en/34.md) |
+| 35 | [Which worker earns the next slot?](src/guides/en/35.md) |
+| 36 | [Are three more Armor points worth buying?](src/guides/en/36.md) |
+| 37 | [Four skill points, three different builds](src/guides/en/37.md) |
+| 38 | [Why does the battle show a different bonus?](src/guides/en/38.md) |
+| 39 | [Buy the last 22 concrete or make them?](src/guides/en/39.md) |
+| 40 | [Should your unit chase first place?](src/guides/en/40.md) |
 
 ## Check a change locally
 

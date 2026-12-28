@@ -51,5 +51,11 @@ export const topics = {
     'Will the bounty cover my costs?',
     'Convert pay per thousand, check caps and calculate the unpaid risk.'
   ],
-  34: ['Spend your next Mastery point', 'Test bonus ranks against your actual limit before changing skills.']
+  34: ['Spend your next Mastery point', 'Test bonus ranks against your actual limit before changing skills.'],
+  35: ['Which worker earns the next slot?', 'Compare three candidates and test the 250-coin target.'],
+  36: ['Are three more Armor points worth buying?', 'Compare chest and pants rolls against reported HP loss.'],
+  37: ['Four skill points, three different builds', 'Spend the same skill points on damage, loot or production.'],
+  38: ['Why does the battle show a different bonus?', 'Read order numbers, penalties and regional cooldowns.'],
+  39: ['Buy the last 22 concrete or make them?', 'Compare two sell orders with the cost of a partial batch.'],
+  40: ['Should your unit chase first place?', 'Check the promotion line and your share of the prize.']
 }
