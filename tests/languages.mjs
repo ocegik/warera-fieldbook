@@ -42,9 +42,14 @@ try {
           const tour = box('#startTour')
           const card = box('.dispatchGuide')
           const nav = box('#primary')
+          const preview = box('#playGuide')
           return (
             document.documentElement.scrollWidth <= innerWidth &&
             tour.right <= innerWidth &&
+            preview.top >= box('#tour').bottom &&
+            preview.bottom <= box('#practice').top &&
+            preview.width >= Math.min(innerWidth * 0.8, 1160) &&
+            preview.right <= innerWidth &&
             (card.top >= tour.bottom || card.left >= tour.right + 12) &&
             (!nav.width || nav.left >= box('.wordmark').right + 8)
           )
@@ -54,23 +59,30 @@ try {
     }
     assert.equal(await page.locator('iframe').count(), 0)
     await page.setViewportSize({ width: 320, height: 680 })
-    await page.click('#watchGuide')
-    const player = await visible('dialog[open] .videoGuide iframe')
+    await page.locator('#playGuide').scrollIntoViewIfNeeded()
+    await page.locator('#playGuide img').evaluate((img) => img.decode())
+    await page.click('#playGuide')
+    const player = await visible('#guideVideo iframe')
     const src = new URL(await player.getAttribute('src'))
     assert.equal(src.origin + src.pathname, 'https://www.youtube-nocookie.com/embed/SsVOYuOkDQY')
     assert.equal(await page.getAttribute('.videoGuide a', 'href'), 'https://youtu.be/SsVOYuOkDQY')
-    assert.ok(await page.evaluate(() => {
-      const dialog = document.querySelector('dialog')
-      return dialog.scrollWidth <= dialog.clientWidth && dialog.getBoundingClientRect().right <= innerWidth
-    }))
-    if (code === 'tr') {
-      assert.equal(await player.getAttribute('title'), 'WarEra başlangıç rehberi')
-      await page.keyboard.press('Escape')
-    } else await page.click('#close')
-    await page.waitForSelector('iframe', { state: 'detached' })
-    assert.equal(await page.evaluate(() => document.activeElement.id), 'watchGuide')
+    assert.ok(await page.isHidden('#playGuide'))
+    if (code === 'tr') assert.equal(await player.getAttribute('title'), 'WarEra başlangıç rehberi')
+    await page.click('#closeVideo')
+    assert.equal(await page.locator('iframe').count(), 0)
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'playGuide')
+    await page.setViewportSize({ width: 844, height: 390 })
+    await page.click('#watchGuide')
+    await visible('#guideVideo iframe')
+    await page.waitForFunction(() => {
+      const player = document.querySelector('#guideVideo iframe').getBoundingClientRect()
+      return player.bottom <= innerHeight && player.top >= document.querySelector('#masthead').getBoundingClientRect().bottom
+    })
+    await page.click('#watchGuide')
+    assert.equal(await page.locator('iframe').count(), 1)
     await page.setViewportSize({ width: 1440, height: 840 })
     await visit('tools/batch', '#batchStock')
+    assert.equal(await page.locator('iframe').count(), 0)
     await page.fill('#batchStock', '80')
     await page.fill('#batchPoints', '70')
     assert.ok((await page.textContent('#batchResult strong')).includes(steel))

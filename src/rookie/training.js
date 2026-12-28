@@ -85,7 +85,7 @@ export const welcome = (icon) => `
         <a class="btn" href="#first-day">${icon('BookOpen')} First day guide</a>
         <button id="startTour" data-go="tour">Map tour ${icon('ArrowRight')}</button>
       </div>
-      <button id="watchGuide" aria-haspopup="dialog">${icon('CirclePlay')} Watch video guide <small>9:25</small></button>
+      <button id="watchGuide" aria-controls="guideVideo"><i class="videoPlay" aria-hidden="true"></i> Watch video guide <small>9:25</small></button>
       <div data-personal></div>
     </div>
     <a class="dispatchGuide" href="#guide/29">
@@ -130,6 +130,22 @@ export const welcome = (icon) => `
           <a id="tourRead"></a><button id="tourNext"></button></div></div>
     </div>
   </section>
+  <section class="trainingBlock videoGuide" id="guideVideo" aria-labelledby="videoTitle">
+    <div class="trainingHeading">
+      <h2 id="videoTitle"><small>${icon('CirclePlay')}</small> WarEra beginner’s guide</h2>
+      <div class="videoLinks">
+        <a href="https://youtu.be/SsVOYuOkDQY" target="_blank" rel="noopener noreferrer">Watch on YouTube ${icon('ArrowUpRight')}</a>
+        <button id="closeVideo" aria-label="Close" title="Close" hidden>${icon('X')}</button>
+      </div>
+    </div>
+    <div class="videoStage">
+      <button id="playGuide" aria-label="Watch video guide">
+        <img src="/screens/beginner-video.webp" width="1280" height="720" loading="lazy" alt="">
+        <i class="videoPlay" aria-hidden="true"></i>
+        <small>9:25</small>
+      </button>
+    </div>
+  </section>
   <section class="trainingBlock" id="practice" tabindex="-1">
     <div class="trainingHeading"><h2><small>02</small>Practice zone</h2><span>${icon('Shield')} Practice only · No in-game changes</span></div>
     <div class="drill"><div class="drillList"></div><div id="exercise"></div></div>
@@ -154,23 +170,33 @@ export const readings = (icon) => `<section class="trainingBlock" id="reading" t
 export function training(root, context, target) {
   const { icon, paint, notify, profile } = context
   const find = (s) => root.querySelector(s)
-  find('#watchGuide').onclick = () => {
-    context.modal(`<div class="videoGuide">
-      <h2>WarEra beginner’s guide</h2>
-      <iframe title="WarEra beginner’s guide" src="https://www.youtube-nocookie.com/embed/SsVOYuOkDQY?autoplay=1&amp;playsinline=1"
-        referrerpolicy="strict-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-      <a href="https://youtu.be/SsVOYuOkDQY" target="_blank" rel="noopener noreferrer">Watch on YouTube ${icon('ArrowUpRight')}</a>
-    </div>`)
-    const video = document.querySelector('.videoGuide')
-    const dialog = video.closest('dialog')
-    // Closing a native dialog alone would leave the player running in the background.
-    const close = () => dialog.close()
-    context.signal.addEventListener('abort', close, { once: true })
-    dialog.addEventListener('close', () => {
-      context.signal.removeEventListener('abort', close)
-      video.remove()
-    }, { once: true })
+  const stage = find('.videoStage')
+  const poster = find('#playGuide')
+  const closeVideo = find('#closeVideo')
+  function stopVideo() {
+    stage.querySelector('iframe')?.remove()
+    poster.hidden = false
+    closeVideo.hidden = true
   }
+  function playVideo() {
+    if (!stage.querySelector('iframe')) {
+      poster.hidden = true
+      closeVideo.hidden = false
+      stage.insertAdjacentHTML('beforeend', `<iframe title="WarEra beginner’s guide"
+        src="https://www.youtube-nocookie.com/embed/SsVOYuOkDQY?autoplay=1&amp;playsinline=1"
+        referrerpolicy="strict-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`)
+    }
+    stage.querySelector('iframe').focus({ preventScroll: true })
+    const section = find('#guideVideo')
+    const target = section.offsetHeight + 96 <= innerHeight ? section : stage
+    target.scrollIntoView({ block: 'center' })
+  }
+  find('#watchGuide').onclick = poster.onclick = playVideo
+  closeVideo.onclick = () => {
+    stopVideo()
+    poster.focus({ preventScroll: true })
+  }
+  context.signal.addEventListener('abort', stopVideo, { once: true })
   function go(id) {
     const el = find('#' + id)
     el.focus({ preventScroll: true })

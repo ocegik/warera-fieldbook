@@ -154,51 +154,113 @@
   stroke-width: 2.5;
 }
 #main #watchGuide {
-  padding: 0;
-  margin-top: 12px;
+  margin-top: 14px;
+  padding: 10px 15px;
   min-height: 44px;
-  border: 0;
-  background: transparent;
+  border: 1px solid #ffffff45;
+  background: #101112de;
   color: var(--ink);
   font-weight: 600;
 }
-#watchGuide small {
+#main #watchGuide:hover {
+  border-color: var(--gold);
+}
+#watchGuide small,
+#playGuide small {
   font: 500 0.8rem var(--mono);
+}
+#watchGuide small {
   color: #c1c1be;
 }
-#watchGuide svg,
-#main #watchGuide:hover,
-.videoGuide a {
-  color: var(--gold);
+.videoPlay {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.45em;
+  height: 1em;
+  font-size: 16px;
+  background: #e71920;
+  border-radius: 0.24em;
 }
-#dialog:has(.videoGuide) {
-  width: min(960px, 96vw, 140dvh);
-  max-height: 96dvh;
-  padding: clamp(12px, 2vw, 24px);
+.videoPlay::after {
+  content: '';
+  border: 0.23em solid transparent;
+  border-right: 0;
+  border-left: 0.4em solid white;
+  margin-left: 0.08em;
 }
-.videoGuide h2 {
-  margin: 0 48px 16px 0;
-  line-height: 1.25;
-  font-size: clamp(1.15rem, 3vw, 1.6rem);
+.trainingBlock.videoGuide {
+  /* Reserve space for the sticky navigation and title on shorter laptop screens. */
+  max-width: clamp(960px, (100svh - 176px) * 16 / 9, 1280px);
+  margin-inline: auto;
 }
-.videoGuide iframe {
-  clear: both;
-  display: block;
+#main .videoGuide h2 small {
+  display: flex;
+}
+.videoGuide h2 svg {
+  width: 1.9em;
+  height: 1.9em;
+}
+.videoLinks {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 42px;
+}
+.videoLinks a:hover {
+  text-decoration: underline;
+}
+.videoStage {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   min-height: 200px;
+  max-height: calc(100svh - 90px);
+  scroll-margin-top: 76px;
+  background: #050607;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #ffffff30;
+}
+.videoStage:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+.videoStage iframe,
+#main #playGuide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
   border: 0;
-  background: black;
+  background: transparent;
 }
-.videoGuide a {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  margin-top: 12px;
-  font-weight: 600;
+#playGuide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
-.videoGuide a:hover {
-  text-decoration: underline;
+#playGuide .videoPlay {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  translate: -50% -50%;
+  font-size: clamp(36px, 5vw, 66px);
+  box-shadow: 0 4px 24px #0008;
+}
+#playGuide:is(:hover, :focus-visible) .videoPlay {
+  background: #ff0033;
+  scale: 1.08;
+}
+#playGuide small {
+  position: absolute;
+  bottom: 4%;
+  right: 2%;
+  border-radius: 4px;
+  background: #080808ed;
+  color: white;
+  padding: 4px 8px;
 }
 .trainingPath {
   position: relative;

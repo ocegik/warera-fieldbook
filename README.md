@@ -48,7 +48,7 @@ See [methods and reference research](API-AND-METHODS.md). The simulator has its 
 
 ## New player guide
 
-Choose **Watch video guide** on the [welcome page](https://ocegik.warera.tools/#rookie) to play [Ocegik’s beginner guide](https://youtu.be/SsVOYuOkDQY). The YouTube player loads only when opened and stops when closed.
+Play [Ocegik’s beginner guide](https://youtu.be/SsVOYuOkDQY) between the map tour and practice zone on the [welcome page](https://ocegik.warera.tools/#rookie). The **Watch video guide** shortcut at the top starts the same inline player. The thumbnail is served locally. YouTube loads only on play and stops when you close the player or leave the page.
 
 Open [Survive your first day](https://ocegik.warera.tools/#first-day) or select **First day guide** on the welcome page. The eight short steps cover country chat, hourly recovery, missions, limestone, concrete and economy skills. Select **Do’s & don’ts** to skip to the summary. Use the arrow keys or the on-screen buttons to move between steps. **Exit** returns to Start here. The expand button uses the browser’s full-screen mode when available.
 
