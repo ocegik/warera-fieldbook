@@ -61,7 +61,7 @@ const featured = [
   ]
 ]
 const browseOrder = [
-  29, 30, 32, 31, 33, 34, 26, 19, 23, 9, 15, 22, 13, 21, 25, 11, 12, 1, 2, 3, 4, 5, 6, 7, 8, 10, 14, 16, 17,
+  35, 36, 37, 38, 39, 40, 29, 30, 32, 31, 33, 34, 26, 19, 23, 9, 15, 22, 13, 21, 25, 11, 12, 1, 2, 3, 4, 5, 6, 7, 8, 10, 14, 16, 17,
   18, 20, 24, 27, 28
 ]
 const starterIds = starter.map(([n]) => n)
@@ -403,7 +403,11 @@ export function createHandbook({ icon, paint, notify, modal, toolNames }) {
         31: ['log', 'Compare wealth'],
         32: ['planner', 'Plan your budget'],
         33: ['planner', 'Compare payouts'],
-        34: ['combat', 'Try Mastery ranks']
+        34: ['combat', 'Try Mastery ranks'],
+        36: ['combat', 'Open combat'],
+        38: ['battles', 'View battles'],
+        39: ['market/concrete', 'Open concrete orders'],
+        40: ['desk/mu', 'Find a unit']
       }[g.n] || related[g.group]
     const neighbor = (other, forward) =>
       other

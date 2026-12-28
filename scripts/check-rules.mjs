@@ -42,5 +42,33 @@ for (const [code, heal] of Object.entries({ bread: 10, steak: 15, cookedFish: 20
   equal(items[code].flatStats.healthRegenPercent, heal, code)
 equal(items.cocain.flatStats.buffDurationHours, 8)
 equal(items.cocain.flatStats.debuffDurationHours, 15.5)
-equal(config.mission.reward.daily.money, 25)
-console.log('Verified skills, combat inputs, gear, recipes and daily set against', config.updatedAt)
+for (const [board, xp, setXP, money, cases] of [
+  ['starting', 50, 500, 50, 5],
+  ['daily', 10, 100, 25, 1],
+  ['weekly', 50, 500, 80, 3],
+  ['monthly', 100, 1000, 50, 5]
+]) {
+  const reward = config.mission.reward[board]
+  deepStrictEqual([reward.xp, reward.xpWhenFinished, reward.money, reward.cases], [xp, setXP, money, cases], board)
+}
+for (const [level, stats] of [
+  [1, ['attack', 'precision', 'lootChance']],
+  [5, ['health', 'armor', 'criticalChance']],
+  [10, ['hunger', 'dodge', 'criticalDamages']]
+]) {
+  for (const stat of stats) equal(skills[stat].levels[1].unlockAtLevel, level, stat)
+}
+// Chapters 35 and 38. These values alone cannot establish penalty stacking or trigger timing.
+const rooms = config.upgradesConfig.breakRoom.levels
+for (const [i, cost] of [0, 20, 80].entries()) {
+  equal(rooms[i + 1].stats.maxWorkers, i + 1)
+  equal(rooms[i + 1].steelCost, cost)
+}
+equal(battle.lostAttackingRegionMalusPercent, -25)
+equal(battle.regionNotLinkedToCapitalMalusPercent, -25)
+equal(battle.occupyingYourRegionsMalusPercent, -50)
+equal(config.region.transferDaysCooldown, 5)
+equal(config.region.liberationDaysCooldown, 5)
+equal(config.region.nonAggressionHoursAfterLiberation, 24)
+equal(config.region.nonAggressionHoursAfterPeace, 72)
+console.log('Verified skills, combat inputs, gear, recipes, mission rewards, skill unlocks, hiring and territory settings against', config.updatedAt)
