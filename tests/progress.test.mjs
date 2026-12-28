@@ -91,3 +91,27 @@ test('Wealth changes skip blanks, retain zero, and isolate optional API calls', 
   mock.mock.mockImplementation(async () => ({ status: 401 }))
   await assert.rejects(recentTransactions(id, 'test-token', signal), /declined/)
 })
+
+import { manualHistory } from '../src/rookie/wealth.js'
+import { engineEstimate } from '../src/planner/companies.js'
+import { ago } from '../src/rookie/model.js'
+
+test('Manual history keeps prior dates, handles zero and expires only the oldest dates', () => {
+  const now = '2026-12-28'
+  const saved = Object.fromEntries(Array.from({ length: 90 }, (_, i) => [ago(now, i + 1), i + 1]))
+  const next = manualHistory(saved, { [now]: 0, [ago(now, 7)]: 120, bad: 10 })
+  assert.equal(Object.keys(next).length, 90)
+  assert.equal(next[now], 0)
+  assert.equal(next[ago(now, 7)], 120)
+  assert.equal(next[ago(now, 30)], 30)
+  assert.equal(next[ago(now, 90)], undefined)
+})
+test('Engine earnings deduct ingredients and payroll once and reject missing quotes', () => {
+  const rows = [2, 4].map((automatedEngine) => ({
+    itemCode: 'steel',
+    activeUpgradeLevels: { automatedEngine }
+  }))
+  assert.equal(engineEstimate(rows, { iron: 0.11, steel: 2 }, 4), 8.96)
+  assert.equal(engineEstimate(rows, { iron: 0.11, steel: 2 }, 14), -1.04)
+  assert.ok(Number.isNaN(engineEstimate(rows, { steel: 2 }, 4)))
+})

@@ -40,5 +40,16 @@ export const topics = {
   29: [
     'Your first four companies',
     'Plan steel and concrete production, hire workers and check a trade before buying.'
-  ]
+  ],
+  30: ['How many hits can I afford?', 'Match your gear and supplies to a single fight or a full day.'],
+  31: ['Where did my coins go?', 'Separate changes in cash, stock and gear from repeatable earnings.'],
+  32: [
+    'Fund a kit from company output',
+    'Convert engine levels, work and wages into a daily spending limit.'
+  ],
+  33: [
+    'Will the bounty cover my costs?',
+    'Convert pay per thousand, check caps and calculate the unpaid risk.'
+  ],
+  34: ['Spend your next Mastery point', 'Test bonus ranks against your actual limit before changing skills.']
 }

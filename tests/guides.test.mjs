@@ -6,7 +6,7 @@ import { tours, walkthrough, screenshotSource } from '../src/guide-screens.js'
 
 test('Every handbook chapter has a local cover and a sourced walkthrough', () => {
   const imageExists = (name) => existsSync(new URL('../public/screens/' + name + '.webp', import.meta.url))
-  assert.equal(guides.length, 29)
+  assert.equal(guides.length, 34)
   for (const { n } of guides) {
     assert.ok(imageExists(tours[n][0]))
     assert.ok(walkthrough(n).length >= 2)

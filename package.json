@@ -10,6 +10,8 @@
     "start": "node server.mjs",
     "test": "node --test tests/*.test.mjs",
     "test:browser": "node tests/browser.mjs && node tests/dashboard.mjs && node tests/account.mjs && node tests/combat.mjs && node tests/progress.mjs",
+    "check:rules": "node scripts/check-rules.mjs",
+    "check:examples": "node scripts/guide-examples.mjs",
     "refresh:rolls": "node scripts/refresh-rolls.mjs"
   },
   "engines": {

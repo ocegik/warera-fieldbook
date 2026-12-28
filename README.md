@@ -2,7 +2,7 @@
 
 [Open the Fieldbook](https://ocegik.warera.tools/) · [Translate a guide](CONTRIBUTING.md#translate-a-guide) · [Report an issue](https://github.com/ocegik/warera-fieldbook/issues/new/choose)
 
-An independent community handbook for WarEra players. Learn the game through 29 illustrated guides, plan company production, compare combat builds and track progress in your browser. The project started in the WarEra India community.
+An independent community handbook for WarEra players. Learn the game through 34 illustrated guides, plan company production, compare combat builds and track progress in your browser. The project started in the WarEra India community.
 
 ## Help translate the Fieldbook
 
@@ -18,9 +18,19 @@ Start with the [rookie tour](https://ocegik.warera.tools/#rookie), the [checklis
 
 ## Level guides and daily wealth
 
-[Level guides](https://ocegik.warera.tools/#levels) open the next checkpoint for a saved profile. Pick levels 5, 7, 10, 15, 20, 50 or 70, work through mission examples and calculate stock and PP for an unattended engine. Early XP targets are editable estimates. [Daily wealth](https://ocegik.warera.tools/#log) compares total wealth on consecutive UTC dates. Fill yesterday by hand if missing, or opt into readings for a saved player. Visits and refreshes supply the readings. There is no background collection.
+[Level guides](https://ocegik.warera.tools/#levels) open the next checkpoint for a saved profile. Pick levels 5, 7, 10, 15, 20, 50 or 70, work through mission examples and calculate stock and PP for an unattended engine. Early XP targets are editable estimates. [Daily wealth](https://ocegik.warera.tools/#log) compares today with the exact UTC date 1, 7 or 30 days earlier. Save a single manual total to start. Profile readings take priority and can include cash and assets. Manual totals and opt-in readings are kept separately for up to 90 dates each. Visits and refreshes supply the readings. There is no background collection.
 
 The optional [transactions view](https://ocegik.warera.tools/#log/activity) sends one API key directly to WarEra for up to 20 entries. The key is cleared on submission. Only the public profile shortcut and optional wealth history are stored for tracking. Avoid entering passwords or game session credentials.
+
+## Plan a day of combat
+
+- [Pick a window](src/guides/en/30.md) and enter income after expenses. **Auto supplies** selects food and ammunition for the current kit, skills and pill. **Optimize** can also change the kit and ranks.
+- [Compare balances](src/guides/en/31.md) to see what changed in cash and assets.
+- [Estimate the budget](src/guides/en/32.md) using either fixed net income or work plus engine output. Select a product to use the current processing margin. Typing a manual margin unlinks it. The optional company review in Combat and Planner applies a fixed amount after the costs you enter.
+- [Check battle pay](src/guides/en/33.md) by choosing a funded side. Recheck the pool in game and enter eligible damage and a personal cap. A refresh leaves copied terms in place until you select a side again.
+- [Evaluate Mastery](src/guides/en/34.md) with gear and budget held constant.
+
+Run `npm run check:rules` for a public configuration comparison and `npm run check:examples` for the offline tables in chapters 3 and 6. To recalculate those tables use `node scripts/guide-examples.mjs --write` and review surrounding prose and examples.
 
 ## Combat simulator
 
@@ -61,7 +71,7 @@ Open http://127.0.0.1:5245/ or the actual address Vite prints. A previous dev se
 
 ## Browser regression
 
-With Google Chrome installed and a local production preview running, use `npm run test:browser`. It defaults to http://127.0.0.1:4173/ and accepts `FIELDBOOK_URL=http://127.0.0.1:4259/` for an existing preview. The test uses an isolated Chrome profile and blocks requests to WarEra. It checks tour navigation and mobile crops, practice feedback, written-guide links, the four chapters, checklist resume, reset, return links, the first-batch and bounty calculators, unavailable live data, the starter lessons, all 29 walkthroughs, guide search and saved progress, snapshot calculations, layout, gear ranges, result pins, saved builds and draft persistence. It still requires a running local server. It also runs the dashboard fixture in tests/dashboard.mjs to check local tracking, gear and company imports. The tests/progress.mjs fixture covers checkpoints, roll-specific offers, company presets, daily limits, transfer and private request isolation. The separate tests/account.mjs fixture covers saved players, automatic MU selection, imports, manual edits and removal. The tests/combat.mjs fixture covers mobile tabs, rank edits, equipment, the optimizer, local saves, connected budgets, battle projections and alliance income.
+With Google Chrome installed and a local production preview running, use `npm run test:browser`. It defaults to http://127.0.0.1:4173/ and accepts `FIELDBOOK_URL=http://127.0.0.1:4259/` for an existing preview. The test uses an isolated Chrome profile and blocks requests to WarEra. It checks tour navigation and mobile crops, practice feedback, written-guide links, the four chapters, checklist resume, reset, return links, the first-batch and bounty calculators, unavailable live data, the starter lessons, all 34 walkthroughs, guide search and saved progress, snapshot calculations, layout, gear ranges, result pins, saved builds and draft persistence. It still requires a running local server. It also runs the dashboard fixture in tests/dashboard.mjs to check local tracking, gear and company imports. The tests/progress.mjs fixture covers checkpoints, roll-specific offers, company presets, daily limits, transfer and private request isolation. The separate tests/account.mjs fixture covers saved players, automatic MU selection, imports, manual edits and removal. The tests/combat.mjs fixture covers mobile tabs, rank edits, equipment, the optimizer, local saves, connected budgets, battle projections and alliance income.
 
 ## Hosting
 

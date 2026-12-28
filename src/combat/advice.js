@@ -38,7 +38,7 @@ export function spending(b, o, x) {
   if (!x)
     return (
       '<div class="simBudget">' +
-      '<b class="loss">No funded attacks</b><p>Lower costs or check your daily income in Skills.</p>' +
+      '<b class="loss">No funded attacks</b><p>Check your budget above or try cheaper gear.</p>' +
       toggle +
       '</div>'
     )
@@ -61,7 +61,7 @@ export function spending(b, o, x) {
   <div class="simBar"><i style="width:${cap > 0 ? Math.min(100, (100 * x.spent) / cap) : 100}%"></i></div>
   <small>${b.capped ? 'Daily limit on · ' : ''}${fmt(b.income)} income − ${fmt(b.target)} to keep = ${fmt(cap)} G available</small>
   <p>${limit.hits ? `<b>Stop at ${int(limit.hits)} hits/day</b>${pack}. Budget ${fmt(limit.spent)} G for about ${int(limit.damage)} damage.` : '<b>Hold fire.</b> No hits fit this kit and savings goal. Try a cheaper set or Optimize.'}</p>
-  <small>${safe ? 'Savings cushion' : 'Cut spending by'} <b>${fmt(Math.abs(gap))} G</b> · Bad day <b class="${bad < 0 ? 'loss' : 'gain'}">${fmt(bad)} G</b></small>
+  <small>${safe ? 'Savings cushion' : 'Cut spending by'} <b>${fmt(Math.abs(gap))} G</b> · Same hits, bad day <b class="${bad < 0 ? 'loss' : 'gain'}">${fmt(bad)} G</b></small>
   <div class="simActions">${toggle}<a href="#log">Daily wealth →</a></div></div>`
 }
 export function editQuote(next, i, t) {

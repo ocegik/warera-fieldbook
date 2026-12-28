@@ -54,6 +54,11 @@ The reader discovers translated files at build time. No registration or code edi
 | 27 | [Strategic resources and alliance decisions](src/guides/en/27.md) |
 | 28 | [Quick fixes, glossary and update log](src/guides/en/28.md) |
 | 29 | [Your first four companies](src/guides/en/29.md) |
+| 30 | [How many hits can I afford?](src/guides/en/30.md) |
+| 31 | [Where did my coins go?](src/guides/en/31.md) |
+| 32 | [Fund a kit from company output](src/guides/en/32.md) |
+| 33 | [Will the bounty cover my costs?](src/guides/en/33.md) |
+| 34 | [Spend your next Mastery point](src/guides/en/34.md) |
 
 ## Check a change locally
 

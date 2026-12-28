@@ -9,6 +9,10 @@ export const menuText = (x) =>
     .filter(Boolean)
     .join(' + ')
 let pinned = null
+let scenario = 0
+export function resetScenario() {
+  scenario = 0
+}
 function pinComparison(x, o, j) {
   const box = $('pinComparison')
   if (!box) return
@@ -69,9 +73,10 @@ function kit(x, j, o, bounty, mu) {
   ]
   const cash = income + x.paid
   return `<div class="readout">
- <div><small>${labels[j]} · est. dmg / day</small><strong>${int(x.damage)}</strong></div>
- <div><small>Net coins / day</small><strong>${sign(x.profit)}</strong></div></div>
+ <div><small>${labels[j]} · damage / day</small><strong>${int(x.damage)}</strong></div>
+ <div><small>Left per day · G</small><strong>${sign(x.profit)}</strong></div></div>
  <div class="funds">${fmt(income)} income ${paid ? '+ ' + fmt(x.paid) + ' estimated pay ' : ''}− ${fmt(x.spent)} costs</div>
+ <div class="planOrder"><b>${int(x.hits)} attempts</b><span>${menuText(x) || 'No food'} · ${x.m ? int(x.hits) + ' × ' + ['', 'light', 'standard', 'heavy'][x.m] + ' ammo' : 'No ammo'}${x.vPill ? ' · 1 pill' : ''}</span></div>
  <div class="costStrip">${parts.map(([k, v], i) => '<i class="c' + i + '" style="width:' + (v / cash) * 100 + '%"></i>').join('')}</div>
  <div class="legend">${parts.map(([k, v], i) => (v ? '<span><i class="c' + i + '"></i>' + k + ' ' + fmt(v) + '</span>' : '')).join('')}</div>
  ${paid ? `<p class="notice">Without payment <b>${sign(unpaid)} coins</b> · ${need === null ? 'Goal unreachable' : need ? fmt(need) + '/M needed for goal' : 'Covers goal without pay'}. ${p.cover}% eligible · cap ${fmt(p.cap)}. ${j === 1 ? 'Check pool, competition and cooldown.' : 'Check MU settlement.'}</p>` : j === 3 ? '<p class="notice">20% less income, 20% higher costs. Re-optimized without pay.</p>' : ''}
@@ -91,8 +96,19 @@ function kit(x, j, o, bounty, mu) {
  <p>Mean damage ${fmt(x.unit, 1)} and ${fmt(x.hpHit)} HP per attempt. Estimated drops of ${fmt(x.cases)} normal and ${fmt(x.cases / 100, 3)} elite cases contribute zero coins.</p></details>`
 }
 
-export function results(data, job, edit, actions) {
+export function results(data, job, edit, actions, openInputs) {
   const { o, bounty, mu } = job
+  const needsTerms = (i) => {
+    const terms = [null, bounty, mu, null][i]
+    return terms && !(terms.rate > 0 && terms.cap > 0 && terms.cover > 0)
+  }
+  const setup = (i) => {
+    scenario = i
+    openInputs()
+    $('payments').open = true
+    $('payments').scrollIntoView({ block: 'start' })
+    $(i === 1 ? 'bountyRate' : 'rateM').focus({ preventScroll: true })
+  }
 
   put(
     'answer',
@@ -100,11 +116,12 @@ export function results(data, job, edit, actions) {
  <div id="selectedKit"></div>
  <div class="compareTitle"><h3>Daily comparison</h3><small>Independent kits</small></div>
  <div class="comparison"><div><small>Scenario</small><small>Damage</small><small>Cost</small><small>Pay</small><small>Net</small></div>
- ${data.map((x, i) => '<button data-mode="' + i + '"><span>' + labels[i] + '</span>' + (x ? [int(x.damage), fmt(x.spent), fmt(x.paid), fmt(x.profit)].map((v) => '<span>' + v + '</span>').join('') : '<span>No fit</span>') + '</button>').join('')}</div>
- <p class="tiny">Each kit must meet the profit goal after replacements. Paid rows assume settlement. Bad day cuts income by 20% and raises costs by 20%. Compare daily wealth after settlement.</p>
+ ${data.map((x, i) => '<button data-mode="' + i + '"><span>' + labels[i] + '</span>' + (needsTerms(i) ? '<span class=termsHint>Enter payment terms →</span>' : x ? [int(x.damage), fmt(x.spent), fmt(x.paid), fmt(x.profit)].map((v) => '<span>' + v + '</span>').join('') : '<span>No fit</span>') + '</button>').join('')}</div>
+ <p class="tiny">The planner chooses each kit separately. Bad day uses 20% less income and 20% higher costs. Paid plans assume settlement. <a class="accent" href="#guide/33">Check the rate and cap →</a></p>
  <div id="advanced"></div>`
   )
   function select(j) {
+    if (needsTerms(j)) return setup(j)
     const x = data[j]
     for (const el of $('answer').querySelectorAll('[data-mode]'))
       el.setAttribute('aria-pressed', +el.dataset.mode === j)
@@ -112,9 +129,15 @@ export function results(data, job, edit, actions) {
       'selectedKit',
       x
         ? kit(x, j, o, bounty, mu)
-        : '<p class="notice">No ' +
-            labels[j].toLowerCase() +
-            ' kit meets this goal. Check income, gear limits and savings.</p>' +
+        : '<p class="notice">' +
+            (j === 0 && o.income < o.target
+              ? 'You need ' +
+                fmt(o.target - o.income) +
+                ' G more income just to meet your savings goal. Enter daily net income or estimate it from work.'
+              : 'No ' +
+                labels[j].toLowerCase() +
+                ' plan fits. Check your savings goal, locked prices, precision requirement and pill.') +
+            '</p>' +
             btn('fixBudget', 'Review inputs') +
             '<div hidden>' +
             btn('optimize', 'Find skill upgrades') +
@@ -168,8 +191,10 @@ export function results(data, job, edit, actions) {
   }
   for (const el of $('answer').querySelectorAll('[data-mode]'))
     el.onclick = () => {
-      select(+el.dataset.mode)
-      if (el.closest('.comparison')) $('answer').scrollIntoView({ block: 'start' })
+      scenario = +el.dataset.mode
+      select(scenario)
+      if (!needsTerms(+el.dataset.mode) && el.closest('.comparison'))
+        $('answer').scrollIntoView({ block: 'start' })
     }
-  select(0)
+  select(needsTerms(scenario) ? 0 : scenario)
 }
