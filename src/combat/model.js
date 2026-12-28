@@ -86,6 +86,7 @@ export function validBuild(b) {
     range(b.rank, 1e10) &&
     range(b.bonus, 500, -99) &&
     ints([b.ammo, b.food], 2, 3) &&
+    (b.manualAmmo == null || ints([b.manualAmmo], 1, 3)) &&
     range(b.income, 1e10, -1e6) &&
     range(b.target, 1e10, 0.01) &&
     typeof b.pill === 'boolean' &&

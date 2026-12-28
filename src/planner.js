@@ -1,12 +1,14 @@
 import { trade, stamp as rollStamp } from './combat/pricing.js'
+import { products } from './rookie/model.js'
 import { calculate } from './search.js'
-import { menuText, results } from './planner/results.js'
+import { menuText, results, resetScenario } from './planner/results.js'
 import { item } from './media.js'
 import { rollPreset } from './market.js'
 import { rollError, limits, codeFor } from './planner/profile.js'
 import { $, put, val, fmt, int, esc, tbl, num, fs, check, btn, res, valid } from './common.js'
 import { initial } from './seeds.js'
 import {
+  master,
   masteryCost,
   route,
   total,
@@ -49,28 +51,22 @@ const skills = [
   'Hunger',
   'Loot'
 ]
-function master(l) {
-  const out = skills.map(() => 0)
-  for (let j of [4, 5, 6, 7, 9, 8, 10, 11, 12, 1].slice(0, Math.max(0, l - 50))) out[j]++
-  for (let j of [4, 5, 6, 7, 9].slice(0, Math.max(0, Math.floor((l - 60) / 2)))) out[j]++
-  return out
-}
 const refs =
   'Goods <span class="asof">snapshot · ' +
   stamp +
   '</span> · <span class="gearStamp">Gear sample · 17 Dec 2026</span>'
 put(
   'war',
-  '<div class="between"><h2>Build inputs</h2><a href="#guide/3" class="quiet">Method ↗</a></div><div id="profileNote"></div>' +
+  '<div class="between"><h2>Daily budget</h2><a href="#guide/32" class="accent">How to plan →</a></div><div id="profileNote"></div>' +
     fs([
       ['lv', 'Player level', 26, 10, 70, 1],
       ['n', 'Active companies', 2, 2, 4, 1],
-      ['ae', 'Total engine PP/day', 192],
+      ['ae', 'All engines · PP/day', 192],
       ['click', 'Work clicks/day', 20, 0, 100, 1],
       ['pp', 'Net coins per PP', 0.095],
-      ['reward', 'Daily missions · coins', 25],
-      ['extra', 'Other net coins/day', 0, -1e6],
-      ['goal', 'Profit goal/day', 10, 0.01],
+      ['reward', 'Mission rewards · G', 25],
+      ['extra', 'Net income · G/day', 117.34, -1e6],
+      ['goal', 'Keep · G/day', 10, 0.01],
       ['rank', 'Military rank %', 0],
       ['bon', 'Total battle bonus %', 0, -100, 500],
       ['help', 'Extra HP from help', 0, 0, 20],
@@ -92,12 +88,12 @@ put(
     '<label>Full set<select id="plannerSet"><option value="" selected disabled>Choose rarity</option>' +
     tier.map((t, i) => '<option value="' + i + '">' + t + '</option>').join('') +
     '</select></label><div id="presets"><button data-roll="min">Min</button><button data-roll="mid">Mid</button><button data-roll="max">Max</button><button id="reprice">Use averages</button></div><div id="geargrid"></div></details>' +
-    '<details id="payments"><summary>Bounty &amp; MU contract</summary><p>Open bounty · enter remaining terms</p>' +
+    '<details id="payments"><summary>Bounty &amp; MU contract</summary><p>Choose a battle to fill the rate and remaining pool, or enter them below. Check eligibility and set your own payout cap.</p><label>Open bounty<select id="frontQuote"><option>Checking battles…</option></select></label><small id="quoteTime"></small>' +
     fs([
-      ['bountyRate', 'Coins per 1M', 0],
+      ['bountyRate', 'G per 1M damage', 0],
       ['bountyShare', 'Eligible damage %', 0, 0, 100],
       ['pool', 'Pool left', 0],
-      ['personal', 'Your cap', 0]
+      ['personal', 'Your payout cap · G', 0]
     ]) +
     '<p>MU contract · enter agreed terms</p>' +
     fs([
@@ -107,7 +103,7 @@ put(
       ['credit', 'Expected case value %', 0, 0, 100]
     ]) +
     '<p class="tiny">Use your net rate after eligibility rules. Bounties have a 3-minute cooldown in the current configuration. Check timing, competing claims and your MU agreement in game. These alternatives never stack. Case credit applies only to the optional speculative comparison.</p></details>' +
-    btn('run', 'View results') +
+    btn('run', 'Show my plan') +
     '<details><summary>Examples &amp; prices</summary><p class="tiny">' +
     refs +
     '</p>' +
@@ -225,10 +221,49 @@ const grid = controls.querySelector('.fields')
 for (let l of [...grid.children].slice(8)) more.querySelector('.fields').append(l)
 grid.after(more)
 for (const el of [...controls.querySelectorAll(':scope > label, :scope > br, :scope > p')]) more.append(el)
-grid.insertAdjacentHTML(
-  'afterend',
-  '<div id="allocation"></div><p class="tiny">Use total output across active companies. Adjust engine PP when the count changes.</p>'
+const workFields = document.createElement('div')
+workFields.id = 'workFields'
+workFields.innerHTML =
+  '<label>Price a product <select id="marginSource"><option value="">Enter my margin</option></select></label>' +
+  fs([['adjustment', 'Other net · G/day', 0, -1e6]]) +
+  '<p>Production points (PP) come from work and engines. Enter total engine PP across all companies. Subtract wages under Other net. Count rewards only if you finish the set.</p>'
+const workGrid = workFields.querySelector('.fields')
+workGrid.prepend(...[...grid.children].slice(2, 6))
+grid.before(workFields)
+workFields.before(
+  Object.assign(document.createElement('label'), {
+    innerHTML:
+      'Income source<select id="incomeMode"><option value="fixed">I know my daily income</option><option value="work">Calculate from work and engines</option></select>'
+  })
 )
+grid.after(Object.assign(document.createElement('div'), { id: 'budgetLine' }))
+$('budgetLine').insertAdjacentHTML('afterend', '<div id="allocation"></div>')
+for (const { k } of products(prices)) $('marginSource').add(new Option(k.replace(/([A-Z])/g, ' $1'), k))
+$('pp').min = -100
+$('pp').oninput = () => {
+  $('marginSource').value = ''
+}
+export function fixedIncome(amount) {
+  $('incomeMode').value = 'fixed'
+  $('extra').value = amount
+}
+function budgetMode() {
+  const work = $('incomeMode').value === 'work'
+  workFields.hidden = !work
+  for (const el of workFields.querySelectorAll('input,select')) el.disabled = !work
+  $('extra').parentElement.hidden = $('extra').disabled = work
+  const product = products(prices).find((g) => g.k === $('marginSource').value)
+  if (work && product) {
+    $('pp').value = product.price > 0 && (!product.a || prices[product.a] > 0) ? product.v.toFixed(6) : ''
+  }
+  return work
+}
+$('incomeMode').onchange = () => {
+  budgetMode()
+  run()
+}
+$('marginSource').onchange = () => run()
+budgetMode()
 controls
   .querySelector('#skillPanel')
   .append(Object.assign(document.createElement('div'), { id: 'skillSettings' }))
@@ -322,6 +357,8 @@ function run() {
   ran = true
   latestKit = null
   ranges()
+  const work = budgetMode()
+  put('budgetLine', '')
   put('allocation', '')
   let fail = (t) => {
     put('allocation', '<span class="warn">' + t + '</span>')
@@ -353,7 +390,7 @@ function run() {
   )
   const r = sp.map((x, i) => x + mp[i] + val('ex' + i))
   if (r[2] + 2 < n) return fail('The Companies skill cannot support this number of active companies.')
-  if (val('click') > 2.4 * (10 + r[0]))
+  if (work && val('click') > 2.4 * (10 + r[0]))
     return fail(
       'This many work clicks exceeds daily Energy regeneration. Reduce the number or adjust Energy.'
     )
@@ -364,7 +401,9 @@ function run() {
     gearCosts,
     help: val('help'),
     maxfood: val('limit'),
-    income: (val('ae') + val('click') * (30 + 3 * r[1])) * val('pp') + val('reward') + val('extra'),
+    income: work
+      ? (val('ae') + val('click') * (30 + 3 * r[1])) * val('pp') + val('reward') + val('adjustment')
+      : val('extra'),
     target: val('goal'),
     markup: val('mark'),
     rank: val('rank'),
@@ -391,6 +430,13 @@ function run() {
     return fail(
       'Check kit prices and stats. Empty slots must have zero values. Every equipped item needs a positive quote and roll.'
     )
+  const available = o.income - o.target
+  put(
+    'budgetLine',
+    `<small>${work ? fmt(o.income) + ' G estimated after inputs and adjustments' : 'Enter income after wages and materials, before fighting.'}</small>
+    <b>${available < 0 ? fmt(-available) + ' G short of your savings goal' : fmt(available) + ' G available for combat'}</b>
+    <small>${o.lock ? 'Using your six slots and prices' : 'Choosing gear up to ' + tier[o.maxTier]} · ${o.safe ? 'Full wear' : 'Expected wear'}</small>`
+  )
   const bounty = {
     rate: val('bountyRate'),
     cover: val('bountyShare'),
@@ -411,101 +457,107 @@ function run() {
   compute(job, (data) => {
     latestKit = data[0]
     document.dispatchEvent(new Event('fieldbook:kit'))
-    results(data, job, editKit, () => {
-      let t = btn('extras', 'Compare burst & case farming') + '<div id="extraPlans"></div>'
-      t +=
-        '<details><summary>Compare profit goals and pay rates</summary><p>First, test self-funded savings goals. Then compare MU rates at your eligible share and cap.</p>' +
-        btn('curve', 'Run comparisons') +
-        '<div id="curves"></div></details>'
-      put('advanced', t)
-      const action = (id, mode, done) =>
-        ($(id).onclick = () => {
-          for (let k of ['optimize', 'curve', 'extras']) $(k).disabled = true
-          compute({ ...job, mode }, (result) => {
-            for (let k of ['optimize', 'curve', 'extras']) $(k).disabled = false
-            done(result)
-          })
-        })
-      action('optimize', 'skills', (x) => {
-        if (!x) return put('suggestion', 'Find a viable self-funded kit first.')
-        const changes = x.levels
-          .map((v, i) => (v === sp[i] ? '' : skills[i] + ' ' + sp[i] + ' → ' + v))
-          .concat(x.mp.map((v, i) => (v === mp[i] ? '' : skills[i] + ' MP ' + mp[i] + ' → ' + v)))
-          .filter(Boolean)
-        put(
-          'suggestion',
-          '<p>Self-funded search uses free SP and MP. Economy, spent MP, extras and locked skills stay fixed. Reset costs excluded.</p>' +
-            (changes.length
-              ? res(
-                  changes.join(' · ') +
-                    '<br>+' +
-                    int(x.result.damage - x.before) +
-                    ' damage/day · ' +
-                    fmt(x.result.profit) +
-                    ' coins left · ' +
-                    x.remaining +
-                    ' SP and ' +
-                    x.freeMP +
-                    ' MP free'
-                ) + btn('applyRanks', 'Preview these ranks')
-              : 'No improvement found. Allow redistribution or adjust locked ranks to explore more moves.')
-        )
-        if ($('applyRanks'))
-          $('applyRanks').onclick = () => {
-            x.levels.forEach((v, i) => {
-              $('s' + i).value = v
-              $('mp' + i).value = x.mp[i]
+    results(
+      data,
+      job,
+      editKit,
+      () => {
+        let t = btn('extras', 'Compare burst & case farming') + '<div id="extraPlans"></div>'
+        t +=
+          '<details><summary>Compare profit goals and pay rates</summary><p>First, test self-funded savings goals. Then compare MU rates at your eligible share and cap.</p>' +
+          btn('curve', 'Run comparisons') +
+          '<div id="curves"></div></details>'
+        put('advanced', t)
+        const action = (id, mode, done) =>
+          ($(id).onclick = () => {
+            for (let k of ['optimize', 'curve', 'extras']) $(k).disabled = true
+            compute({ ...job, mode }, (result) => {
+              for (let k of ['optimize', 'curve', 'extras']) $(k).disabled = false
+              done(result)
             })
-            manual = true
-            run()
-          }
-      })
-      action('extras', 'extras', (list) => {
-        put(
-          'extraPlans',
-          '<p>Independent simulations with the same coin budget. Burst uses one bar. Farming maximizes expected cases without spending them. Speculative MU includes case credit only if selected.</p>' +
-            list
-              .map((x, i) =>
-                x
-                  ? '<p><b>' +
-                    ['Burst', 'Case farming', 'Speculative MU'][i] +
-                    '</b> · ' +
-                    int(x.damage) +
-                    ' damage · ' +
-                    fmt(x.cases) +
-                    ' expected cases · ' +
-                    fmt(x.profit) +
-                    ' net coins<br>' +
-                    guns[x.gear[0]] +
-                    ' · ' +
-                    ammoNames[x.m] +
-                    ' ammo · ' +
-                    (menuText(x) || 'No meals') +
-                    ' · ' +
-                    x.hits +
-                    ' attempts</p>'
-                  : ''
-              )
-              .join('')
-        )
-      })
-      action('curve', 'curves', ([goals, rates]) => {
-        let line = (v, z) =>
-          z ? [v, int(z.damage), z.hits, fmt(z.spent), fmt(z.profit)] : [v, 'No fit', '—', '—', '—']
-        let cols = ['Damage', 'Hits', 'Spent', 'Profit']
-        put(
-          'curves',
-          tbl(
-            ['Keep/day', ...cols],
-            goals.map((pair) => line(...pair))
-          ) +
+          })
+        action('optimize', 'skills', (x) => {
+          if (!x) return put('suggestion', 'Find a viable self-funded kit first.')
+          const changes = x.levels
+            .map((v, i) => (v === sp[i] ? '' : skills[i] + ' ' + sp[i] + ' → ' + v))
+            .concat(x.mp.map((v, i) => (v === mp[i] ? '' : skills[i] + ' MP ' + mp[i] + ' → ' + v)))
+            .filter(Boolean)
+          put(
+            'suggestion',
+            '<p>Self-funded search uses free SP and MP. Economy, spent MP, extras and locked skills stay fixed. Reset costs excluded.</p>' +
+              (changes.length
+                ? res(
+                    changes.join(' · ') +
+                      '<br>+' +
+                      int(x.result.damage - x.before) +
+                      ' damage/day · ' +
+                      fmt(x.result.profit) +
+                      ' coins left · ' +
+                      x.remaining +
+                      ' SP and ' +
+                      x.freeMP +
+                      ' MP free'
+                  ) + btn('applyRanks', 'Preview these ranks')
+                : 'No improvement found. Allow redistribution or adjust locked ranks to explore more moves.')
+          )
+          if ($('applyRanks'))
+            $('applyRanks').onclick = () => {
+              x.levels.forEach((v, i) => {
+                $('s' + i).value = v
+                $('mp' + i).value = x.mp[i]
+              })
+              manual = true
+              run()
+            }
+        })
+        action('extras', 'extras', (list) => {
+          put(
+            'extraPlans',
+            '<p>Independent simulations with the same coin budget. Burst uses one bar. Farming maximizes expected cases without spending them. Speculative MU includes case credit only if selected.</p>' +
+              list
+                .map((x, i) =>
+                  x
+                    ? '<p><b>' +
+                      ['Burst', 'Case farming', 'Speculative MU'][i] +
+                      '</b> · ' +
+                      int(x.damage) +
+                      ' damage · ' +
+                      fmt(x.cases) +
+                      ' expected cases · ' +
+                      fmt(x.profit) +
+                      ' net coins<br>' +
+                      guns[x.gear[0]] +
+                      ' · ' +
+                      ammoNames[x.m] +
+                      ' ammo · ' +
+                      (menuText(x) || 'No meals') +
+                      ' · ' +
+                      x.hits +
+                      ' attempts</p>'
+                    : ''
+                )
+                .join('')
+          )
+        })
+        action('curve', 'curves', ([goals, rates]) => {
+          let line = (v, z) =>
+            z ? [v, int(z.damage), z.hits, fmt(z.spent), fmt(z.profit)] : [v, 'No fit', '—', '—', '—']
+          let cols = ['Damage', 'Hits', 'Spent', 'Profit']
+          put(
+            'curves',
             tbl(
-              ['MU pay/M', ...cols],
-              rates.map((pair) => line(...pair))
-            )
-        )
-      })
-    })
+              ['Keep/day', ...cols],
+              goals.map((pair) => line(...pair))
+            ) +
+              tbl(
+                ['MU pay/M', ...cols],
+                rates.map((pair) => line(...pair))
+              )
+          )
+        })
+      },
+      () => showPane('inputs')
+    )
   })
 }
 $('war').addEventListener('input', (e) => {
@@ -528,6 +580,9 @@ for (let i of ['start', 'sample'])
     let ex = i === 'sample'
     sourceLabel(ex ? 'Paid example' : 'Example')
     manual = false
+    resetScenario()
+    $('frontQuote').selectedIndex = 0
+    put('quoteTime', '')
     for (let j = 0; j < 6; j++) {
       $('gear' + j).value = j ? 2 : 3
       $('gear' + j).onchange()
@@ -544,7 +599,10 @@ for (let i of ['start', 'sample'])
       click: 20,
       pp: 0.095,
       reward: 25,
-      extra: 0,
+      incomeMode: 'fixed',
+      marginSource: '',
+      adjustment: 0,
+      extra: 117.34,
       goal: 10,
       rank: ex ? 40 : 0,
       bon: ex ? 35 : 0,
@@ -567,4 +625,4 @@ for (let i of ['start', 'sample'])
     run()
   }
 export const { updatePrices, stalePrices } = mountFeeds(prices, stamp, refs, run)
-export { preserveSkills, run, prices, setSkill, skills }
+export { preserveSkills, run, prices, setSkill, skills, resetScenario }

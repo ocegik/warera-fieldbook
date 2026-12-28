@@ -68,6 +68,12 @@ export function meals(count, prices) {
     })
     .reverse()
 }
+export function master(l) {
+  const out = Array(13).fill(0)
+  for (let j of [4, 5, 6, 7, 9, 8, 10, 11, 12, 1].slice(0, Math.max(0, l - 50))) out[j]++
+  for (let j of [4, 5, 6, 7, 9].slice(0, Math.max(0, Math.floor((l - 60) / 2)))) out[j]++
+  return out
+}
 export function masteryCost(levels) {
   return levels.reduce((a, x) => a + 2 ** x - 1, 0)
 }

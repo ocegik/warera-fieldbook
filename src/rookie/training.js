@@ -88,7 +88,7 @@ export const welcome = (icon) => `
     <div data-personal></div>
     </div>
     <a class="dispatchGuide" href="#guide/29">
-      <img src="/items/case2.png" alt="" width="94" height="94">
+      <img src="/items/steel.png" alt="" width="94" height="94">
       <span><small>New guide</small>${topics[29][0]}</span>
       ${icon('ArrowUpRight')}
     </a>

@@ -1,3 +1,4 @@
+import { t } from '../i18n/messages.js'
 import { esc, fmt, fs, int, tbl, val } from '../common.js'
 import { get, save, fetchGame } from '../api.js'
 import { item } from '../media.js'
@@ -97,7 +98,7 @@ function wealth(el, p, onTrack) {
     const button = el.querySelector('[data-balance]')
     if (button)
       button.onclick = () => {
-        if (recording && !confirm('Stop tracking and remove all saved balance readings for this player?'))
+        if (recording && !confirm(t('Stop tracking and remove all saved balance readings for this player?')))
           return
         if (!save(id, recording ? [] : [now])) {
           button.textContent = 'Cannot save on this device'

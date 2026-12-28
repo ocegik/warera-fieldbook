@@ -1,3 +1,5 @@
+import { searchable } from '../i18n/messages.js'
+
 // Topics and search phrases from the 30 Nov – 20 Dec India rookie-chat review.
 // Answers are editorial. Each links back to a numbered, sourced walkthrough.
 export const groups = [
@@ -547,7 +549,10 @@ add(
 export const questions = entries
 const normalize = (s) =>
   s
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
     .toLowerCase()
+    .replaceAll('ß', 'ss')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
 const skip = new Set(
@@ -564,10 +569,10 @@ export function searchQuestions(query, group = -1) {
   return entries
     .filter((q) => group === -1 || q.group === group)
     .map((q) => {
-      const title = normalize(q.title + ' ' + q.tags + ' ' + groups[q.group][0]),
-        body = normalize([q.lead, ...q.steps].join(' '))
+      const title = normalize(searchable([q.title, q.tags, groups[q.group][0]])),
+        body = normalize(searchable([q.lead, ...q.steps]))
       const scores = words.map((w) =>
-        (' ' + normalize(q.title) + ' ').includes(' ' + w + ' ')
+        (' ' + normalize(searchable([q.title])) + ' ').includes(' ' + w + ' ')
           ? 9
           : (' ' + title + ' ').includes(' ' + w + ' ')
             ? 6

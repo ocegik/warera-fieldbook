@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright-core'
+
+const url = new URL(process.env.FIELDBOOK_URL || 'http://127.0.0.1:4173/')
+assert.ok(['localhost', '127.0.0.1'].includes(url.hostname))
+const browser = await chromium.launch({ channel: 'chrome' })
+try {
+  const page = await browser.newPage()
+  const errors = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.route('https://**/*', (route) => route.abort())
+  await page.goto(url.href)
+  const visible = (selector) => page.waitForSelector(selector)
+  const visit = async (route, selector) => {
+    await page.evaluate((r) => (location.hash = r), route)
+    await visible(selector)
+  }
+  const select = async (code) => {
+    await page.selectOption('#siteLanguage', code)
+    await visible('html[lang=' + code + ']')
+  }
+  await visible('#resumeTasks')
+  for (const [code, welcome, steel, title, term] of [
+    ['es', 'Bienvenido a', 'Acero', 'Tu primera sesión', 'empresas'],
+    ['fr', 'Bienvenue sur', 'Acier', 'Votre première session', 'entreprises'],
+    ['de', 'Willkommen bei', 'Stahl', 'Deine erste Spielrunde', 'Unternehmen'],
+    ['en', 'Welcome to', 'Steel', 'Your first session', 'companies']
+  ]) {
+    await select(code)
+    assert.ok((await page.textContent('.welcomeCopy h1')).includes(welcome))
+    assert.ok((await page.title()).includes(welcome))
+    await page.reload()
+    await visible('#resumeTasks')
+    assert.equal(await page.getAttribute('html', 'lang'), code)
+    for (const width of [320, 390, 768, 1024, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 840 })
+      assert.ok(
+        await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth <= innerWidth &&
+            document.querySelector('#startTour').getBoundingClientRect().right <= innerWidth
+        ),
+        code + ' ' + width
+      )
+    }
+    await visit('tools/batch', '#batchStock')
+    await page.fill('#batchStock', '80')
+    await page.fill('#batchPoints', '70')
+    assert.ok((await page.textContent('#batchResult strong')).includes(steel))
+    assert.ok((await page.textContent('#batchResult strong')).includes('7'))
+    await select(code === 'en' ? 'fr' : 'en')
+    assert.equal(await page.inputValue('#batchStock'), '80')
+    await select(code)
+    await visit('guides/All', '#guideQuery')
+    await page.fill('#guideQuery', term)
+    await visible('#books a[href="#guide/29"]')
+    await visit('faq', '#rqSearch input')
+    await page.fill('#rqSearch input', term)
+    await visible('details[data-question="first"]')
+    await visit('guide/9', '#guideLanguage')
+    assert.equal(await page.textContent('#guideTitle'), title)
+    assert.equal(await page.getAttribute('#guideText', 'lang'), code)
+    await visit('guide/29', '#stock-steel')
+    await page.fill('#stock-steel', '11')
+    const other = code === 'fr' ? 'de' : 'fr'
+    await page.selectOption('#guideLanguage', other)
+    await visible('#guideText[lang=' + other + ']')
+    assert.equal(await page.inputValue('#stock-steel'), '11')
+    assert.equal(await page.getAttribute('html', 'lang'), code)
+    await select(code === 'de' ? 'es' : 'de')
+    await visible('#guideText[lang=' + (code === 'de' ? 'es' : 'de') + ']')
+    assert.equal(await page.inputValue('#stock-steel'), '11')
+    await visit('rookie', '#resumeTasks')
+    console.log('Passed', code)
+  }
+  assert.deepEqual(errors, [])
+} finally {
+  await browser.close()
+}

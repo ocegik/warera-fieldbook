@@ -1,3 +1,4 @@
+import { searchable, t } from './i18n/messages.js'
 import { levels } from './rookie/levels.js'
 import { wealthPage } from './rookie/wealth.js'
 import { quote } from './combat/pricing.js'
@@ -94,6 +95,8 @@ import './styles/reading.css'
 import './styles/combat.css'
 import './styles/progress.css'
 import './styles/first-day.css'
+import './styles/decisions.css'
+import { companyPicker } from './planner/companies.js'
 import { firstDay } from './rookie/first-day.js'
 import { combat, currentForecast, useIncome, simulatePlayer } from './combat/lab.js'
 import { projectedSide } from './combat/model.js'
@@ -337,7 +340,7 @@ function find() {
   const draw = () => {
     let q = $('find').value.toLowerCase().trim()
     let pages = Object.entries(nav)
-      .filter(([k, [t]]) => (k + ' ' + t).toLowerCase().includes(q))
+      .filter(([k, [t]]) => searchable([k, t]).includes(q))
       .map(([k, [t, i]]) => link(k, icon(i) + t))
     pages.push(
       ...['mu', 'government', 'politics', 'economy', 'writers']
@@ -359,15 +362,23 @@ function find() {
           pages.push(link('levels/' + level, icon('ChevronsUp') + 'Reach level ' + level))
       }
       for (const [id, name] of Object.entries(toolNames))
-        if ((name + (id === 'batch' ? ' steel iron recipe production' : '')).toLowerCase().includes(q))
+        if (searchable([name, id === 'batch' ? 'steel iron recipe production' : '']).includes(q))
           pages.push(link('tools/' + id, icon('Calculator') + name))
       chapters.forEach((chapter, i) => {
-        if ([chapter.title, ...chapter.tasks.map((t) => t[2])].join(' ').toLowerCase().includes(q))
+        if (searchable([chapter.title, ...chapter.tasks.map((t) => t[2])]).includes(q))
           pages.push(link('checklist/' + (i + 1), icon('ListChecks') + chapter.title))
       })
     }
     let books = guides
-      .filter((c) => [...topics[c.n], c.title, c.md].join(' ').toLowerCase().includes(q))
+      .filter((c) =>
+        (
+          searchable([...topics[c.n], c.title]) +
+          ' ' +
+          c.md.toLowerCase() +
+          ' ' +
+          c.languages.get('en').md.toLowerCase()
+        ).includes(q)
+      )
       .sort((a, b) => Number(b.title.toLowerCase().includes(q)) - Number(a.title.toLowerCase().includes(q)))
       .map((c) => link('guide/' + c.n, icon('BookOpen') + esc(topics[c.n][0])))
     const rookieHits = q
@@ -480,6 +491,51 @@ function bounties() {
     .filter((s) => s.rate > 0)
     .sort((a, b) => b.rate - a.rate)
 }
+function updateBountyChoices() {
+  const selector = $('frontQuote')
+  const fronts = state.battles
+    .filter((b) => b.currentRound?.isActive !== false)
+    .flatMap(sides)
+    .filter((s) => s.country && s.rate > 0 && Number.isFinite(s.rate) && Number.isFinite(s.pool))
+    .sort((a, b) => b.rate - a.rate)
+  selector.replaceChildren(new Option(fronts.length ? 'Use a funded side…' : 'No funded sides available', ''))
+  for (const [i, s] of fronts.entries()) {
+    const battle = state.battles.find((b) => b._id === s.bid)
+    const region = state.regions[battle.defender?.region]?.name || s.bid.slice(-6)
+    selector.add(
+      new Option(
+        (state.country[s.country]?.name || 'Country') +
+          ' · ' +
+          s.side +
+          ' · ' +
+          region +
+          ' · ' +
+          fmt(s.rate) +
+          ' G/M · ' +
+          fmt(s.pool) +
+          ' G left',
+        i + 1
+      )
+    )
+  }
+  const checked = state.battleTime?.slice(0, 16).replace('T', ' ')
+  selector.onchange = () => {
+    const side = fronts[selector.selectedIndex - 1]
+    if (!side) return
+    $('bountyRate').value = side.rate
+    $('pool').value = side.pool
+    $('personal').value = $('bountyShare').value = 0
+    $('quoteTime').textContent =
+      'Copied ' + selector.selectedOptions[0].text + ' · ' + checked + ' UTC. Select again to update.'
+    markCustom()
+    run()
+  }
+}
+for (const field of ['pool', 'bountyRate'])
+  $(field).oninput = () => {
+    $('frontQuote').selectedIndex = 0
+    put('quoteTime', '')
+  }
 function fightrow(b, details = false) {
   let [a, d] = sides(b),
     r = b.currentRound || {},
@@ -1299,7 +1355,10 @@ function economy() {
     bind('replaceFleet', () => {
       const chosen = companies.filter((_, i) => $('inc' + i).checked)
       if (!chosen.length) return notify('Choose at least one company.')
-      if (fleet.length && !confirm('Replace the saved fleet on this device with these selected companies?'))
+      if (
+        fleet.length &&
+        !confirm(t('Replace the saved fleet on this device with these selected companies?'))
+      )
         return
       fleet = chosen
       incomingCompanies = null
@@ -1515,7 +1574,7 @@ function sendCombat(b) {
       $('ex' + i).value = b.extra[i]
     })
     for (const k of ['ae', 'click', 'pp', 'reward']) $(k).value = 0
-    $('extra').value = b.income
+    planner.fixedIncome(b.income)
     $('goal').value = b.target
     $('rank').value = b.rank
     $('bon').value = b.bonus
@@ -1556,8 +1615,8 @@ function loadBuild(p, gear, budget) {
   })
   $('rank').value = rank
   for (const k of ['ae', 'reward', 'click', 'pp', 'extra', 'rateM', 'coverPct', 'cap']) $(k).value = 0
+  planner.fixedIncome(budget?.income ?? 0)
   if (budget) {
-    $('extra').value = budget.income
     $('goal').value = budget.target
     $('bon').value = budget.bonus
     $('ammo').value = budget.ammo
@@ -1587,7 +1646,7 @@ function loadBuild(p, gear, budget) {
         ? 'Equipped rolls locked. Check the replacement estimates.'
         : 'Kit unavailable or invalid. Using auto search.') +
       (budget
-        ? ' Your daily budget is in Other net coins/day. The planner models 2–4 companies. Check that this income still fits your active slots and temporary bonuses.'
+        ? ' Your income is a fixed daily amount. The planner models 2–4 companies. Check that this income still fits your active slots and temporary bonuses.'
         : ' Enter income and check active companies. Verify temporary bonuses.') +
       (warnings.length ? ' Unsupported bonuses omitted · ' + warnings.join(', ') : '') +
       '</p>'
@@ -2212,16 +2271,23 @@ const readForm = () =>
     ])
   )
 function loadForm(obj) {
+  // Older saves used a single adjustment field alongside production income.
+  if (!Object.hasOwn(obj, 'incomeMode'))
+    obj = { ...obj, incomeMode: 'work', adjustment: obj.extra ?? 0, extra: 0 }
+  put('profileNote', '')
+  $('frontQuote').selectedIndex = 0
+  put('quoteTime', '')
   $('lv').value = obj.lv
   $('n').value = obj.n
   setSkill()
   for (let el of $('war').querySelectorAll('input,select')) {
-    if (!Object.hasOwn(obj, el.id)) continue
+    if (el.id === 'frontQuote' || !Object.hasOwn(obj, el.id)) continue
     if (el.type === 'checkbox') el.checked = !!obj[el.id]
     else el.value = obj[el.id]
   }
   planner.showPane('results', true)
   editVersion++
+  planner.resetScenario()
   buildOwner = 'saved'
   planner.sourceLabel('Saved')
   planner.preserveSkills()
@@ -2441,7 +2507,8 @@ function navigate(event) {
     paint()
   }
   window.scrollTo(0, 0)
-  if (!document.querySelector('.refreshBar').hidden && !state.loaded && !$('sync').disabled) sync()
+  if (path !== 'log' && !document.querySelector('.refreshBar').hidden && !state.loaded && !$('sync').disabled)
+    sync()
 }
 async function sync() {
   $('sync').disabled = true
@@ -2485,6 +2552,7 @@ async function sync() {
   await equipment
   document.dispatchEvent(new Event('fieldbook:prices'))
   state.country = Object.fromEntries(state.countries.map((c) => [c._id, c]))
+  updateBountyChoices()
   state.loaded = true
   state.time =
     (state.errors.length === jobs.length + 1
@@ -2567,59 +2635,23 @@ async function offerCompanies(player) {
   const host = $('profileNote')
   const panel = document.createElement('div')
   panel.className = 'baseEstimate'
-  panel.textContent = 'Checking your companies…'
   host.append(panel)
-  try {
-    const { ids, valid } = await publicCompanies(player._id, prices)
-    if (!panel.isConnected || myPlayer()?.id !== player._id) return panel.remove()
-    const rows = valid.filter((c) => !c.disabled && !c.isDisabled)
-    if (!rows.length) return panel.remove()
-    const choices = rows
-      .map(
-        (c, i) =>
-          `<label><input type="checkbox" ${i < val('n') ? 'checked' : ''}> ${item(c.itemCode)} ${label(c.itemCode)} · AE ${c.activeUpgradeLevels.automatedEngine}</label>`
-      )
-      .join('')
-    panel.innerHTML = `<b>Estimate from my companies</b><small>${rows.length} available of ${ids.length} · Choose up to your active slot count.</small>
-      <div>${choices}</div><output></output>
-      <small>Base engines at current planner prices, after ingredients. Assumes full production and sales. Deduct payroll separately.</small>
-      <button>Replace income with estimate</button>`
-    const button = panel.querySelector('button')
-    const estimate = () => {
-      const selected = rows.filter((_, i) => panel.querySelectorAll('input')[i].checked)
-      const goods = products(prices)
-      const total = selected.reduce(
-        (sum, c) =>
-          sum + 24 * c.activeUpgradeLevels.automatedEngine * goods.find((g) => g.k === c.itemCode).v,
-        0
-      )
-      button.disabled = !selected.length || selected.length > val('n') || !Number.isFinite(total)
-      panel.querySelector('output').textContent = button.disabled
-        ? 'Check selected companies'
-        : fmt(total) + ' coins/day before wages'
-      return Math.floor(total * 100) / 100
-    }
-    panel.oninput = (e) => {
-      e.stopPropagation()
-      estimate()
-    }
-    button.onclick = () => {
-      const total = estimate()
-      if (button.disabled) return
-      for (const k of ['ae', 'click', 'pp', 'reward']) $(k).value = 0
-      $('extra').value = total
-      panel.querySelector('output').textContent =
-        fmt(total) + ' added to Other net coins/day. Other income inputs were reset.'
+  const update = await companyPicker(
+    panel,
+    player._id,
+    prices,
+    () => val('n'),
+    (total) => {
+      planner.fixedIncome(total)
+      notify('Daily net income set to ' + fmt(total) + ' G. Review it after price changes.')
       run()
     }
-    estimate()
+  )
+  if (panel.isConnected)
     updateEstimate = () => {
-      if (panel.isConnected) estimate()
+      if (panel.isConnected) update?.()
       else updateEstimate = null
     }
-  } catch {
-    panel.remove()
-  }
 }
 let updateEstimate = null
 $('n').addEventListener('input', () => updateEstimate?.())

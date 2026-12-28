@@ -144,5 +144,30 @@
     "group": "First steps",
     "edition": "20 Dec 2026",
     "refs": "### Sources and further reading\n\n- [HiThere · Updated Guide For New Players (Giveaway Included) · 20 Dec 2026](https://app.warera.io/article/6b25f710a050ad744f9d5cc6)\n- [Game configuration](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [Mission calendar](https://api2.warera.io/trpc/gameConfig.getDates)\n- [Company upgrades](#guide/15)\n- [Workers and training](#guide/17)"
+  },
+  {
+    "n": 30,
+    "group": "Combat",
+    "refs": "\n\n### Sources and further reading\n\n- [War Era game settings](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [RealMarijn · Fight Skills Mechanics Guide](https://warera.io/en/articles/fighting-skills-mechanics-guide-ca4d94)\n- [Gyro_Zeppeli · Using the Intel build tool](https://warera.io/en/articles/war-era-build-tool-guide-warera-intel-0f0c5d)\n- [WarEra Simulator · Combat](https://sim.warera.app/combat)"
+  },
+  {
+    "n": 31,
+    "group": "Reference",
+    "refs": "\n\n### Sources and further reading\n\n- [Official · v0.28.3 · Private wealth history](https://warera.io/en/articles/v0-28-3-beta-mu-types-league-b10133)\n- [War Era API documentation](https://api2.warera.io/docs/)\n- [Staff clarification on API use](https://app.warera.io/article/6b16d6d6b6d5f27038788560)"
+  },
+  {
+    "n": 32,
+    "group": "Builds",
+    "refs": "\n\n### Sources and further reading\n\n- [War Era game settings](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [War Era reference prices](https://api2.warera.io/trpc/itemTrading.getPrices)\n- [Economic Skills Mechanics Guide](https://warera.io/id/articles/economic-skills-mechanics-guide-53b213)\n- [WealthRate · Compare market spreads](https://wealthrate.warera.app/)"
+  },
+  {
+    "n": 33,
+    "group": "Permanent war",
+    "refs": "\n\n### Sources and further reading\n\n- [War Era API documentation](https://api2.warera.io/docs/)\n- [Official · Mercenary auctions](https://warera.io/en/articles/v0-24-4-beta-mercenary-auctions-a35b6f)\n- [Official · v0.28.3 · Private wealth history](https://warera.io/en/articles/v0-28-3-beta-mu-types-league-b10133)\n- [Polko14 · War skill optimizer](https://warera.polko14.com/damage/)"
+  },
+  {
+    "n": 34,
+    "group": "Builds",
+    "refs": "\n\n### Sources and further reading\n\n- [Official · v0.28.6 · Mastery](https://warera.io/en/articles/v0-28-6-prestige-mastery-39d441)\n- [War Era game settings](https://api2.warera.io/trpc/gameConfig.getGameConfig)\n- [RealMarijn · Fight Skills Mechanics Guide](https://warera.io/en/articles/fighting-skills-mechanics-guide-ca4d94)\n- [Gyro_Zeppeli · Using the Intel build tool](https://warera.io/en/articles/war-era-build-tool-guide-warera-intel-0f0c5d)"
   }
 ]

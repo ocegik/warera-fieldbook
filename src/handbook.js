@@ -2,7 +2,8 @@ import { mountSupplyPlan } from './rookie/supply.js'
 import { mountCheck, comparisons } from './guide-data.js'
 import { marked } from 'marked'
 import DOMPurify from 'dompurify'
-import guides from './guides.js'
+import guides, { guideLanguage, loadGuides, preferGuides } from './guides.js'
+import { searchable } from './i18n/messages.js'
 import { languageName } from './guide-text.js'
 import { questions } from './rookie/questions.js'
 import { topics } from './guide-topics.js'
@@ -60,7 +61,8 @@ const featured = [
   ]
 ]
 const browseOrder = [
-  29, 26, 19, 23, 9, 15, 22, 13, 21, 25, 11, 12, 1, 2, 3, 4, 5, 6, 7, 8, 10, 14, 16, 17, 18, 20, 24, 27, 28
+  29, 30, 32, 31, 33, 34, 26, 19, 23, 9, 15, 22, 13, 21, 25, 11, 12, 1, 2, 3, 4, 5, 6, 7, 8, 10, 14, 16, 17,
+  18, 20, 24, 27, 28
 ]
 const starterIds = starter.map(([n]) => n)
 const readingOrder = [
@@ -181,7 +183,7 @@ export function createHandbook({ icon, paint, notify, modal, toolNames }) {
       ${
         g.n === 29
           ? '<div class="cover supplyCover"><span class="newGuide">New guide</span><img src="/items/steel.png" alt=""><img src="/items/pickaxe.png" alt=""></div>'
-          : `<div class="cover"><img src="${screen(image)}" alt="" style="object-position:50% ${y}%" loading="${i < 3 ? 'eager' : 'lazy'}"></div>`
+          : `<div class="cover">${g.n >= 30 ? '<span class="newGuide">New guide</span>' : ''}<img src="${screen(image)}" alt="" style="object-position:50% ${y}%" loading="${i < 3 ? 'eager' : 'lazy'}"></div>`
       }
       <div class="chapterBody"><div class="chapterMeta">${meta(g)}</div><h3>${esc(topics[g.n][0])}</h3><p>${topics[g.n][1]}</p>
       ${checked(g) ? `<span class="readBadge">${icon('CircleCheck')} Completed</span>` : ''}
@@ -229,20 +231,22 @@ export function createHandbook({ icon, paint, notify, modal, toolNames }) {
         .map((n) => guides[n - 1])
         .filter((g) => {
           if (favorites ? !bookmarks.includes(g.n) : !unfiltered && group !== g.group) return false
-          const text = [
-            ...topics[g.n],
-            g.title,
-            g.group,
-            g.md,
-            ...walkthrough(g.n).flatMap((s) => s.slice(2, 4))
-          ]
-            .join(' ')
-            .toLowerCase()
+          const text =
+            searchable([
+              ...topics[g.n],
+              g.title,
+              g.group,
+              ...walkthrough(g.n).flatMap((s) => s.slice(2, 4))
+            ]) +
+            ' ' +
+            g.md.toLowerCase() +
+            ' ' +
+            g.languages.get('en').md.toLowerCase()
           return terms.every((term) => text.includes(term))
         })
       if (query.trim()) {
         const score = (g) =>
-          terms.filter((term) => [...topics[g.n], g.title].join(' ').toLowerCase().includes(term)).length
+          terms.filter((term) => searchable([...topics[g.n], g.title]).includes(term)).length
         matches.sort((a, b) => score(b) - score(a))
       }
       $('guideCount').textContent = matches.length
@@ -361,7 +365,10 @@ export function createHandbook({ icon, paint, notify, modal, toolNames }) {
       DOMPurify.sanitize(
         marked.parse(
           md
-            .replace(/\[game feed\]\(https:\/\/api2\.warera\.io[^)]*\)/g, '[WarEra market](#market)')
+            .replace(
+              /\[([^\]]+)\]\(https:\/\/api2\.warera\.io\/trpc\/itemTrading\.getPrices\)/g,
+              '[$1](#market)'
+            )
             .replace(/^- \[[^\]]+\]\(https:\/\/api2\.warera\.io.*$\n?/gm, '')
             .replace('official public API data displays', 'displaying public game information')
             .replaceAll('configuration', 'ruleset')
@@ -376,7 +383,7 @@ export function createHandbook({ icon, paint, notify, modal, toolNames }) {
           ] || ['tools/' + k, toolNames[k]]
           return `<a class="btn" href="#${route}">Open ${title} ${icon('ArrowRight')}</a>`
         })
-    const languages = [...g.languages.keys()].sort()
+    const languages = [...g.available].sort()
     const relatedAnswers = questions.filter((q) => q.guide === g.n)
     const index = readingOrder.indexOf(g)
     const stage = starterIds.indexOf(g.n)
@@ -391,7 +398,12 @@ export function createHandbook({ icon, paint, notify, modal, toolNames }) {
         23: ['desk/mu', 'Find a unit'],
         24: ['desk/politics', 'Explore politics'],
         25: ['desk/government', 'View government'],
-        29: ['tools/batch', 'Calculate a batch']
+        29: ['tools/batch', 'Calculate a batch'],
+        30: ['combat', 'Open combat'],
+        31: ['log', 'Compare wealth'],
+        32: ['planner', 'Plan your budget'],
+        33: ['planner', 'Compare payouts'],
+        34: ['combat', 'Try Mastery ranks']
       }[g.n] || related[g.group]
     const neighbor = (other, forward) =>
       other
@@ -432,11 +444,19 @@ export function createHandbook({ icon, paint, notify, modal, toolNames }) {
       const { title, md } = g.languages.get(language)
       const [intro, ...rest] = md.split('\n\n')
       const goal = language === 'en' && starterGoals[g.n]
+      const notice = {
+        es: 'Traducción automática con revisión parcial. Si tienes dudas, consulta la versión en inglés.',
+        fr: 'Traduction automatique partiellement relue. En cas de doute, consultez la version anglaise.',
+        de: 'Maschinell übersetzt und teilweise geprüft. Im Zweifel gilt die englische Fassung.'
+      }[language]
       const supply = $('supplyPlan')
       $('guideTitle').textContent = language === 'en' ? topics[g.n][0] : title
       document.title = $('guideTitle').textContent + ' | ' + siteName
       put('guideIntro', render(goal || intro))
-      put('guideText', `<div class="writtenHead" lang="en" dir="ltr">${icon('BookOpen')} Written guide</div>${render(goal ? md : rest.join('\n\n'))}`)
+      put(
+        'guideText',
+        `<div class="writtenHead" dir="ltr">${icon('BookOpen')} Written guide</div>${notice ? '<p class="translationNote">' + notice + '</p>' : ''}${render(goal ? md : rest.join('\n\n'))}`
+      )
       for (const id of ['guideTitle', 'guideIntro', 'guideText', 'outline']) {
         $(id).lang = language
         $(id).dir = 'auto'
@@ -454,16 +474,26 @@ export function createHandbook({ icon, paint, notify, modal, toolNames }) {
         $('outline').appendChild(jump)
       }
     }
-    const preferred = get('guideLanguage', 'en')
+    const preferred = guideLanguage()
     const current = g.languages.has(preferred) ? preferred : 'en'
     showText(current)
     const picker = $('guideLanguage')
     if (picker) {
       for (const code of languages) picker.add(new Option(languageName(code), code))
       picker.value = current
-      picker.onchange = () => {
-        save('guideLanguage', picker.value)
-        showText(picker.value)
+      picker.onchange = async () => {
+        const language = picker.value
+        try {
+          await loadGuides(language)
+        } catch {
+          picker.value = $('guideTitle').lang
+          notify('Could not load this language. Please try again.')
+          return
+        }
+        if (!picker.isConnected || picker.value !== language) return
+        preferGuides(language)
+        save('guideLanguage', language)
+        showText(language)
         paint()
       }
     }

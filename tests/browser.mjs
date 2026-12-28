@@ -216,10 +216,10 @@ try {
   await visible('#resumeTasks')
   await page.goto(url.href + '#guides')
   await visible('#guideQuery')
-  assert.equal(await page.locator('.chapter').count(), 29)
+  assert.equal(await page.locator('.chapter').count(), 34)
   assert.equal(
     new Set(await page.locator('.chapter>a').evaluateAll((links) => links.map((a) => a.hash))).size,
-    29
+    34
   )
   // The landing page reuses the chapter state. Check completion and undo at phone size.
   assert.deepEqual(await page.locator('.pathCards a').evaluateAll((as) => as.map((a) => a.hash)), [
@@ -300,9 +300,9 @@ try {
   await visible('#books.list')
   assert.equal(await page.inputValue('#guideQuery'), 'bounties')
   await page.click('.subjects [href="#guides/Builds"]')
-  await page.waitForSelector('#guideCount:text-is("2")')
+  await page.waitForSelector('#guideCount:text-is("4")')
   await page.click('#gridChoice')
-  for (let n = 1; n <= 29; n++) {
+  for (let n = 1; n <= 34; n++) {
     await page.goto(url.href + '#guide/' + n)
     await visible('#fav[data-save="' + n + '"]')
     assert.equal(await page.locator('#handbook a[href*="api2.warera.io"]').count(), 0)

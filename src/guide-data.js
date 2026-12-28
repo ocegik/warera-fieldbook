@@ -74,7 +74,7 @@ function rules(c, n) {
       ],
       'These are standard battle values. Armor and Dodge can lower the Health you spend.'
     )
-  if ([2, 13, 14].includes(n))
+  if ([2, 13, 14, 34].includes(n))
     return data(
       [
         ['Reset cooldown', number(user.resetSkillDaysCooldown) + ' days'],
@@ -222,8 +222,19 @@ function checkFor(n) {
       [url('tradingOrder.getTopOrders', { itemCode: 'concrete', limit: 8 })],
       null
     ]
-  if ([1, 7, 15, 16].includes(n)) return ['Compare production returns', [links.prices, links.cfg], production]
-  if ([4, 6].includes(n)) return ['Check open bounties', [links.battles], bounties]
+  if ([1, 7, 15, 16, 32].includes(n))
+    return ['Compare production returns', [links.prices, links.cfg], production]
+  if ([4, 6, 33].includes(n)) return ['Check open bounties', [links.battles], bounties]
+  if (n === 31)
+    return [
+      'Check the UTC day boundary',
+      [links.dates],
+      (d) =>
+        data(
+          [['Next day · your time', new Date(number(Date.parse(d.nextDayAt))).toLocaleString('en-GB')]],
+          'Visit or refresh on each side of this time to record two different days.'
+        )
+    ]
   if (n === 12 || n === 29) return ['Check mission resets', [links.dates], (d) => dates(d, false)]
   if (n === 24 || n === 25) return ['Check election dates', [links.dates], (d) => dates(d, true)]
   if ([10, 28].includes(n)) return ['Latest official announcements', [official], latest]
@@ -241,7 +252,7 @@ function checkFor(n) {
           'Use these figures as a starting point. Compare the hourly pay on your job offer with the added output.'
         )
     ]
-  if ([3, 8, 18, 21].includes(n)) {
+  if ([3, 8, 18, 21, 30].includes(n)) {
     const codes = n === 18 ? ['scraps', 'steel', 'concrete'] : ['bread', 'steak', 'cookedFish']
     return [
       n === 18 ? 'Check material prices' : 'Compare food prices',
@@ -324,7 +335,11 @@ export function comparisons(n) {
     19: ['spy', 'arcana'],
     20: ['combat'],
     21: ['combat'],
-    27: ['spy']
+    27: ['spy'],
+    30: ['combat'],
+    32: ['spy'],
+    33: ['polko'],
+    34: ['combat', 'polko']
   }[n]
   if (!keys) return ''
   return (

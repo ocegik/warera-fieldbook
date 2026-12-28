@@ -1,0 +1,312 @@
+/* Budget decisions and profile readings share the existing console theme. */
+.taskHead,
+.weIntro,
+.combatPlan,
+.planOrder,
+.taskSwitch,
+.combatEstimate {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.taskHead,
+.weIntro {
+  margin-bottom: 18px;
+}
+.taskHead a,
+.combatStart a,
+.termsHint {
+  color: #ffa474;
+  font-size: 0.88rem;
+}
+.taskHead a:hover,
+.combatStart a:hover {
+  text-decoration: underline;
+}
+.taskSwitch {
+  gap: 4px;
+}
+.taskSwitch button {
+  padding: 7px 11px;
+  font-size: 0.86rem;
+}
+.taskSwitch [aria-pressed='true'],
+#simLab #autoPack:enabled {
+  background: #40291e;
+  border-color: #b75d36;
+  color: #ffad81;
+}
+#simLab #autoPack:hover:enabled,
+.taskSwitch button:hover {
+  background: #59321f;
+}
+.combatStart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 0.75fr) auto;
+  align-items: center;
+  gap: 14px 24px;
+  padding: 15px 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #1a1c1e;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+.combatStart .simFields {
+  margin: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.combatStart strong {
+  font-size: 1.1rem;
+}
+.combatStart small,
+.simWindow > p,
+#budgetLine small {
+  display: block;
+  font-size: 0.84rem;
+  color: #c0c3c6;
+  line-height: 1.45;
+  margin: 3px 0;
+}
+.combatEstimate {
+  gap: 6px;
+  flex-direction: column;
+  align-items: stretch;
+}
+.combatPlan {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.combatPlan .gain {
+  color: #83e3b5;
+}
+.combatPlan .loss {
+  color: #ff998d;
+}
+#simLab .simKpis {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+#simLab .simKpis > div {
+  border-top: none;
+}
+#simLab .simWindow > p {
+  margin: 12px 16px 0;
+  font-size: 0.84rem;
+  color: #c5c7cb;
+}
+#simLab input:invalid {
+  border-color: #ed897e;
+}
+#war [hidden],
+body[data-section='log'] :is(#feedStatus, #sync) {
+  display: none;
+}
+#war .warControls > label:has(#incomeMode),
+#workFields > label {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  color: #c9cccf;
+}
+#war select {
+  max-width: 100%;
+}
+#war #budgetLine {
+  border-left: 3px solid var(--orange);
+  padding: 8px 14px;
+  background: #ffffff05;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+#budgetLine b {
+  display: block;
+  font-size: 1.05rem;
+  margin: 4px 0;
+}
+#war #allocation {
+  margin-bottom: 12px;
+  font-size: 0.76rem;
+}
+#war .termsHint {
+  grid-column: 2/-1;
+  text-align: right;
+}
+.planOrder {
+  margin: 15px 0 0;
+  background: #76e1b00c;
+  color: #98e5c4;
+  border: 1px solid #76e1b030;
+  padding: 10px 14px;
+  font-size: 0.93rem;
+  border-radius: 6px;
+  gap: 6px;
+}
+.baseEstimate label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: capitalize;
+}
+.baseEstimate input[type='number'] {
+  min-width: 80px;
+  width: 108px;
+}
+#main .wealthPage h1,
+#main .wealthPage h2 {
+  margin: 0;
+}
+#main .wealthPage h2 {
+  font: 700 1.55rem var(--headline);
+  text-transform: uppercase;
+}
+.weIntro {
+  border-left: 3px solid var(--orange);
+  padding: 16px 20px;
+  background: linear-gradient(110deg, #33241c, #1b1d1f 63%);
+  border-radius: 5px;
+}
+.weIntro > div:first-child {
+  flex: 1 1 300px;
+}
+.weIntro p {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+}
+.weIntro .weActions {
+  margin: 0;
+}
+#weCompare .weActions {
+  gap: 12px;
+  margin-top: 16px;
+}
+.weAssets {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  padding: 18px 0 12px;
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+}
+.weAssets b {
+  display: block;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+  font: 500 0.94rem var(--mono);
+}
+.weAssets > div:first-child b,
+.weAssets small.dashPositive {
+  color: #80dcb9;
+}
+.weAssets small.dashNegative {
+  color: #ff948b;
+}
+#weHistory .scroll {
+  max-height: 310px;
+  margin: 12px 0;
+}
+.wePair input[readonly] {
+  background: transparent;
+  color: #ecf1ef;
+  border-style: dashed;
+}
+@media (max-width: 900px) {
+  .combatStart {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+  .combatStart > div:first-child {
+    grid-column: 1/-1;
+  }
+  .weAssets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .combatStart {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+  .combatEstimate {
+    flex-direction: row;
+  }
+  .combatEstimate button,
+  .combatPlan button {
+    flex: auto;
+  }
+  #simLab .simKpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #simLab .simKpis > div:nth-child(n + 3) {
+    border-top: 1px solid var(--thin);
+  }
+  .weAssets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .weIntro,
+  .weIntro .weActions {
+    gap: 10px;
+  }
+  .weIntro {
+    padding: 14px;
+  }
+  .combatPlan b {
+    font-size: 0.9rem;
+  }
+  .taskHead {
+    gap: 8px;
+  }
+}
+.baseEstimate details[open] > :is(small, output, button, div, label) {
+  display: flex;
+  margin-top: 10px;
+}
+.baseEstimate details > div {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.baseEstimate details > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#war .baseEstimate details {
+  padding: 0;
+  border: 0;
+}
+#war #frontQuote,
+#marginSource,
+#incomeMode {
+  min-width: 0;
+  width: 100%;
+  text-overflow: ellipsis;
+}
+#quoteTime {
+  display: block;
+  color: #ffb98a;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+@media (max-width: 580px) {
+  #planner .pageTitle > div:first-child {
+    display: block;
+  }
+  #planner .overline {
+    display: none;
+  }
+  #main #planner h1 {
+    font-size: 2rem;
+    margin: 0 0 6px;
+  }
+  #planner .pageActions button {
+    font-size: 0.84rem;
+  }
+  #planner .pageTitle {
+    flex-direction: column;
+    align-items: start;
+  }
+  #planner .pageActions svg {
+    display: none;
+  }
+}

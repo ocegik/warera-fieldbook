@@ -465,7 +465,12 @@ export const tours = {
   26: ['dec-20-atlas', 57, 'atlas layer regions border map'],
   27: ['dec-20-territory', 34, 'country layer alliance resources totals'],
   28: ['dec-layers', 34, 'graphics progression profile ranks'],
-  29: ['dec-workshop', 0, 'set view metals inputs wages price sides']
+  29: ['dec-workshop', 0, 'set view metals inputs wages price sides'],
+  30: ['dec-tripoli', 68, 'bars stats packed ammo gear'],
+  31: ['dec-20-wealth', 52, 'wealth chart bag packed price'],
+  32: ['dec-workshop', 55, 'view work inputs wages price'],
+  33: ['dec-fronts', 80, 'priorities sides bounty rate timer contracts'],
+  34: ['dec-combat', 36, 'profile skills attack dodge reset']
 }
 export const walkthrough = (n) => tours[n][2].split(' ').map((key) => steps[key])
 

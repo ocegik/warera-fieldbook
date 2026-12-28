@@ -1,0 +1,125 @@
+#masthead .languagePicker {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 12px 0 0;
+  height: 40px;
+  min-width: 54px;
+  font: 600 0.84rem var(--display);
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 6px;
+}
+.languagePicker svg {
+  color: var(--gold);
+}
+.languagePicker:hover {
+  background: #ffffff0d;
+}
+.languagePicker:focus-within {
+  outline: 2px solid var(--orange);
+}
+#siteLanguage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+#guideLanguage {
+  width: auto;
+  min-height: 42px;
+}
+html:not([lang='en']) #main :is(h1, h2, h3, button, .btn, strong) {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+@media (max-width: 1420px) {
+  #masthead #lookup kbd {
+    display: none;
+  }
+  #masthead #lookup {
+    margin-right: 4px;
+  }
+  #masthead #primary {
+    gap: 14px;
+  }
+  #masthead #menu {
+    margin-left: 12px;
+  }
+}
+@media (min-width: 1021px) and (max-width: 1240px) {
+  #masthead #account {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  #masthead #account :is(.accountName, .lucide-chevron-down) {
+    display: none;
+  }
+  #masthead #primary a,
+  #masthead #menu {
+    font-size: 0.84rem;
+  }
+}
+@media (max-width: 580px) {
+  #masthead .languagePicker {
+    margin: 0;
+    min-width: 40px;
+    height: 36px;
+  }
+  #masthead #menu {
+    margin-left: 4px;
+  }
+}
+@media (max-width: 460px) {
+  #masthead .languagePicker svg {
+    display: none;
+  }
+  #masthead .languagePicker {
+    min-width: 32px;
+    color: var(--gold);
+  }
+  #masthead .wordmark span {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  html:not([lang='en']) .welcomeCopy {
+    width: 100%;
+  }
+  html:not([lang='en']) .welcomeActions > :is(a, button) {
+    min-width: 0;
+    white-space: normal;
+    line-height: 1.15;
+    justify-content: center;
+    text-align: center;
+    text-wrap: balance;
+  }
+  html:not([lang='en']) .welcomeActions svg {
+    flex: none;
+    width: 16px;
+  }
+  html:not([lang='en']) #main .welcomeCopy h1 {
+    font-size: min(14vw, 4rem);
+  }
+}
+@media (max-width: 380px) {
+  html:not([lang='en']) #main .welcomeCopy h1 {
+    font-size: 12.5vw;
+  }
+  html:not([lang='en']) .dayActions {
+    flex-wrap: wrap;
+  }
+}
+
+#guideText .translationNote {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin: 0 0 1.25rem;
+}

@@ -1,3 +1,5 @@
+import { t } from '../i18n/messages.js'
+import { companyPicker } from '../planner/companies.js'
 import { production, quote, incomeFromWork } from './pricing.js'
 import {
   budgetDialog,
@@ -111,6 +113,7 @@ export function currentForecast(planner) {
 export function combat(ctx) {
   const { icon, paint, modal, planner, notify, account, signal, send } = ctx
   const host = $('view')
+  let pendingImport = false
   const live = () => !signal.aborted && !!$('simLab')
   const dialog = () => $('dialog').close()
   let timer
@@ -136,7 +139,7 @@ export function combat(ctx) {
   function draw(patch = false) {
     const b = build
     const opts = optionsFor(b, planner.prices, planner.gearCosts)
-    if (win === 3 && !b.reading) win = 1
+    if (win === 3 && !b.reading) win = 2
     const series = windows.slice(0, b.reading ? 4 : 3).map((_, i) => forecast(opts, i, b.food, b.funded))
     const x = series[win]
     const s = opts.skill,
@@ -145,8 +148,8 @@ export function combat(ctx) {
       dodge = 4 * s[9] + r[4]
     const values = [
       100 + 25 * s[4] + r[0] + 4 * Math.max(0, 50 + 5 * s[5] + r[5] - 100),
-      50 + s[5] * 5 + r[5] + '%',
-      10 + s[6] * 5 + r[6] + '%',
+      Math.min(100, 50 + s[5] * 5 + r[5]) + '%',
+      Math.min(100, 10 + s[6] * 5 + r[6]) + '%',
       100 + s[7] * 20 + r[1] + 4 * Math.max(0, 10 + s[6] * 5 + r[6] - 100) + '%',
       armor,
       dodge,
@@ -166,17 +169,42 @@ export function combat(ctx) {
     const pts = mode === 'mp' ? mp : sp
     const metric = (glyph, label, value, cls = '') =>
       `<div><small>${icon(glyph)}${label}</small><strong class="${cls}">${value}</strong></div>`
+    const daily = series[2]
+    const cap = b.income - b.target
+    const auto = !b.funded && cap >= 0 ? forecast({ ...opts, ammo: 3 }, 2, b.food, true) : null
+    const budgetTip =
+      !daily || cap < 0
+        ? cap < 0
+          ? 'Enter daily earnings above ' + fmt(b.target) + ' G to fund this plan.'
+          : 'No hits fit. Try cheaper gear or turn off the pill.'
+        : daily.spent > cap + 1e-7
+          ? 'Over budget by ' + fmt(daily.spent - cap) + ' G. Limit daily hits or use auto supplies.'
+          : int(daily.hits) + ' hits/day · ' + fmt(daily.spent) + ' G cost · ' + fmt(daily.profit) + ' G left'
+    const windowTip = [
+      'One full bar of health and hunger. No regeneration.',
+      'Full bars plus eight hours of recovery.',
+      b.pill
+        ? 'One pill window with 1.7 bars of recovery budgeted.'
+        : '24 hours of recovery, with no extra starting bar.',
+      'Current HP and whole hunger slots at import. No regeneration.'
+    ][win]
     const html = `<div id="simLab">
       <div class="simToolbar"><h1>Combat simulator</h1>
         <div class="simButtons"><button id="simLoad">${icon('UserRoundPlus')}${myPlayer() ? 'Load my player' : 'Import player'}</button><button id="simBuilds">${icon('Bookmark')} Builds</button><button class="btn" id="simOptimize">${icon('Zap')} Optimize</button></div>
       </div>
-      <div class="simKpis">
-        ${metric('Crosshair', windows[win] + ' damage', x ? int(x.damage) : '—', 'heat')}
-        ${metric('Coins', 'Cost / 1M', x ? fmt((x.spent * 1e6) / x.damage, 1) : '—')}
-        ${metric('Swords', 'Damage / hit', x ? int(x.unit) : '—')}
-        ${metric('Shield', 'Armor reduction', fmt((100 * armor) / (40 + armor), 1) + '%')}
-        ${metric('Activity', 'Dodge chance', fmt((100 * dodge) / (40 + dodge), 1) + '%')}
-        ${metric('Wallet', 'Daily balance', series[2] ? signed(series[2].profit) : '—', series[2] ? tint(series[2].profit) : '')}
+      <div class="combatStart">
+        <div><strong>${esc(b.name)} · Level ${b.level}</strong><small>${b.workPlan ? 'Income follows your work plan. Type an amount to unlink.' : b.name === 'Example' ? 'Sample build. Import your player or edit the amounts.' : 'Use earnings after wages and materials, before combat.'}</small><a href="#guide/30">How to read your forecast →</a></div>
+        <div class="simFields">${field('income', 'Net income · G/day', b.income, -1e6, 1e10)}${field('target', 'Keep · G/day', b.target, 0.01, 1e10)}</div>
+        <div class="combatEstimate"><button type="button" id="simWork">${b.workPlan ? 'Edit linked work' : 'Estimate from work'}</button>${myPlayer() ? '<button type="button" id="simCompanies">Use my companies</button>' : ''}</div>
+        <div class="combatPlan"><div><small>Daily plan · ${b.funded ? 'Auto supplies' : b.capped ? 'Budget limit on' : 'Full cost'}</small><b class="${daily && daily.spent <= cap + 1e-7 ? 'gain' : 'loss'}">${budgetTip}</b></div>
+        ${b.funded ? '<button id="stopAuto">Choose supplies</button>' : `<button id="autoPack" ${auto ? '' : 'disabled'}>Auto supplies${auto ? ' · ' + int(auto.damage) + ' dmg' : ''}</button>`}
+        </div>
+      </div>
+      <div class="simKpis" aria-live="polite">
+        ${metric('Crosshair', windows[win] + ' damage', x ? int(x.damage) : win === 3 ? 'No hits' : 'No fit', 'heat')}
+        ${metric('Swords', 'Attempts', x ? int(x.hits) : '—')}
+        ${metric('Coins', 'Cost · G', x ? fmt(x.spent) : '—')}
+        ${metric('Wallet', 'G per 1M dmg', x ? fmt((x.spent * 1e6) / x.damage, 1) : '—')}
       </div>
       <div class="simJump">${['Loadout', 'Skills', 'Forecast'].map((name, i) => `<button data-panel="${i}" aria-pressed="${i === panel}">${name}</button>`).join('')}</div>
       <div class="simGrid" data-active="${panel}">
@@ -221,7 +249,6 @@ export function combat(ctx) {
       <section class="simBox"><div class="simTitle"><h2>${icon('Target')} Skills</h2>
         <div class="simSwitch">${['sp', 'mp'].map((k) => `<button data-skill-mode="${k}" aria-pressed="${mode === k}">${k === 'sp' ? sp : mp} ${k.toUpperCase()} left</button>`).join('')}</div></div>
       <div class="simOwner"><b>${esc(b.name)}</b><button id="simRanksPlan">War builds</button><label>Level ${num('sim-level', b.level, 10, 70, 1, 'Level')}</label></div>
-      <div class="simFields simFunding">${field('income', 'Net income / day · G', b.income, -1e6, 1e10)}${field('target', 'Keep / day · G', b.target, 0.01, 1e10)}</div>
       <div class="simRanks">${values
         .map((v, j) => {
           const i = (j + 4) % 13,
@@ -233,14 +260,15 @@ export function combat(ctx) {
         })
         .join('')}</div>
       <div class="simInset"><div class="simEco"><b>${eco.work} PP per Work · ${int(eco.full)} per full bar</b><small>${b.workPlan ? 'Income follows these skills. Enter income manually to unlink.' : 'Income stays fixed until you link your work or edit it.'} Release ranks with − to free points.</small>
-      <button type="button" id="simWork">${b.workPlan ? 'Edit linked work' : 'Estimate from work & engines'}</button><a class="simLink" href="#levels/7">Learn production & automation →</a>
+      <a class="simLink" href="#levels/7">Learn production & automation →</a>
       ${b.extra.some(Boolean) ? `<details><summary>External bonuses</summary>${planner.skills.map((name, i) => (b.extra[i] ? line(name, '+' + b.extra[i] + ' ranks') : '')).join('')}</details>` : ''}</div>
 
         <a class="simLink" href="#economy">Estimate company income ${icon('ArrowRight')}</a></div>
       </section>
       <section class="simBox"><div class="simTitle"><h2>${icon('ChartNoAxesCombined')} Forecast</h2><button id="simPin">${icon('Scale')}${pin ? 'Clear pin' : 'Pin build'}</button></div>
-      ${spending(b, opts, series[2])}
       <div class="simTabs" data-count="${series.length}">${series.map((a, i) => `<button data-window="${i}" aria-pressed="${win === i}"><small>${windows[i]}</small><b>${a ? int(a.damage) : i === 3 ? 'No hits' : 'No fit'}</b><span>${a ? fmt(a.spent, 1) + ' G' : '—'}</span></button>`).join('')}</div>
+      <div class="simWindow"><p>${windowTip} ${win !== 2 ? (b.funded ? 'Uses the daily budget independently.' : 'Shows full cost without the daily limit.') : ''}</p>
+      ${win === 2 ? spending(b, opts, daily) : ''}</div>
       <div class="simInset">${b.reading ? `<div class="simReading">${icon('HeartPulse')} ${fmt(b.reading.health, 1)} HP &nbsp; ${icon('Utensils')} ${fmt(b.reading.hunger, 1)} hunger · ${esc(b.reading.time)} UTC</div>` : ''}${pin && x ? `<p class="simDelta">vs ${esc(pin.build.name)} · ${pin.label} · ${int(pin.damage)} dmg<br>${signed(x.damage - pin.damage)} damage · ${signed(x.spent - pin.spent)} G cost <button id="simRestore">Restore</button></p>` : ''}
       ${
         x
@@ -248,6 +276,9 @@ export function combat(ctx) {
         <div class="simCaption"><b>${int(x.hits)} attempts</b><strong>${fmt(x.spent)} G</strong></div>
         <div class="simBar">${[x.wear * x.hits, x.ammo, x.food, x.vPill].map((n, i) => `<i style="width:${(n * 100) / (x.spent || 1)}%;background:${['#ff844c', '#efbd65', '#75cac1', '#bd9ae9'][i]}"></i>`).join('')}</div>
         ${['Gear wear', 'Ammunition', 'Food', 'Pill'].map((name, i) => line('<i class="simDot" style="background:' + ['#ff844c', '#efbd65', '#75cac1', '#bd9ae9'][i] + '"></i>' + name, fmt([x.wear * x.hits, x.ammo, x.food, x.vPill][i]) + ' G')).join('')}
+        ${line('Average damage per attempt', int(x.unit))}
+        ${line('Armor reduction', fmt((100 * armor) / (40 + armor), 1) + '%')}
+        ${line('Dodge chance', fmt((100 * dodge) / (40 + dodge), 1) + '%')}
         ${line('Expected cases · excluded', fmt(x.cases))}
         <p>${summary(x)}</p>${x.i || x.m || x.vPill ? '<button id="ordersNow">Check live supply orders</button>' : ''}
         <a class="simLink" href="#battles">Compare on live fronts ${icon('ArrowRight')}</a>`
@@ -258,7 +289,7 @@ export function combat(ctx) {
         <button id="simSend">Copy to build planner ${icon('ArrowRight')}</button>
       </div></section></div>
       <div class="simFoot"><span>Goods · ${esc(document.querySelector('#planner .asof').textContent)} &nbsp; / &nbsp; ${esc(document.querySelector('#planner .gearStamp').textContent)}</span><button id="simReset">Reset example</button></div>
-      <details class="simMethod"><summary>How these estimates work</summary><p>Now uses imported HP and whole hunger slots with no regeneration. Reload the player to update those readings. Burst starts full. Eight hours adds 0.8 bars to a full start. Daily counts 2.4 regenerated bars, or 1.7 during one pill window. Food uses whole hunger slots. Manual mode uses all available healing unless you limit daily hits. The limit applies only to Daily. Optimize searches for a self-funded daily plan. In funded mode each window independently uses the same daily budget and recomputes meals and ammo.</p>
+      <details class="simMethod"><summary>How these estimates work</summary><p>Now uses imported HP and whole hunger slots with no regeneration. Reload the player to update those readings. Burst starts full. Eight hours adds 0.8 bars to a full start. Daily counts 2.4 regenerated bars, or 1.7 during one pill window. Food uses whole hunger slots. Auto supplies keeps your gear, skills and pill, then chooses meals and ammo for damage within budget. Manual mode uses all available healing unless you limit daily hits. The limit applies only to Daily. Optimize searches for a self-funded daily plan. In funded mode each window independently uses the same daily budget and recomputes meals and ammo.</p>
       <p>Damage varies with precision and critical hits at a fixed number of attempts. Armor and dodge use expected HP loss. The chart shows the 10th, 50th and 90th percentiles. It excludes changes in attempt count, timing, buffs, prices and settlement. We reserve full wear per hit even on dodges. Bad day reduces income by 20% and raises costs by 20% for the full daily plan. The daily stop limit uses the supply mix you selected, with only the meals needed. Daily balance subtracts daily combat costs from your stated net income. Cases, scrap and bounties contribute zero. Player import uses public ranks and equipment. Enter income, temporary modifiers and supplies separately.</p></details>
     </div>`
     if (patch && $('simLab')) {
@@ -267,7 +298,10 @@ export function combat(ctx) {
       node.innerHTML = html
       for (const selector of [
         '.simKpis',
-        '.simBudget',
+        '.combatStart > div:first-child',
+        '.combatEstimate',
+        '.combatPlan',
+        '.simWindow',
         '.simPieces',
         '.simEco',
         '.simRank',
@@ -309,6 +343,48 @@ export function combat(ctx) {
       }
       if (el.id === 'simRanksPlan') warBuilds()
       if (el.id === 'simCompareSets') compareSets()
+      if (el.id === 'autoPack' && auto) {
+        win = 2
+        panel = 2
+        edit((v) => {
+          v.manualAmmo = v.ammo
+          v.ammo = 3
+          v.funded = true
+          v.objective = 'damage'
+          v.capped = false
+        })
+      }
+      if (el.id === 'stopAuto' || el.id === 'simManual') {
+        edit((v) => {
+          v.ammo = v.manualAmmo ?? x?.m ?? 0
+          delete v.manualAmmo
+          v.capped = true
+        }, true)
+      }
+      if (el.id === 'simCompanies' && myPlayer()) {
+        modal(
+          '<h2>Company income</h2><div class="baseEstimate" id="combatCompanies"></div><small>Applying replaces your current income with a fixed estimate. Recheck it when prices or production change.</small>'
+        )
+        const box = $('combatCompanies')
+        companyPicker(
+          box,
+          myPlayer().id,
+          planner.prices,
+          () => eco.companies,
+          (income) => {
+            dialog()
+            win = 2
+            edit((v) => {
+              v.income = income
+              delete v.workPlan
+              v.capped = !v.funded
+            })
+          }
+        ).then((refresh) => {
+          if (refresh && box.isConnected)
+            document.addEventListener('fieldbook:prices', refresh, { signal, once: true })
+        })
+      }
       if (el.id === 'simWork')
         budgetDialog(build, s, modal, (plan) => {
           dialog()
@@ -341,7 +417,12 @@ export function combat(ctx) {
     }
     $('simLab').oninput = (e) => {
       const el = e.target
-      if (el.type !== 'number' || !el.checkValidity()) return
+      if (el.type !== 'number') return
+      if (!el.checkValidity()) {
+        host.querySelector('.combatPlan').innerHTML =
+          '<b class="loss">Check the highlighted input. Results use the last valid values.</b>'
+        return
+      }
       const next = { ...build, [el.id.slice(4)]: +el.value }
       if (el.id === 'sim-income') delete next.workPlan
       if (!validBuild(next)) return
@@ -356,6 +437,7 @@ export function combat(ctx) {
       if (key === 'set') return edit((v) => v.gear.forEach((_, i) => changeGear(v, i, +el.value)))
       if (!el.checkValidity()) {
         el.value = build[key]
+        draw(true)
         notify('Value outside range. Kept the last valid number.')
         return
       }
@@ -384,7 +466,6 @@ export function combat(ctx) {
         win = pin.win
         change(pin.build, false)
       }
-    if ($('simManual')) $('simManual').onclick = () => edit(() => {}, true)
     $('simReset').onclick = () => {
       mode = 'sp'
       change({ ...example(), capped: true })
@@ -494,7 +575,15 @@ export function combat(ctx) {
   async function loadPlayer(refresh = false) {
     const me = myPlayer()
     if (!me) {
+      pendingImport = true
       account.open()
+      $('dialog').addEventListener(
+        'close',
+        () => {
+          pendingImport = false
+        },
+        { once: true }
+      )
       return
     }
     const token = ++version
@@ -509,6 +598,7 @@ export function combat(ctx) {
       ])
       if (!live() || version !== token || myPlayer()?.id !== me.id || p._id !== me.id) return
       const next = fromPlayer(p, g)
+      win = next.reading ? 3 : 2
       change(next)
       notify(
         next.warnings.length
@@ -647,6 +737,7 @@ export function combat(ctx) {
               objective,
               funded: true,
               capped: false,
+              manualAmmo: b.manualAmmo ?? b.ammo,
               ammo: 3
             },
             false
@@ -667,7 +758,7 @@ export function combat(ctx) {
     const level = ctx.exampleLevel
     if (
       !edited ||
-      confirm('Load the level ' + level + ' example? This replaces unsaved simulator changes.')
+      confirm(t('Load the level ' + level + ' example? This replaces unsaved simulator changes.'))
     ) {
       build = { ...example(level), capped: true }
       edited = true
@@ -683,8 +774,10 @@ export function combat(ctx) {
   document.addEventListener('fieldbook:prices', () => draw(true), { signal })
   account.onChange(() => {
     if (!live()) return
-    if (!edited && myPlayer()) loadPlayer()
-    else $('simLoad').innerHTML = icon('UserRoundPlus') + (myPlayer() ? 'Load my player' : 'Import player')
+    if ((!edited || pendingImport) && myPlayer()) {
+      pendingImport = false
+      loadPlayer()
+    } else if (!!$('simCompanies') !== !!myPlayer()) draw()
     paint()
   }, signal)
 }
