@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import guides from '../src/guides.json' with { type: 'json' }
+import { searchQuestions } from '../src/rookie/questions.js'
 import { t, useMessages } from '../src/i18n/messages.js'
 
 const read = (name) => readFileSync(new URL('../src/' + name, import.meta.url), 'utf8')
@@ -19,7 +20,7 @@ const turkishFigures = (text) =>
       : (numbers(block) || []).sort()
   )
 
-for (const code of ['es', 'fr', 'de', 'tr']) {
+for (const code of ['es', 'fr', 'de', 'tr', 'it', 'ar']) {
   test(code + ' includes all chapters with original numbers and table structure', () => {
     for (const { n } of guides) {
       const original = read('guides/en/' + n + '.md')
@@ -36,7 +37,7 @@ for (const code of ['es', 'fr', 'de', 'tr']) {
   })
 }
 
-for (const code of ['es', 'fr', 'de', 'tr']) {
+for (const code of ['es', 'fr', 'de', 'tr', 'it', 'ar']) {
   test(code + ' preserves message fields, unknown names and calculator data', () => {
     const messages = catalog(code)
     assert.deepEqual(Object.keys(messages).sort(), keys)
@@ -56,3 +57,14 @@ for (const code of ['es', 'fr', 'de', 'tr']) {
     }
   })
 }
+
+test('Arabic FAQ search matches optional vowel marks and filters unrelated questions', () => {
+  useMessages(catalog('ar'))
+  try {
+    assert.deepEqual(searchQuestions('شَـرِكات'), searchQuestions('شركات'))
+    assert.equal(searchQuestions('ما الشركات التي ينبغي ان انشئها اولا؟')[0]?.id, 'first')
+    assert.deepEqual(searchQuestions('كلمةغيرموجودة'), [])
+  } finally {
+    useMessages({})
+  }
+})

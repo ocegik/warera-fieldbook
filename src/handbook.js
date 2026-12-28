@@ -445,6 +445,8 @@ export function createHandbook({ icon, paint, notify, modal, toolNames }) {
       const [intro, ...rest] = md.split('\n\n')
       const goal = language === 'en' && starterGoals[g.n]
       const notice = {
+        ar: 'ترجمة آلية روجعت جزئيًا. تُستخدم الفاصلة لفصل الآلاف والنقطة للفصل العشري. عند الشك راجع النص الإنجليزي.',
+        it: 'Traduzione automatica con revisione parziale. La virgola separa le migliaia e il punto indica i decimali. In caso di dubbi consulta il testo inglese.',
         es: 'Traducción automática con revisión parcial. Si tienes dudas, consulta la versión en inglés.',
         fr: 'Traduction automatique partiellement relue. En cas de doute, consultez la version anglaise.',
         de: 'Maschinell übersetzt und teilweise geprüft. Im Zweifel gilt die englische Fassung.',
@@ -456,16 +458,20 @@ export function createHandbook({ icon, paint, notify, modal, toolNames }) {
       put('guideIntro', render(goal || intro))
       put(
         'guideText',
-        `<div class="writtenHead" dir="ltr">${icon('BookOpen')} Written guide</div>${notice ? '<p class="translationNote">' + notice + '</p>' : ''}${render(goal ? md : rest.join('\n\n'))}`
+        `<div class="writtenHead">${icon('BookOpen')} Written guide</div>${notice ? '<p class="translationNote">' + notice + '</p>' : ''}${render(goal ? md : rest.join('\n\n'))}`
       )
       for (const id of ['guideTitle', 'guideIntro', 'guideText', 'outline']) {
         $(id).lang = language
-        $(id).dir = 'auto'
+        $(id).dir = language === 'ar' ? 'rtl' : 'ltr'
       }
-      $('guideText').dir = getComputedStyle($('guideIntro')).direction
       if ($('supplyPlan')) {
         if (supply) $('supplyPlan').replaceWith(supply)
         else mountSupplyPlan($('supplyPlan'), icon)
+      }
+      // Controls keep the interface language even when the reader overrides the chapter.
+      for (const control of $('guideText').querySelectorAll(':scope > :is(.writtenHead, #supplyPlan, .btn)')) {
+        control.lang = document.documentElement.lang
+        control.dir = document.documentElement.dir
       }
       $('outline').replaceChildren()
       for (const heading of $('guideText').querySelectorAll('h2')) {

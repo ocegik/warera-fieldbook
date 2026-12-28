@@ -135,3 +135,52 @@ html:not([lang='en']) #main :is(h1, h2, h3, button, .btn, strong) {
   line-height: 1.5;
   margin: 0 0 1.25rem;
 }
+
+/* Keep the brand, amounts and map coordinates in their original order. */
+html[dir='rtl'] :is(.wordmark, input[type='number'], input[type='url'], #batchRecipe, .tourMap, .statusBars small) {
+  direction: ltr;
+}
+html[dir='rtl'] #masthead .wordmark {
+  margin: 0 0 0 auto;
+}
+html[dir='rtl'] #masthead #menu {
+  margin: 0 min(1.5vw, 22px) 0 0;
+}
+html[dir='rtl'] #masthead #lookup {
+  margin: 0 auto 0 4px;
+}
+html[dir='rtl'] #masthead .languagePicker {
+  margin: 0 0 0 6px;
+}
+html[dir='rtl'] .welcomeBand:after {
+  transform: scaleX(-1);
+}
+html[dir='rtl'] #main .welcomeCopy h1 {
+  font-size: clamp(2.1rem, 7vw, 5rem);
+  line-height: 1.35;
+}
+html[dir='rtl'] .welcomeCopy h1 span {
+  margin-inline-end: auto;
+}
+html[dir='rtl'] :is(.trainingPath button, .stepList button, .drillList button, #batchCompanies button),
+#outline button,
+#guideText :is(td, th) {
+  text-align: start;
+}
+#guideText[dir='rtl'] :is(ol, ul) {
+  padding-inline: 1.5em 0;
+}
+:lang(ar):is(h1, h2, h3, small, button, .btn, .eyebrow, .writtenHead) {
+  letter-spacing: normal;
+}
+html[dir='rtl'] :is(.lucide-arrow-right, .lucide-arrow-left, .lucide-chevron-right, .lucide-chevron-left) {
+  scale: -1 1;
+}
+html[dir='rtl'] select {
+  background-position: left 10px center;
+  padding-inline: 11px 34px;
+}
+#tourCount {
+  direction: ltr;
+  unicode-bidi: isolate;
+}

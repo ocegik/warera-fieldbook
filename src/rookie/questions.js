@@ -552,7 +552,7 @@ const normalize = (s) =>
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
     .replaceAll('ß', 'ss')
-    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 const skip = new Set(
   'a an do does i my is the to how what which why can for me are of in should at with on it while would be to will and or bhai mere ki hai kya reason se bhut tezi ho rhi h like'.split(
