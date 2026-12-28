@@ -1,5 +1,9 @@
 import { $, put, val, fmt, fs, res, valid } from './common.js'
 import { total } from './solver.js'
+const summary = (...stats) =>
+  '<div class="calcStats">' +
+  stats.map(([label, value]) => `<div><span>${label}</span> <strong>${value}</strong></div>`).join('') +
+  '</div>'
 function calc(id, title, arr, fn) {
   put(id, '<h3>' + title + '</h3>' + fs(arr) + '<div id="' + id + 'out" aria-live="polite"></div>')
   let re = () => put(id + 'out', res(valid(id) ? fn(...arr.map(([k]) => val(k))) : 'Check the input values.'))
@@ -8,32 +12,35 @@ function calc(id, title, arr, fn) {
 }
 calc(
   'rate',
-  'What rate do I need?',
+  'Bounty break-even rate',
   [
-    ['cost', 'Full combat cost', 160],
-    ['net', 'Net income + sold loot', 115, -1e6],
-    ['save', 'Wanted profit', 10],
-    ['dmg', 'Damage attempted', 1000000],
-    ['qual', 'Paid share %', 60, 0, 100],
-    ['offer', 'Coins per million', 50],
-    ['left', 'Available payout cap', 100]
+    ['cost', 'Combat cost (G)', 160],
+    ['net', 'Other income and loot (G)', 115, -1e6],
+    ['save', 'Profit goal (G)', 10],
+    ['dmg', 'Expected damage', 1000000],
+    ['qual', 'Eligible damage (%)', 60, 0, 100],
+    ['offer', 'Gold per 1M damage', 50],
+    ['left', 'Payout limit (G)', 100]
   ],
   (c, n, g, d, q, o, k) => {
     let m = (d * q) / 1e8,
       p = Math.min(k, m * o),
       gap = Math.max(0, c + g - n)
-    return (
-      'Estimated payment ' +
-      fmt(p) +
-      ' · Profit ' +
-      fmt(n + p - c) +
-      ' · Goal gap ' +
-      fmt(Math.max(0, gap - p)) +
-      '<br>Required rate ' +
-      (!gap ? 'zero' : m ? fmt(Math.ceil((gap / m) * 100) / 100) + '/M' : 'unreachable with no paid damage') +
-      (k < gap ? ' · Pool too small for goal' : '') +
-      '<br>Profit if unpaid ' +
-      fmt(n - c)
+    return summary(
+      ['Estimated profit', fmt(n + p - c) + ' G'],
+      ['Bounty payout', fmt(p) + ' G'],
+      ['Goal gap', fmt(Math.max(0, gap - p)) + ' G'],
+      [
+        'Required rate',
+        !gap
+          ? '0 G'
+          : k < gap
+            ? 'Payout limit too low'
+            : m
+              ? fmt(Math.ceil((gap / m) * 100) / 100) + ' G / 1M'
+              : 'No eligible damage'
+      ],
+      ['Profit if unpaid', fmt(n - c) + ' G']
     )
   }
 )
@@ -42,82 +49,74 @@ calc(
   'Payback and storage',
   [
     ['steel', 'Steel required', 160],
-    ['spr', 'Price per steel', 2],
-    ['diff', 'Extra PP/day', 24],
-    ['vv', 'Net value/PP', 0.1],
-    ['up', 'Uptime %', 100, 0, 100],
-    ['free', 'Free storage', 30],
-    ['hr', 'Total PP/hour', 10]
+    ['spr', 'Gold per steel', 2],
+    ['diff', 'Extra PP per day', 24],
+    ['vv', 'Gold per PP', 0.1],
+    ['up', 'Uptime (%)', 100, 0, 100],
+    ['free', 'Free storage (PP)', 30],
+    ['hr', 'Total PP per hour', 10]
   ],
   (s, p, d, v, u, f, h) =>
-    'Upgrade ' +
-    fmt(s * p) +
-    ' coins · Payback ' +
-    (d * v * u ? fmt((s * p * 100) / (d * v * u), 1) + ' days' : 'never at zero output') +
-    ' · Fills in ' +
-    (h ? fmt(f / h, 1) + ' hours' : 'no passive production')
+    summary(
+      ['Payback time', d * v * u ? fmt((s * p * 100) / (d * v * u), 1) + ' days' : 'No return'],
+      ['Upgrade cost', fmt(s * p) + ' G'],
+      ['Storage fills in', h ? fmt(f / h, 1) + ' hours' : 'No passive production']
+    )
 )
 calc(
   'hire',
-  'Whole-company hiring test',
+  'Will hiring pay off?',
   [
-    ['before', 'Net/day before', 4, -1e6],
-    ['after', 'Net/day after', 5.5, -1e6],
-    ['searchcost', 'Search + slot cost', 42.7],
-    ['rem', 'Days expected', 30]
+    ['before', 'Daily profit before (G)', 4, -1e6],
+    ['after', 'Daily profit after (G)', 5.5, -1e6],
+    ['searchcost', 'Hiring and slot cost (G)', 42.7],
+    ['rem', 'Days of work', 30]
   ],
   (b, a, c, d) =>
-    'Daily change ' +
-    fmt(a - b) +
-    ' · Payback ' +
-    (a > b ? fmt(c / (a - b), 1) + ' days' : 'none') +
-    ' · Net over period ' +
-    fmt((a - b) * d - c)
+    summary(
+      ['Profit after hiring costs', fmt((a - b) * d - c) + ' G'],
+      ['Daily change', fmt(a - b) + ' G'],
+      ['Payback time', a > b ? fmt(c / (a - b), 1) + ' days' : 'No return']
+    )
 )
 calc(
   'tool',
-  'Keep or replace a Hammer',
+  'Should I replace my hammer?',
   [
     ['pick', 'Pickaxes', 20],
-    ['roll', 'Current tool %', 31, 0, 65],
-    ['hours', 'Worked hours left', 500],
-    ['tv', 'Value per PP', 0.095],
-    ['alt', 'Alternative total extra PP', 1375],
-    ['expense', 'Alternative costs', 45]
+    ['roll', 'Current bonus (%)', 31, 0, 65],
+    ['hours', 'Work hours left', 500],
+    ['tv', 'Gold per PP', 0.095],
+    ['alt', 'Extra PP from replacement', 1375],
+    ['expense', 'Replacement cost (G)', 45]
   ],
   (p, b, h, v, a, c) => {
     let pp = (p * b * h) / 400
-    return (
-      'Keep ' +
-      fmt(pp) +
-      ' PP worth ' +
-      fmt(pp * v) +
-      ' · Alternative after costs ' +
-      fmt(a * v - c) +
-      ' · Advantage of switching ' +
-      fmt(a * v - c - pp * v)
+    return summary(
+      ['Gain from switching', fmt(a * v - c - pp * v) + ' G'],
+      ['Current hammer', fmt(pp * v) + ' G'],
+      ['Replacement after costs', fmt(a * v - c) + ' G']
     )
   }
 )
 calc(
   'shot',
-  'Damage and Health check',
+  'Damage and HP cost',
   [
-    ['normal', 'Final normal damage', 200],
-    ['prec', 'Final precision %', 80, 0, 100],
-    ['crit', 'Crit chance %', 25, 0, 100],
-    ['cd', 'Extra crit %', 100],
+    ['normal', 'Damage per normal hit', 200],
+    ['prec', 'Precision (%)', 80, 0, 100],
+    ['crit', 'Critical chance (%)', 25, 0, 100],
+    ['cd', 'Critical damage bonus (%)', 100],
     ['ar', 'Armor points', 40],
     ['dg', 'Dodge points', 40],
-    ['cnt', 'Attempts', 100, 0, 1e6, 1]
+    ['cnt', 'Attacks', 100, 0, 1e6, 1]
   ],
   (n, p, c, d, a, g, t) =>
-    'Mean damage ' +
-    fmt(n * (0.5 + (p / 100) * (0.5 + (c * d) / 1e4)) * t) +
-    ' · Expected HP spent ' +
-    fmt((t * 16000) / ((40 + a) * (40 + g))) +
-    ' · Non-weapon uses ' +
-    fmt((t * 40) / (40 + g))
+    summary(
+      ['Expected damage', fmt(n * (0.5 + (p / 100) * (0.5 + (c * d) / 1e4)) * t, 0)],
+      ['Expected HP spent', fmt((t * 16000) / ((40 + a) * (40 + g)))],
+      ['Armor durability used', fmt((t * 40) / (40 + g)) + '%']
+    )
 )
 let chart = {
   26: [7, 5, 5, 3, 3, 4, 3, 3, 3, 3],

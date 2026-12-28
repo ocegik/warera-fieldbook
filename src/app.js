@@ -1,4 +1,5 @@
-import { calculatorShortcuts } from './operations/calculators.js'
+import { toolNavigation, playerTools } from './operations/navigation.js'
+import { calculatorShortcuts, fillProduction } from './operations/calculators.js'
 import { operations, planPlayer } from './operations/index.js'
 import { records } from './operations/records.js'
 import { searchText, searchable, t } from './i18n/messages.js'
@@ -287,13 +288,13 @@ put(
 )
 const toolNames = {
   batch: 'First batch',
-  rate: 'Bounty',
-  shot: 'Damage',
-  tool: 'Hammers',
+  rate: 'Bounty payout',
+  shot: 'Damage & HP',
+  tool: 'Hammer value',
   hire: 'Hiring',
-  upgrade: 'Upgrades',
+  upgrade: 'Upgrade payback',
   build: 'Skill chart',
-  market: 'PP value',
+  market: 'Production value',
   live: 'Live rates',
   news: 'Patch check'
 }
@@ -305,7 +306,7 @@ const calcGroups = [
 put(
   'toolkit',
   `<div class="calcHead"><h1>Calculators</h1>
-<a class="accent" href="#ops">Player tools ${icon('ArrowRight')}</a>
+
 <select class="calcPicker" aria-label="Calculators">${calcGroups
     .map(
       ([name, ids]) =>
@@ -322,8 +323,8 @@ const planner = await import('./planner.js')
 await import('./calculators.js')
 mountBatch(label, icon)
 const explanations = {
-  rate: 'Enter costs and income for the same period in coins. Paid share is the percentage of damage that qualifies. Compare the result with what you keep if the bounty goes unpaid.',
-  shot: 'The first six numbers describe your combat stats. Choose how many hits to try. The estimate averages critical hits and dodges, so a short fight can vary.',
+  rate: 'Enter costs and income for the same fight. Check what share of your damage qualifies for payment before relying on a bounty.',
+  shot: 'Enter your combat stats and how many times you plan to attack. The estimate includes misses, critical hits and dodges.',
   tool: 'Compare both tools over the same remaining work hours. PP means production points. Value each point after paying for the ingredients you need.',
   hire: 'Compare the coins your whole company keeps each day after wages and materials. Include the cost of finding the worker and opening a slot.',
   upgrade:
@@ -373,6 +374,8 @@ function find() {
         )
           pages.push(link('levels/' + level, icon('ChevronsUp') + 'Reach level ' + level))
       }
+      for (const [id, , symbol, title, help] of playerTools)
+        if (searchable([title, help]).includes(q)) pages.push(link(id, icon(symbol) + title))
       for (const [id, name] of Object.entries(toolNames))
         if (searchable([name, id === 'batch' ? 'steel iron recipe production' : '']).includes(q))
           pages.push(link('tools/' + id, icon('Calculator') + name))
@@ -661,7 +664,7 @@ function intel() {
     <div class="eyebrow"><i></i>WarEra world</div>
     ${head('Live intel', 'Check what supplies cost and where players are fighting. Refresh for the latest numbers before you spend coins or Health.')}
     <div class="intelLinks">${[
-      ['ops/fronts', 'Battle mode'],
+      ['ops/fronts', 'Battle finder'],
       ['home', 'Battle map'],
       ['players', 'Player lookup'],
       ['world', 'Countries'],
@@ -869,7 +872,7 @@ function battles() {
     'view',
     head('Battle radar', 'Choose a front to see the live round, orders, bounty and top contributors.') +
       dataNote() +
-      '<div class="opsLinks"><a href="#ops/fronts">Battle mode →</a></div><div data-unit-strip></div><div id="simFronts"></div><div class="row wrap">' +
+      '<div class="opsLinks"><a href="#ops/fronts">Battle finder →</a></div><div data-unit-strip></div><div id="simFronts"></div><div class="row wrap">' +
       field('bf', 'Country or region') +
       select('mode', options(['Most damage', 'Highest bounty', 'Closest ground', 'Newest'])) +
       check('paidOnly', 'Bounties only') +
@@ -1262,7 +1265,7 @@ function economy() {
   put(
     'view',
     head('Company planner', 'Compare production, ingredients and wages across your active companies.') +
-      '<div class="row wrap rqNext"><a href="#ops/supply">Fund a strike →</a><a href="#rookie/engine">Compare AE and new company costs →</a><a href="#rookie/chain">Buy or make the input? →</a><a href="#rookie/move">Check a move →</a></div>' +
+      '<div class="row wrap rqNext"><a href="#ops/supply">Production profit →</a><a href="#rookie/engine">Compare AE and new company costs →</a><a href="#rookie/chain">Buy or make the input? →</a><a href="#rookie/move">Check a move →</a></div>' +
       '<div id="incoming"></div>' +
       card(
         'Your fleet',
@@ -1759,7 +1762,7 @@ function players() {
       stage.innerHTML = card(
         identity(one) + ' · <span id="profileNation">' + nation(one.country) + '</span>',
         '<div class="row wrap">' +
-          btn('planStrike', 'Plan a strike') +
+          btn('planStrike', 'Calculate damage') +
           btn('makePrimary', myPlayer()?.id === one._id ? 'My player' : 'Set as my player') +
           btn('watch', 'Add to watchlist') +
           '<details class="profileActions"><summary>More</summary><div>' +
@@ -2355,32 +2358,8 @@ on($('dialog'), 'click', 'data-drop', (i) => {
   $('dialog').close()
   $('openplan').click()
 })
-const toolsNav = document.createElement('nav')
-toolsNav.id = 'toolsNav'
-toolsNav.setAttribute('aria-label', 'Player tools')
-document.querySelector('.refreshBar').prepend(toolsNav)
-const sections = [
-  ['Player tools', ['ops', 'players', 'tools', 'log']],
-  ['Combat', ['combat', 'planner', 'battles', 'contracts']],
-  ['Economy', ['economy', 'market']],
-  ['Live intel', ['world', 'rank', 'intel']]
-]
-toolsNav.innerHTML = `<select aria-label="Player tools"><option value="">All tools</option>
-${sections
-  .map(
-    ([group, paths]) =>
-      `<optgroup label="${group}">${paths
-        .map((k) => `<option value="${k}">${k === 'ops' ? 'Strike planner' : nav[k][0]}</option>`)
-        .join('')}</optgroup>`
-  )
-  .join('')}</select>`
-toolsNav.firstElementChild.onchange = (e) => {
-  if (e.target.value) location.hash = e.target.value
-  e.target.value = ''
-}
+const showTools = toolNavigation({ nav, icon, modal, paint, calcGroups, toolNames })
 function paintView() {
-  const tab = path === 'battle' ? 'battles' : path
-  toolsNav.hidden = !sections.some(([, paths]) => paths.includes(tab))
   let known = ['home', 'planner', 'log'].includes(path)
     ? path
     : ['guides', 'guide', 'screens'].includes(path)
@@ -2409,9 +2388,10 @@ function paintView() {
     section === 'tools'
       ? ['market', 'upgrade', 'tool', 'rate'].includes(arg)
       : !['guides/All', 'rookie', 'first-day', 'faq', 'about', 'levels'].includes(section)
-  document.querySelector('.refreshBar').hidden = !needsRefresh
+  showTools(path === 'battle' ? 'battles' : path, arg, needsRefresh)
   document.querySelectorAll('#primary a,#sidebar nav a').forEach((a) => {
     const selected =
+      (a.closest('#primary') && section === 'tools' && a.hash === '#ops') ||
       a.hash === '#' + (a.closest('#primary') || landing || section === 'faq' ? section : active)
     a.classList.toggle('selected', selected)
     if (selected) a.setAttribute('aria-current', 'page')
@@ -2422,6 +2402,8 @@ function paintView() {
     name = arg === 'mu' ? 'Military unit' : pretty(arg)
   if (landing) name = path === 'checklist' ? 'Rookie checklist' : 'Welcome to WarEra'
   if (section === 'faq') name = 'FAQs'
+  if (path === 'ops') name = (playerTools.find(([key]) => key === 'ops/' + arg) || playerTools[0])[3]
+  if (path === 'tools' && Object.hasOwn(toolNames, arg)) name = toolNames[arg]
   document.title = name + ' | ' + siteName
   if (!landing && $('view').querySelector('.checklist')) $('view').replaceChildren()
   if (landing)
@@ -2452,6 +2434,7 @@ function paintView() {
   } else if (path === 'ops')
     operations({
       arg,
+      modal,
       icon,
       paint,
       planner,
@@ -2486,6 +2469,11 @@ function paintView() {
   else if (path === 'tools') {
     let id = Object.keys(toolNames).includes(arg) ? arg : 'batch'
     $('toolkit').querySelector('.calcPicker').value = id
+    const check = { batch: 'batchPrices', live: 'scan', news: 'patch' }[id]
+    if (check && !$(check).disabled && Date.now() - Number($(check).dataset.checked || 0) > 60000) {
+      $(check).dataset.checked = Date.now()
+      $(check).click()
+    }
     for (let el of $('toolkit').querySelectorAll('.lab')) el.hidden = el.id !== id
     $('toolkit')
       .querySelectorAll('a')
@@ -2544,12 +2532,13 @@ function navigate(event) {
     paint()
   }
   window.scrollTo(0, 0)
-  if (path !== 'log' && !document.querySelector('.refreshBar').hidden && !state.loaded && !$('sync').disabled)
-    sync()
+  const needsData = path !== 'log' && !$('sync').hidden
+  if (needsData && !$('sync').disabled && (!state.loaded || (['ops', 'tools'].includes(path) && Date.now() - state.checkedAt > 300000))) sync()
 }
 async function sync() {
   $('sync').disabled = true
-  put('feedStatus', '<i></i>Checking WarEra…')
+  put('feedStatus', '<i></i>Checking…')
+  $('feedStatus').disabled = true
   const equipment = getEquipmentPrices()
     .then((matrix) => planner.setGearCosts(matrix, new Date().toISOString().slice(11, 16) + ' UTC'))
     .catch(() => {
@@ -2590,7 +2579,9 @@ async function sync() {
   document.dispatchEvent(new Event('fieldbook:prices'))
   state.country = Object.fromEntries(state.countries.map((c) => [c._id, c]))
   updateBountyChoices()
+  if (path === 'tools') fillProduction(arg, myPlayer(), planner, label, routeEvents.signal)
   state.loaded = true
+  state.checkedAt = Date.now()
   state.time =
     (state.errors.length === jobs.length + 1
       ? 'Game data unavailable · '
@@ -2601,7 +2592,19 @@ async function sync() {
     ' UTC'
   $('sync').disabled = false
   $('feedStatus').classList.toggle('partial', !!state.errors.length)
-  put('feedStatus', '<i></i>' + state.time)
+  const status = state.errors.length === jobs.length + 1 ? 'Offline' : state.errors.length ? 'Partial data' : 'Live'
+  $('feedStatus').disabled = false
+  $('feedStatus').title = state.time
+  put('feedStatus', '<i></i>' + status)
+  $('feedStatus').onclick = () => {
+    modal(`<h2>Game data</h2><p>${esc(state.time)}</p>
+      ${state.errors.length ? `<p>Couldn’t update ${esc(state.errors.join(', '))}. Calculators use saved prices when live prices are unavailable.</p>` : '<p>Market prices, equipment averages and battle data are up to date.</p>'}
+      <button class="btn" id="refreshData">${icon('RefreshCw')} Refresh game data</button>`)
+    $('refreshData').onclick = () => {
+      $('dialog').close()
+      $('sync').click()
+    }
+  }
   if (
     [
       'home',
@@ -2626,6 +2629,7 @@ async function sync() {
 }
 bind('sync', () => {
   clear()
+  document.dispatchEvent(new Event('fieldbook:refresh'))
   account.refresh(true)
   sync().then(() => notify(state.errors.length ? 'Some game data is unavailable' : 'Game data refreshed'))
 })
@@ -2732,6 +2736,7 @@ function personalize() {
       : ''
   }
   fillTools(player, path === 'tools' ? arg || 'batch' : '')
+  if (path === 'tools' && state.loaded) fillProduction(arg, me, planner, label, routeEvents.signal)
   updateStrips()
   for (const node of document.querySelectorAll('[data-personal]')) {
     node.innerHTML =

@@ -2,7 +2,7 @@ import { fmt, int } from '../common.js'
 import { item } from '../media.js'
 import { ammoCodes, distribution, foodCodes } from '../combat/model.js'
 
-const names = ['No ammo', 'Light ammo', 'Ammo', 'Heavy ammo']
+const names = ['No ammo', 'Light ammo', 'Standard ammo', 'Heavy ammo']
 const colors = ['#7dd8c1', '#f8b651', '#96baff', '#caa6ff']
 export const gold = (n) => fmt(n) + ' G'
 export const signed = (n) => (n > 0 ? '+' : '') + fmt(n)
@@ -24,7 +24,12 @@ function chart(lines, plan, short) {
 }
 
 export function strikeHTML({ lines, plan, picks, best, max }, s, { short, icon }) {
-  if (!plan) return `<p class="opNotice">No attempts fit. Check your bars, pill and spending limit.</p>`
+  if (!plan) {
+    if (!max)
+      return '<p class="opNotice">You need more HP or food to attack. Try a longer fight duration.</p>'
+    const minimum = Math.ceil(Math.min(...lines.map((line) => line[0].spent)) * 100) / 100
+    return `<p class="opNotice">One attack costs at least ${gold(minimum)} with these settings. Increase your budget or change your equipment.</p>`
+  }
   const target = s.mode === 'target'
   const [lo, , hi] = distribution(plan, 2500).quantiles
   const list = [
@@ -32,22 +37,28 @@ export function strikeHTML({ lines, plan, picks, best, max }, s, { short, icon }
     ...plan.qty.map((q, i) => [foodCodes[i + 1], q]),
     ['cocain', plan.pill ? 1 : 0]
   ].filter(([k, n]) => k && n)
-  return `${!best ? `<p class="opNotice">Target out of reach. Showing maximum damage instead. <b>${int(s.target - max.damage)}</b> <span>damage short</span></p>` : ''}
+  return `${s.ammoReset ? '<p class="opNotice">Your ammo choice no longer fits. Automatic selection is back on.</p>' : ''}
+  ${!best ? `<p class="opNotice">Target out of reach. Showing maximum damage instead. <b>${int(s.target - max.damage)}</b> <span>damage short</span></p>` : ''}
   <div class="opBoard">
     <section class="opBox opCurve">
-      <div class="opTitle"><h2>${icon('ChartNoAxesCombined')} Damage by spend</h2><small>${best ? (target ? 'Lowest cost' : 'Highest damage') : 'Maximum damage'}</small></div>
-      <div class="opNumbers">${stat('Expected damage', int(plan.damage))}${stat('Total cost', gold(plan.spent))}${stat('Attempts', int(plan.hits))}</div>
-      ${chart(lines, plan, short)}
-      <div class="opAmmo">${lines
+      <div class="opTitle"><h2>${icon('ChartNoAxesCombined')} Ammo comparison</h2><small>${s.ammo != null ? names[plan.m] : !best ? 'Maximum damage' : target ? 'Lowest cost' : 'Highest damage'}</small></div>
+      <div class="opAmmoTitle"><strong>${target ? 'Cost to reach your target' : 'Damage within your budget'}</strong>
+        <button data-ammo="auto" aria-pressed="${s.ammo == null}">${s.ammo == null ? icon('Check') : ''} Auto</button>
+      </div>
+      <div class="opAmmo">${picks
         .map(
-          (l, i) => `<div class="${i === plan.m ? 'picked' : ''}" style="--dot:${colors[i]}">
-        <span><i></i>${names[i]}</span><b>${!picks[i] ? '—' : target ? gold(picks[i].spent) : int(picks[i].damage)}</b></div>`
+          (
+            pick,
+            i
+          ) => `<button data-ammo="${i}" aria-pressed="${i === plan.m}" ${!pick ? 'disabled' : ''} style="--dot:${colors[i]}">
+        <span><i></i>${names[i]}</span><b>${!pick ? (target ? 'Too little damage' : 'Over budget') : target ? gold(pick.spent) : int(pick.damage)}</b></button>`
         )
         .join('')}</div>
-      <p>${target ? 'Cost to reach the target by ammo type.' : 'Maximum damage within your budget by ammo type.'} <span>A dash means no fit.</span></p>
+      ${chart(lines, plan, short)}
+      <p>Each line shows expected damage as you spend more gold. The dot marks your plan.</p>
     </section>
     <section class="opBox opPack">
-      <div class="opTitle"><h2>${icon('Crosshair')} Strike kit</h2><button id="opCopy">${icon('ScrollText')} Copy plan</button></div>
+      <div class="opTitle"><h2>${icon('Crosshair')} Supplies</h2><button id="opCopy">${icon('ScrollText')} Copy plan</button></div>
       <div class="opItems">${list.map(([code, n]) => `<a href="#market/${code}">${item(code)}<span>${code === 'cocain' ? 'Pill' : code === 'cookedFish' ? 'Cooked fish' : code === ammoCodes[plan.m] ? names[plan.m] : code === 'bread' ? 'Bread' : 'Steak'}</span><b>× ${int(n)}</b></a>`).join('') || '<span>No consumables</span>'}</div>
       ${[
         ['Gear wear', plan.wear],
@@ -58,10 +69,10 @@ export function strikeHTML({ lines, plan, picks, best, max }, s, { short, icon }
         .filter(([, v], i) => i < 3 || v)
         .map(([k, v]) => `<div class="opRow"><span>${k}</span><b>${gold(v)}</b></div>`)
         .join('')}
-      <div class="opRow"><span>Cost / 1M</span><b>${gold((plan.spent * 1e6) / plan.damage)}</b></div>
-      <div class="opRange"><small>Damage range · P10–P90</small><b>${int(lo)} – ${int(hi)}</b>
-      <p>2,500 trials at the planned attempt count. Actual hits and recovery vary.</p></div>
-      <div class="opActions"><a href="#ops/fronts" class="btn">Find fronts ${icon('ArrowRight')}</a><a href="#ops/supply">Fund this strike</a></div>
+      <div class="opRow"><span>Cost per 1M damage</span><b>${gold((plan.spent * 1e6) / plan.damage)}</b></div>
+      <div class="opRange"><small>Typical damage range</small><b>${int(lo)} – ${int(hi)}</b>
+      <p>80% of simulations fall in this range for ${int(plan.hits)} attacks.</p></div>
+      <div class="opActions"><a href="#ops/fronts" class="btn">Find battles ${icon('ArrowRight')}</a><a href="#ops/supply">Check production</a></div>
     </section>
   </div>`
 }
@@ -74,8 +85,8 @@ export function briefing(b, win, p) {
   ]
   return [
     b.name + ' · L' + b.level + ' · ' + win,
-    int(p.hits) + ' attempts · ' + int(p.damage) + ' expected damage',
+    int(p.hits) + ' attacks · ' + int(p.damage) + ' expected damage',
     shopping.join(' · '),
-    gold(p.spent) + ' including ' + gold(p.wear) + ' full wear · No bounty included'
+    gold(p.spent) + ' including ' + gold(p.wear) + ' gear wear · No bounty included'
   ].join('\n')
 }

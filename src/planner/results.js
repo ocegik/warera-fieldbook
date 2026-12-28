@@ -76,7 +76,7 @@ function kit(x, j, o, bounty, mu) {
  <div><small>${labels[j]} · damage / day</small><strong>${int(x.damage)}</strong></div>
  <div><small>Left per day · G</small><strong>${sign(x.profit)}</strong></div></div>
  <div class="funds">${fmt(income)} income ${paid ? '+ ' + fmt(x.paid) + ' estimated pay ' : ''}− ${fmt(x.spent)} costs</div>
- <div class="planOrder"><b>${int(x.hits)} attempts</b><span>${menuText(x) || 'No food'} · ${x.m ? int(x.hits) + ' × ' + ['', 'light', 'standard', 'heavy'][x.m] + ' ammo' : 'No ammo'}${x.vPill ? ' · 1 pill' : ''}</span></div>
+ <div class="planOrder"><b>${int(x.hits)} attacks</b><span>${menuText(x) || 'No food'} · ${x.m ? int(x.hits) + ' × ' + ['', 'light', 'standard', 'heavy'][x.m] + ' ammo' : 'No ammo'}${x.vPill ? ' · 1 pill' : ''}</span></div>
  <div class="costStrip">${parts.map(([k, v], i) => '<i class="c' + i + '" style="width:' + (v / cash) * 100 + '%"></i>').join('')}</div>
  <div class="legend">${parts.map(([k, v], i) => (v ? '<span><i class="c' + i + '"></i>' + k + ' ' + fmt(v) + '</span>' : '')).join('')}</div>
  ${paid ? `<p class="notice">Without payment <b>${sign(unpaid)} coins</b> · ${need === null ? 'Goal unreachable' : need ? fmt(need) + '/M needed for goal' : 'Covers goal without pay'}. ${p.cover}% eligible · cap ${fmt(p.cap)}. ${j === 1 ? 'Check pool, competition and cooldown.' : 'Check MU settlement.'}</p>` : j === 3 ? '<p class="notice">20% less income, 20% higher costs. Re-optimized without pay.</p>' : ''}
@@ -92,8 +92,8 @@ function kit(x, j, o, bounty, mu) {
  }</b><span>${x.m ? item(['', 'lightAmmo', 'ammo', 'heavyAmmo'][x.m]) + x.hits + ' × ' + ['', 'Light ammo', 'Ammo', 'Heavy ammo'][x.m] : 'No ammo'}${o.pill ? item('cocain') + '1 pill' : ''}</span></div>
  <div class="actions">${btn('useLoadout', o.lock ? 'Edit locked kit' : 'Use & edit kit')}${btn('optimize', 'Find skill upgrades')}<div id="pinComparison"></div></div><div id="suggestion"></div>
  <details><summary>Cost and combat details</summary>
- <p>${fmt(x.stock)} coins for one full kit before spares. Wear reserves ${fmt(x.wear, 3)} per attempt ${o.safe ? 'including dodges' : 'with expected dodges'}. ${fmt((x.spent * 1e6) / x.damage)} coins per 1M damage.</p>
- <p>Mean damage ${fmt(x.unit, 1)} and ${fmt(x.hpHit)} HP per attempt. Estimated drops of ${fmt(x.cases)} normal and ${fmt(x.cases / 100, 3)} elite cases contribute zero coins.</p></details>`
+ <p>${fmt(x.stock)} coins for one full kit before spares. Wear reserves ${fmt(x.wear, 3)} per attack ${o.safe ? 'including dodges' : 'with expected dodges'}. ${fmt((x.spent * 1e6) / x.damage)} coins per 1M damage.</p>
+ <p>Mean damage ${fmt(x.unit, 1)} and ${fmt(x.hpHit)} HP per attack. Estimated drops of ${fmt(x.cases)} normal and ${fmt(x.cases / 100, 3)} elite cases contribute zero coins.</p></details>`
 }
 
 export function results(data, job, edit, actions, openInputs) {

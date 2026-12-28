@@ -1,24 +1,14 @@
 import { t } from '../i18n/messages.js'
 import { companyPicker } from '../planner/companies.js'
 import { production, quote, incomeFromWork } from './pricing.js'
-import {
-  budgetDialog,
-  offerLookup,
-  rankLabel,
-  rankDialog,
-  spending,
-  editQuote,
-  updateQuote,
-  marketNote,
-  kitLabel,
-  shopping
-} from './advice.js'
+import { budgetDialog, rankLabel, rankDialog, spending, marketNote, kitLabel, shopping } from './advice.js'
 import { get, save, fetchGame } from '../api.js'
 import { myPlayer } from '../account.js'
 import { item } from '../media.js'
 import { $, esc, fmt, int, put, num } from '../common.js'
 import { route, total, masteryCost, tier, guns, names, foodNames } from '../solver.js'
-import { limits, codeFor, attributes } from '../planner/profile.js'
+import { codeFor } from '../planner/profile.js'
+import { editPiece } from './equipment.js'
 import {
   windows,
   example,
@@ -209,11 +199,11 @@ export function combat(ctx) {
       </div>
       <div class="simKpis" aria-live="polite">
         ${metric('Crosshair', windows[win] + ' damage', x ? int(x.damage) : win === 3 ? 'No hits' : 'No fit', 'heat')}
-        ${metric('Swords', 'Attempts', x ? int(x.hits) : '—')}
+        ${metric('Swords', 'Attacks', x ? int(x.hits) : '—')}
         ${metric('Coins', 'Cost · G', x ? fmt(x.spent) : '—')}
         ${metric('Wallet', 'G per 1M dmg', x ? fmt((x.spent * 1e6) / x.damage, 1) : '—')}
       </div>
-      <div class="simDesktopJump">${['Loadout', 'Skills'].map((name, i) => `<button data-edit="${i}" aria-pressed="${i === (panel === 1 ? 1 : 0)}">${name}</button>`).join('')}<a href="#ops">Plan a strike ${icon('ArrowRight')}</a></div>
+      <div class="simDesktopJump">${['Loadout', 'Skills'].map((name, i) => `<button data-edit="${i}" aria-pressed="${i === (panel === 1 ? 1 : 0)}">${name}</button>`).join('')}<a href="#ops">Calculate damage ${icon('ArrowRight')}</a></div>
       <div class="simJump">${['Loadout', 'Skills', 'Forecast'].map((name, i) => `<button data-panel="${i}" aria-pressed="${i === panel}">${name}</button>`).join('')}</div>
       <div class="simGrid" data-active="${panel}">
       <section class="simBox"><div class="simTitle"><h2>${icon('Shield')} Loadout</h2>
@@ -281,15 +271,15 @@ export function combat(ctx) {
       ${
         x
           ? `<div class="simCaption"><b>Damage spread</b><small>5,000 trials</small></div><div id="simChart"></div>
-        <div class="simCaption"><b>${int(x.hits)} attempts</b><strong>${fmt(x.spent)} G</strong></div>
+        <div class="simCaption"><b>${int(x.hits)} attacks</b><strong>${fmt(x.spent)} G</strong></div>
         <div class="simBar">${[x.wear * x.hits, x.ammo, x.food, x.vPill].map((n, i) => `<i style="width:${(n * 100) / (x.spent || 1)}%;background:${['#ff844c', '#efbd65', '#75cac1', '#bd9ae9'][i]}"></i>`).join('')}</div>
         ${['Gear wear', 'Ammunition', 'Food', 'Pill'].map((name, i) => line('<i class="simDot" style="background:' + ['#ff844c', '#efbd65', '#75cac1', '#bd9ae9'][i] + '"></i>' + name, fmt([x.wear * x.hits, x.ammo, x.food, x.vPill][i]) + ' G')).join('')}
-        ${line('Average damage per attempt', int(x.unit))}
+        ${line('Average damage per attack', int(x.unit))}
         ${line('Armor reduction', fmt((100 * armor) / (40 + armor), 1) + '%')}
         ${line('Dodge chance', fmt((100 * dodge) / (40 + dodge), 1) + '%')}
         ${line('Expected cases · excluded', fmt(x.cases))}
         <p>${summary(x)}</p>${x.i || x.m || x.vPill ? '<button id="ordersNow">Check live supply orders</button>' : ''}
-        <a class="simLink" href="#ops">Plan a strike ${icon('Target')}</a>
+        <a class="simLink" href="#ops">Calculate damage ${icon('Target')}</a>
         <a class="simLink" href="#battles">Compare on live fronts ${icon('ArrowRight')}</a>`
           : win === 3
             ? '<p>No attacks fit the recorded bars and current settings. Check your food, income or reload the player.</p>'
@@ -299,7 +289,7 @@ export function combat(ctx) {
       </div></section></div>
       <div class="simFoot"><span>Goods · ${esc(document.querySelector('#planner .asof').textContent)} &nbsp; / &nbsp; ${esc(document.querySelector('#planner .gearStamp').textContent)}</span><button id="simReset">Reset example</button></div>
       <details class="simMethod"><summary>How these estimates work</summary><p>Now uses imported HP and whole hunger slots with no regeneration. Reload the player to update those readings. Burst starts full. Eight hours adds 0.8 bars to a full start. Daily counts 2.4 regenerated bars, or 1.7 during one pill window. Food uses whole hunger slots. Auto supplies keeps your gear, skills and pill, then chooses meals and ammo for damage within budget. Manual mode uses all available healing unless you limit daily hits. The limit applies only to Daily. Optimize searches for a self-funded daily plan. In funded mode each window independently uses the same daily budget and recomputes meals and ammo.</p>
-      <p>Damage varies with precision and critical hits at a fixed number of attempts. Armor and dodge use expected HP loss. The chart shows the 10th, 50th and 90th percentiles. It excludes changes in attempt count, timing, buffs, prices and settlement. We reserve full wear per hit even on dodges. Bad day reduces income by 20% and raises costs by 20% for the full daily plan. The daily stop limit uses the supply mix you selected, with only the meals needed. Daily balance subtracts daily combat costs from your stated net income. Cases, scrap and bounties contribute zero. Player import uses public ranks and equipment. Enter income, temporary modifiers and supplies separately.</p></details>
+      <p>Damage varies with precision and critical hits at a fixed number of attacks. Armor and dodge use expected HP loss. The chart shows the 10th, 50th and 90th percentiles. It excludes changes in attack count, timing, buffs, prices and settlement. We reserve full wear per hit even on dodges. Bad day reduces income by 20% and raises costs by 20% for the full daily plan. The daily stop limit uses the supply mix you selected, with only the meals needed. Daily balance subtracts daily combat costs from your stated net income. Cases, scrap and bounties contribute zero. Player import uses public ranks and equipment. Enter income, temporary modifiers and supplies separately.</p></details>
     </div>`
     if (patch && $('simLab')) {
       // Keep the active controls mounted while typing numbers or syncing quotes.
@@ -421,7 +411,7 @@ export function combat(ctx) {
         edit((v) => (v[mode][Math.abs(+d.step)] += d.step.startsWith('-') ? -1 : 1))
         host.querySelector('[data-step="' + d.step + '"]')?.focus({ preventScroll: true })
       }
-      if (d.piece) editPiece(+d.piece)
+      if (d.piece) editPiece(build, +d.piece, ctx, change)
       if (d.preset) edit((v) => v.gear.forEach((t, i) => changeGear(v, i, t, d.preset)))
     }
     $('simLab').oninput = (e) => {
@@ -549,40 +539,6 @@ export function combat(ctx) {
         else v.income = 0
         v.capped = false
       }, true)
-    }
-  }
-  function editPiece(i) {
-    let next = structuredClone(build)
-    const update = () => {
-      const t = next.gear[i]
-      const roll = (j) =>
-        field('roll' + j, stats[j] + ' · ' + limits(j, t).join('–'), next.rolls[j], ...limits(j, t), 1)
-      put(
-        'simPieceFields',
-        `<div class="simFields">${roll(i)}${i ? '' : roll(6)}</div>${editQuote(next, i, t)}`
-      )
-      updateQuote(i, t, planner.gearCosts)
-      offerLookup(i, codeFor(i, t), attributes[i])
-      $('simPieceFields').oninput = (e) => {
-        if (e.target.id.startsWith('sim-roll')) updateQuote(i, t, planner.gearCosts, true)
-      }
-    }
-    modal(
-      `<h2>Edit ${names[i].toLowerCase()}</h2><form id="simPieceForm">${pick('tier', i ? tier : guns, next.gear[i])}<div id="simPieceFields"></div><button class="btn">Apply piece</button></form>`
-    )
-    update()
-    $('sim-tier').onchange = (e) => {
-      changeGear(next, i, +e.target.value)
-      update()
-    }
-    $('simPieceForm').onsubmit = (e) => {
-      e.preventDefault()
-      next.rolls[i] = +$('sim-roll' + i).value
-      if (!i) next.rolls[6] = +$('sim-roll6').value
-      next.offers ??= Array(6).fill(null)
-      next.offers[i] = Number($('simOffer')?.value) || null
-      dialog()
-      change(next)
     }
   }
   async function loadPlayer(refresh = false) {

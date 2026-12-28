@@ -72,13 +72,13 @@ try {
     assert.equal(await page.locator('iframe').count(), 0)
     assert.equal(await page.evaluate(() => document.activeElement.id), 'playGuide')
     await page.setViewportSize({ width: 844, height: 390 })
-    await page.click('#watchGuide')
+    assert.equal(await page.locator('#watchGuide').count(), 0)
+    await page.click('#playGuide')
     await visible('#guideVideo iframe')
     await page.waitForFunction(() => {
       const player = document.querySelector('#guideVideo iframe').getBoundingClientRect()
       return player.bottom <= innerHeight && player.top >= document.querySelector('#masthead').getBoundingClientRect().bottom
     })
-    await page.click('#watchGuide')
     assert.equal(await page.locator('iframe').count(), 1)
     await page.setViewportSize({ width: 1440, height: 840 })
     await visit('tools/batch', '#batchStock')

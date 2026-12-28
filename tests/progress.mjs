@@ -65,6 +65,7 @@ try {
   await p.selectOption('#sim-set', '4')
   assert.equal(await p.locator('.simPieces [data-piece][data-rarity="4"]').count(), 6)
   await p.click('[data-piece="0"]')
+  await p.click('#simPieceFields > details > summary')
   await p.fill('#sim-roll0', '104')
   const low = await p.innerText('#rollMarket')
   await p.fill('#sim-roll0', '127')

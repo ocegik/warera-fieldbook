@@ -85,7 +85,6 @@ export const welcome = (icon) => `
         <a class="btn" href="#first-day">${icon('BookOpen')} First day guide</a>
         <button id="startTour" data-go="tour">Map tour ${icon('ArrowRight')}</button>
       </div>
-      <button id="watchGuide" aria-controls="guideVideo"><i class="videoPlay" aria-hidden="true"></i> Watch video guide <small>9:25</small></button>
       <div data-personal></div>
     </div>
     <a class="dispatchGuide" href="#guide/29">
@@ -191,7 +190,7 @@ export function training(root, context, target) {
     const target = section.offsetHeight + 96 <= innerHeight ? section : stage
     target.scrollIntoView({ block: 'center' })
   }
-  find('#watchGuide').onclick = poster.onclick = playVideo
+  poster.onclick = playVideo
   closeVideo.onclick = () => {
     stopVideo()
     poster.focus({ preventScroll: true })

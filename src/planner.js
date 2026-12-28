@@ -533,7 +533,7 @@ function run() {
                       (menuText(x) || 'No meals') +
                       ' · ' +
                       x.hits +
-                      ' attempts</p>'
+                      ' attacks</p>'
                     : ''
                 )
                 .join('')

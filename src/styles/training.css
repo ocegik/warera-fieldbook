@@ -153,24 +153,8 @@
 .welcomeActions button svg {
   stroke-width: 2.5;
 }
-#main #watchGuide {
-  margin-top: 14px;
-  padding: 10px 15px;
-  min-height: 44px;
-  border: 1px solid #ffffff45;
-  background: #101112de;
-  color: var(--ink);
-  font-weight: 600;
-}
-#main #watchGuide:hover {
-  border-color: var(--gold);
-}
-#watchGuide small,
 #playGuide small {
   font: 500 0.8rem var(--mono);
-}
-#watchGuide small {
-  color: #c1c1be;
 }
 .videoPlay {
   display: grid;
@@ -877,15 +861,19 @@
   }
 }
 #masthead #account {
-  height: 42px;
+  height: 38px;
   border: 1px solid #505357;
   border-radius: 7px;
-  padding: 0 14px;
+  padding: 0 11px;
   color: var(--ink);
-  font-size: 0.91rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  gap: 9px;
+  gap: 7px;
   background: #1b1d20;
+}
+#masthead #account svg {
+  width: 16px;
+  height: 16px;
 }
 #account .lucide-user-round-plus {
   color: var(--gold);
@@ -894,8 +882,8 @@
   border-color: var(--orange);
 }
 #account .portrait {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   margin: 0;
 }
 .accountName {
@@ -1025,10 +1013,6 @@
   .savedEntry {
     padding: 9px;
     gap: 6px;
-  }
-  #account .portrait {
-    height: 26px;
-    width: 26px;
   }
 }
 [data-personal]:not(:empty),

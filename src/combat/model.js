@@ -28,9 +28,10 @@ export function example(level = 32) {
     funded: false
   }
 }
-export function fromPlayer(p, equipment) {
+export function fromPlayer(p, equipment, { allowEmptyGear = false } = {}) {
   const v = parseProfile(p, equipment)
-  if (!v.kit) throw Error('No verifiable equipment. Try the build planner for a manual kit.')
+  if (!v.kit && !allowEmptyGear)
+    throw Error('No verifiable equipment. Try the build planner for a manual kit.')
   const health = p.skills.health.currentBarValue
   const hunger = p.skills.hunger.currentBarValue
   const reading = [health, hunger].every((x) => Number.isFinite(x) && x >= 0)
@@ -39,7 +40,7 @@ export function fromPlayer(p, equipment) {
   return {
     reading,
     ...example(v.level),
-    ...v.kit,
+    ...(v.kit ?? { gear: Array(6).fill(0), rolls: Array(7).fill(0), missingGear: true }),
     sp: v.sp,
     mp: v.mp,
     extra: v.extra,
@@ -47,7 +48,7 @@ export function fromPlayer(p, equipment) {
     lifetime: Number.isSafeInteger(p.rankings?.userDamages?.value) ? p.rankings.userDamages.value : undefined,
     reported: Number.isInteger(p.militaryRank) ? p.militaryRank : undefined,
     name: p.username,
-    ammo: Math.max(0, ammoCodes.indexOf(equipment.ammo)),
+    ammo: Math.max(0, ammoCodes.indexOf(equipment?.ammo)),
     food: 0,
     income: 0,
     warnings: v.warnings

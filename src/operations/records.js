@@ -72,13 +72,13 @@ export function records(host, players, gear, planner, notify) {
       )
       .join('')}
     <h3>Equal budget</h3>
-    <div class="opFields"><label>Gold limit ${num('duelGold', 150, 0, 1e8, 'any', 'Gold limit')}</label>
-    <label>Window<select id="duelWindow">${windows
+    <div class="opFields"><label>Gold budget ${num('duelGold', 150, 0, 1e8, 'any', 'Gold budget')}</label>
+    <label>Fight duration<select id="duelWindow">${windows
       .slice(0, 3)
       .map((w, i) => `<option value="${i}" ${i === 1 ? 'selected' : ''}>${w}</option>`)
       .join('')}</select></label></div>
     <p>Equipped gear and rank, automatic food and ammo, full wear. No pill or battle bonus. Missing kits and unaffordable plans show a dash.</p>
-    <div class="opStat opNames"><span>Forecast</span>${players.map((p, i) => `<div><b translate="no">${esc(p.username)}</b>${builds[i] ? `<button data-strike="${i}">Plan a strike</button>` : ''}</div>`).join('')}</div>
+    <div class="opStat opNames"><span>Forecast</span>${players.map((p, i) => `<div><b translate="no">${esc(p.username)}</b>${builds[i] ? `<button data-strike="${i}">Calculate damage</button>` : ''}</div>`).join('')}</div>
     <div data-duel></div>
     </section></details>`
   const amount = host.querySelector('#duelGold'),
@@ -91,7 +91,7 @@ export function records(host, players, gear, planner, notify) {
     )
     host.querySelector('[data-duel]').innerHTML = [
       ['damage', 'Damage', 0],
-      ['hits', 'Attempts', 0],
+      ['hits', 'Attacks', 0],
       ['spent', 'Cost (G)', 2],
       ['cases', 'Expected cases', 2]
     ]

@@ -1,9 +1,3 @@
-/* Keep the data timestamp and the tool switcher separate from the active task. */
-#toolsNav {
-  overflow: visible;
-  flex: 0 1 auto;
-}
-#toolsNav select,
 #toolkit .calcPicker {
   border: 1px solid var(--line);
   color: #f3eee9;
@@ -13,9 +7,6 @@
   padding-block: 7px;
   width: min(210px, 100%);
 }
-#toolsNav select {
-  max-width: 210px;
-}
 #operations,
 .opRecords {
   --op-accent: #ff915e;
@@ -23,8 +14,9 @@
   color: var(--ink);
   overflow-wrap: anywhere;
 }
-body[data-section='ops'] {
+body:is([data-section='ops'], [data-section='tools']) {
   --max: 1220px;
+  --gutter: max(4vw, (100vw - var(--max)) / 2);
 }
 #operations {
   margin-top: 18px;
@@ -109,23 +101,141 @@ body[data-section='ops'] {
   width: 17px;
   height: 17px;
 }
+#operations .opIntro {
+  font-size: 0.95rem;
+  margin-top: 7px;
+}
+.opHead > div:first-child {
+  flex: 1 1 380px;
+  max-width: 620px;
+}
+#opTotals {
+  margin: 0;
+  grid-template-columns: 1.2fr 1.2fr auto;
+  gap: clamp(16px, 3vw, 42px);
+  background: linear-gradient(110deg, #ff773e12, transparent 70%), #191b1e;
+  border: 1px solid #383433;
+  padding: 18px 26px;
+  border-radius: 12px;
+  flex: 1 1 470px;
+  max-width: 600px;
+}
+#opTotals:empty {
+  display: none;
+}
+#opTotals strong {
+  display: block;
+  margin-top: 4px;
+}
+#opTotals > div:last-child {
+  grid-column: auto;
+  display: block;
+}
+.opEquipment {
+  margin: 23px 0 18px;
+  padding: 0;
+  border-block: 1px solid var(--line);
+}
+.opEquipment summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  padding: 14px 0;
+  gap: 12px;
+}
+.opEquipment summary::-webkit-details-marker {
+  display: none;
+}
+.opEquipment summary > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.9rem;
+  color: var(--op-accent);
+  flex: none;
+}
+.opEquipment[open] summary svg {
+  transform: rotate(180deg);
+}
+.opBulk {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 .opKit {
-  margin: 22px 0 14px;
-  padding: 0 0 16px;
-  border-bottom: 1px solid var(--line);
+  margin: 0;
+  padding-bottom: 18px;
+}
+.opAmmoTitle {
+  margin-top: 18px;
+}
+.opOwner {
+  gap: 12px;
+}
+#opSet,
+#operations #opResetGear {
+  font-size: 0.87rem;
+  padding-block: 8px;
+}
+#opSet {
+  max-width: 100%;
+}
+#operations #opResetGear {
+  background: none;
+  color: var(--op-accent);
+  border: 0;
+  padding-inline: 4px;
+}
+#operations #opResetGear:disabled {
+  opacity: 0.5;
+  color: var(--op-muted);
 }
 .opGear {
-  gap: 6px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 9px;
 }
-.opGear .itemArt {
-  width: 36px;
-  height: 36px;
+#operations .opGear button {
+  background:
+    linear-gradient(105deg, color-mix(in srgb, var(--rarity) 16%, transparent), transparent 75%), #191b1e;
+  border: 1px solid color-mix(in srgb, var(--rarity) 40%, #28292b);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  text-align: left;
+  padding: 11px;
+  gap: 8px;
+  border-radius: 9px;
+  height: 100%;
+  align-items: center;
+}
+#operations .opGear button:hover {
+  border-color: var(--rarity);
+  background-color: #23262a;
+}
+.opGear .itemArt,
+.opEmpty {
+  width: clamp(34px, 3.15vw, 46px);
+  height: clamp(34px, 3.15vw, 46px);
   margin: 0;
   object-fit: contain;
   filter: drop-shadow(1px 3px 3px #0008);
 }
-.opOwner {
-  gap: 24px;
+.opEmpty {
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  color: var(--rarity);
+}
+.opGear b {
+  color: color-mix(in srgb, var(--rarity) 80%, white);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+.opGear svg {
+  color: var(--op-muted);
 }
 #operations small,
 .opRecords small {
@@ -302,7 +412,26 @@ body[data-section='ops'] {
   grid-template-columns: repeat(4, 1fr);
   gap: 5px;
 }
-.opAmmo div {
+.opAmmoTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 0.93rem;
+}
+.opAmmoTitle button {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+.opAmmoTitle [aria-pressed='true'] {
+  color: #90dec3;
+}
+#operations .opAmmo button {
+  display: block;
+  text-align: left;
+  min-width: 0;
+  height: 100%;
+  background: #ffffff04;
   padding: 10px;
   border: 1px solid #ffffff10;
   border-radius: 7px;
@@ -315,7 +444,11 @@ body[data-section='ops'] {
   display: block;
   margin-top: 4px;
 }
-.opAmmo div.picked {
+#operations .opAmmo button:disabled b {
+  font-size: 0.78rem;
+  font-weight: 450;
+}
+#operations .opAmmo button[aria-pressed='true'] {
   background: color-mix(in srgb, var(--dot) 8%, transparent);
   border-color: color-mix(in srgb, var(--dot) 60%, transparent);
 }
@@ -522,6 +655,11 @@ body[data-section='ops'] {
   display: block;
   margin-top: 6px;
 }
+@media (max-width: 1170px) {
+  .opGear {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 @media (max-width: 1020px) {
   .opBoard {
     grid-template-columns: 100%;
@@ -558,15 +696,8 @@ body[data-section='ops'] {
   #operations {
     margin-top: 8px;
   }
-  .opHead,
-  .opKit {
-    gap: 12px;
-  }
-  .opPages {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2px;
+  .opHead {
+    gap: 20px;
   }
   .opPages a,
   .opActions a,
@@ -578,25 +709,76 @@ body[data-section='ops'] {
     font-size: 0.82rem;
     padding: 9px 8px;
   }
-  .opKit {
-    margin: 13px 0;
-    padding-bottom: 10px;
+  .opEquipment {
+    margin: 24px 0;
   }
   .opOwner {
-    gap: 12px;
-    justify-content: space-between;
+    gap: 6px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .opKit {
+    gap: 18px;
+    padding-block: 4px 20px;
+  }
+  .opBulk {
     width: 100%;
+    justify-content: space-between;
+  }
+  .opKit .opActions {
+    order: 2;
+    width: 100%;
+    justify-content: space-between;
+  }
+  #opTotals {
+    padding: 17px 14px;
+    gap: 12px;
+  }
+  #opTotals strong,
+  #opTotals > div:last-child strong {
+    font-size: clamp(1rem, 4.8vw, 1.6rem);
+  }
+  #opTotals small {
+    font-size: 0.75rem;
   }
   .opGear {
-    gap: 2px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
-  .opGear .itemArt {
-    width: 26px;
-    height: 26px;
+  #operations .opGear button {
+    gap: 8px;
+    padding: 12px 9px;
+    min-height: 66px;
+  }
+  .opGear b {
+    font-size: 0.85rem;
+  }
+  .opKit .opActions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .opKit .opActions a {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .opKit .opActions button {
+    min-height: 44px;
+    font-size: 0.88rem;
+    padding-inline: 6px;
+  }
+  .opOwner strong {
+    flex: 1 1 auto;
+  }
+  #operations .opIntro {
+    font-size: 0.88rem;
+  }
+  .opScale input {
+    min-width: 60px;
   }
   .opFields {
-    gap: 10px;
-    margin: 12px 0 15px;
+    gap: 20px 14px;
+    margin: 22px 0;
   }
   .opNumbers {
     margin: 18px 0;
@@ -646,27 +828,11 @@ body[data-section='ops'] {
   .opStat {
     grid-template-columns: repeat(var(--players), minmax(0, 1fr));
   }
-  #toolsNav {
-    max-width: 100%;
-    width: 100%;
-  }
-  #toolsNav select {
-    width: 100%;
-    max-width: none;
-  }
 }
 .opGraph div,
 .opGraph footer {
   white-space: nowrap;
   overflow-wrap: normal;
-}
-#toolsNav {
-  order: 0;
-  flex: 0 0 auto;
-  width: auto;
-}
-#toolsNav select {
-  width: 140px;
 }
 #toolkit:before {
   display: none;
@@ -774,23 +940,6 @@ body[data-section='ops'] {
   .calcList {
     display: none;
   }
-  .refreshBar:has(#toolsNav:not([hidden])) {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 8px;
-  }
-  #toolsNav select {
-    width: 110px;
-    font-size: 0.8rem;
-    padding-left: 7px;
-    padding-right: 24px;
-  }
-  .refreshBar:has(#toolsNav:not([hidden])) #feedStatus {
-    font-size: 0.65rem;
-    line-height: 1.35;
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
   .refreshBar:has(#toolsNav:not([hidden])) #sync {
     font-size: 0;
     gap: 0;
@@ -800,10 +949,17 @@ body[data-section='ops'] {
 .opAdvanced {
   display: contents;
 }
+.opAdvanced::details-content {
+  display: contents;
+}
+.opAdvanced:not([open]) .opFields {
+  display: none;
+}
 .opAdvanced summary {
   align-self: end;
   display: list-item;
-  line-height: 42px;
+  line-height: 1.4;
+  padding: 12px 6px;
   text-align: center;
   font-size: 0.9rem;
   color: var(--op-accent);
@@ -962,4 +1118,404 @@ body[data-section='ops'] {
   margin-top: 4px;
   font-size: 0.8rem;
   color: var(--op-accent);
+}
+
+#toolsNav {
+  order: 0;
+  flex: 0 1 auto;
+  overflow: visible;
+  gap: 14px;
+}
+#allTools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  background: var(--pane);
+  border-radius: 8px;
+}
+#allTools svg,
+#toolDirectory svg {
+  width: 17px;
+  height: 17px;
+  color: #ff915e;
+}
+#toolsNav .opPages a {
+  font-size: 0.9rem;
+  padding: 9px 13px;
+}
+#dialog:has(#toolDirectory) {
+  width: min(96vw, 940px);
+}
+#toolFilter {
+  width: 100%;
+  margin: 12px 0 16px;
+}
+#toolDirectory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-height: 57vh;
+  overflow: auto;
+}
+#toolDirectory h3 {
+  font: 600 0.8rem var(--display);
+  color: var(--muted);
+  margin: 0 0 7px;
+  padding: 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+#toolDirectory a {
+  padding: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-radius: 8px;
+}
+#toolDirectory a:hover,
+#toolDirectory a:focus-visible {
+  background: #ffffff0a;
+}
+#toolDirectory small {
+  margin-top: 3px;
+  display: block;
+  color: #babcc1;
+  line-height: 1.4;
+}
+#toolDirectory svg {
+  flex: none;
+  margin-top: 3px;
+}
+@media (max-width: 1210px) {
+  .refreshBar:has(#toolsNav:not([hidden])) {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 9px;
+  }
+  #toolsNav {
+    display: contents;
+  }
+  #toolsNav .opPages {
+    grid-column: 1/-1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+  }
+  #toolsNav .opPages a {
+    padding-inline: 3px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #feedStatus {
+    justify-self: end;
+  }
+}
+@media (max-width: 720px) {
+  #toolDirectory {
+    grid-template-columns: 1fr;
+  }
+  #toolsNav .opPages {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    background: none;
+    border-radius: 0;
+    padding: 0;
+    gap: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  #toolsNav .opPages a {
+    flex: 0 1 auto;
+    min-width: 0;
+    color: #bdbfc4;
+    font-size: clamp(0.84rem, 3.8vw, 0.95rem);
+    padding: 14px 0;
+    border-radius: 0;
+    text-align: center;
+    border-bottom: 2px solid transparent;
+  }
+  #toolsNav .opPages a svg {
+    display: none;
+  }
+  #toolsNav .opPages a[aria-current] {
+    color: #ff9462;
+    background: none;
+    border-color: var(--orange);
+  }
+  #allTools {
+    font-size: 0.8rem;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 378px) {
+  #operations .opGear button {
+    padding-inline: 7px;
+    gap: 6px;
+    grid-template-columns: auto 1fr;
+  }
+  #operations .opGear button svg {
+    display: none;
+  }
+  #opEdit svg {
+    display: none;
+  }
+  .opFields .opCheck {
+    gap: 4px;
+    font-size: 0.8rem;
+  }
+}
+.opBulk label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.86rem;
+  color: var(--op-muted);
+}
+#opLevel {
+  width: 66px;
+  min-width: 0;
+  padding: 9px;
+  color: var(--ink);
+}
+#operations #opPrices {
+  display: inline-block;
+  padding-left: 14px;
+}
+#opSet {
+  width: 150px;
+}
+@media (max-width: 480px) {
+  .opBulk {
+    gap: 6px;
+  }
+  #opSet {
+    width: 112px;
+    padding-inline: 9px 26px;
+  }
+  #opLevel {
+    width: 49px;
+    padding-inline: 5px;
+  }
+  #operations #opResetGear {
+    font-size: 0.78rem;
+    padding-inline: 1px;
+  }
+}
+#toolkit .result:has(.calcStats) {
+  padding: 20px;
+  background: #17191b;
+  border: 1px solid var(--line);
+}
+.calcStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+  gap: 20px;
+}
+.calcStats span {
+  display: block;
+  color: #b5b7bc;
+  font: 500 0.84rem/1.4 var(--display);
+}
+.calcStats strong {
+  display: block;
+  margin-top: 5px;
+  font: 620 1.28rem/1.25 var(--display);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.calcStats > div:first-child strong {
+  color: #ff915e;
+  font-size: 1.48rem;
+}
+
+/* Shared navigation keeps a compact status and reserves room for touch controls. */
+#masthead {
+  --nav-spacing: clamp(22px, 2.15vw, 36px);
+}
+#masthead #primary {
+  gap: var(--nav-spacing);
+}
+#masthead #menu {
+  margin-left: var(--nav-spacing);
+}
+.refreshBar #feedStatus {
+  color: #c8cacc;
+  font: 530 0.85rem/1.3 var(--display);
+  border: none;
+  background: none;
+  padding: 10px 6px;
+  gap: 10px;
+  white-space: nowrap;
+}
+.refreshBar #feedStatus:hover {
+  color: var(--ink);
+}
+.refreshBar #feedStatus.partial i {
+  background: #ffb760;
+}
+@media (min-width: 1021px) and (max-width: 1280px) {
+  #masthead {
+    --nav-spacing: 22px;
+  }
+  #masthead .wordmark span {
+    display: none;
+  }
+}
+@media (max-width: 1020px) {
+  #masthead {
+    --nav-spacing: 12px;
+  }
+  #masthead #lookup {
+    margin-right: 8px;
+  }
+}
+@media (max-width: 720px) {
+  body:is([data-section='ops'], [data-section='tools']) {
+    --gutter: max(18px, 5vw);
+  }
+  .refreshBar #sync {
+    min-height: 40px;
+    min-width: 40px;
+    justify-content: center;
+  }
+  #operations {
+    margin-top: 12px;
+  }
+  #operations .opIntro {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  #operations h1 {
+    font-size: clamp(1.78rem, 7vw, 2.1rem);
+  }
+  .opEquipment summary {
+    padding: 18px 0;
+  }
+  .opScale {
+    padding: 6px 0 22px;
+  }
+  .opScale input {
+    height: 32px;
+  }
+  .opBoard {
+    gap: 24px;
+  }
+  .opBox {
+    padding: 20px 16px;
+  }
+  .opAmmo {
+    gap: 10px;
+  }
+  .opFields label {
+    gap: 9px;
+    font-size: 0.88rem;
+  }
+  .opFields :is(input:not([type='checkbox']), select) {
+    min-height: 48px;
+    font-size: 1rem;
+  }
+  .opFields .opCheck {
+    min-height: 48px;
+  }
+  .opKit .opActions button,
+  .opMoves button,
+  .opProducts button,
+  .opTitle button {
+    min-height: 44px;
+  }
+  .opProducts summary,
+  .opMoves > div,
+  .opFronts article {
+    padding-block: 20px;
+    gap: 16px;
+  }
+  #toolkit .fields {
+    gap: 20px 14px;
+    align-items: end;
+  }
+  #toolkit .fields :is(input, select) {
+    min-height: 46px;
+    font-size: 1rem;
+  }
+  #toolkit .lab .explanation {
+    margin: 12px 0 24px;
+  }
+  .calcHead {
+    gap: 18px;
+  }
+}
+@media (max-width: 500px) {
+  #toolsNav .opPages a[href='#tools'] {
+    flex: none;
+    width: 34px;
+  }
+  #toolsNav .opPages a[href='#tools'] svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+  }
+  #toolsNav .opPages a[href='#tools'] span {
+    display: none;
+  }
+  #masthead #menu {
+    margin-left: 7px;
+  }
+  #masthead #account {
+    margin-left: 10px;
+  }
+  .opFields .opCheck img {
+    display: none;
+  }
+  .opFields .opCheck {
+    gap: 8px;
+  }
+  .opGear .itemArt,
+  .opEmpty {
+    width: 30px;
+    height: 30px;
+  }
+}
+@media (max-width: 380px) {
+  #opTotals {
+    grid-template-columns: 1.1fr 1fr;
+    padding: 14px;
+    gap: 14px;
+  }
+  #opTotals > div:last-child {
+    grid-column: 1/-1;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  #opTotals > div:last-child strong {
+    margin: 0;
+  }
+  #opTotals strong {
+    font-size: 1.22rem;
+  }
+  .opFields,
+  #toolkit .fields {
+    grid-template-columns: 1fr;
+  }
+  .opFields .opCheck img {
+    display: block;
+  }
+}
+
+#dialog:has(#refreshData) {
+  width: min(92vw, 460px);
+}
+#dialog:has(#refreshData) p {
+  margin: 14px 0 20px;
+  line-height: 1.55;
+}
+#dialog:has(#refreshData) p:first-of-type {
+  font-size: 0.86rem;
+  color: var(--muted);
 }
