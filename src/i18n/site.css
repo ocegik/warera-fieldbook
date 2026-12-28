@@ -184,3 +184,8 @@ html[dir='rtl'] select {
   direction: ltr;
   unicode-bidi: isolate;
 }
+
+/* The damage graph uses physical x-coordinates from low to high spend. */
+html[dir='rtl'] .opGraph {
+  direction: ltr;
+}

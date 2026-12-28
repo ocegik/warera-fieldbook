@@ -1,6 +1,6 @@
 # Player tools
 
-Open [Tools](http://127.0.0.1:4367/#ops) and use **All tools** to search by name or task. Select the data status to see the last check, failures and refresh option.
+Open [Tools](https://ocegik.warera.tools/#ops) and use **All tools** to search by name or task. Select the data status to see the last check, failures and refresh option.
 
 Use **Save player** once to load public skills, rank and equipment. You can also start from **Player lookup**, use an example level or bring in your Combat build. If equipment cannot be verified, the calculator labels the empty slots. Add your items before relying on the estimate. The active plan and trial changes last until reload. Named Combat saves and the saved player shortcut remain separate.
 
