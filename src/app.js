@@ -1,4 +1,4 @@
-import { searchable, t } from './i18n/messages.js'
+import { searchText, searchable, t } from './i18n/messages.js'
 import { levels } from './rookie/levels.js'
 import { wealthPage } from './rookie/wealth.js'
 import { quote } from './combat/pricing.js'
@@ -6,12 +6,12 @@ import { createAccount, myPlayer, myUnit, playerId } from './account.js'
 import { personalTools, unitStrip } from './personal.js'
 import { desks, switcher, roster, useUnit } from './desks/index.js'
 import '@fontsource-variable/ibm-plex-sans/index.css'
-import '@fontsource/ibm-plex-mono/latin-500.css'
+import '@fontsource/ibm-plex-mono/500.css'
 import './styles/base.css'
 import './styles/console.css'
 import './styles/loadout.css'
 import './styles/desks.css'
-import '@fontsource/barlow-condensed/latin-700.css'
+import '@fontsource/barlow-condensed/700.css'
 import './styles/fieldbook.css'
 import { item, avatar, identity, flagImage } from './media.js'
 import { loadout, fighters } from './dashboard/overview.js'
@@ -88,7 +88,7 @@ import { createHandbook } from './handbook.js'
 import './styles/handbook.css'
 import './styles/starter.css'
 import './styles/rookie.css'
-import '@fontsource/barlow-condensed/latin-800.css'
+import '@fontsource/barlow-condensed/800.css'
 import './styles/edition.css'
 import './styles/training.css'
 import './styles/reading.css'
@@ -338,7 +338,7 @@ function find() {
       '</h2><input id="find" type="search" placeholder="Try armor, markets or Mastery" aria-label="Search"><div id="found"></div>'
   )
   const draw = () => {
-    let q = $('find').value.toLowerCase().trim()
+    let q = searchText($('find').value).trim()
     let pages = Object.entries(nav)
       .filter(([k, [t]]) => searchable([k, t]).includes(q))
       .map(([k, [t, i]]) => link(k, icon(i) + t))
@@ -374,12 +374,12 @@ function find() {
         (
           searchable([...topics[c.n], c.title]) +
           ' ' +
-          c.md.toLowerCase() +
+          searchText(c.md) +
           ' ' +
-          c.languages.get('en').md.toLowerCase()
+          searchText(c.languages.get('en').md)
         ).includes(q)
       )
-      .sort((a, b) => Number(b.title.toLowerCase().includes(q)) - Number(a.title.toLowerCase().includes(q)))
+      .sort((a, b) => Number(searchText(b.title).includes(q)) - Number(searchText(a.title).includes(q)))
       .map((c) => link('guide/' + c.n, icon('BookOpen') + esc(topics[c.n][0])))
     const rookieHits = q
       ? searchQuestions(q)

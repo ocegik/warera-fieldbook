@@ -1,6 +1,10 @@
 /* Keep the full panorama behind the cover, with the vehicle clear of the headline. */
 .welcomeBand {
   --inset: clamp(48px, 4.5vw, 80px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px;
   margin-inline: calc(-1 * var(--gutter));
   padding: var(--inset) var(--gutter) calc(var(--inset) + 54px);
   position: relative;
@@ -41,7 +45,7 @@
 .welcomeCopy {
   position: relative;
   width: fit-content;
-  max-width: 57%;
+  max-width: 100%;
 }
 #main .welcomeCopy h1 {
   font: 800 clamp(4.4rem, 6.7vw, 7rem) / 0.91 var(--headline);
@@ -53,6 +57,7 @@
 .welcomeCopy h1 span {
   display: block;
   width: fit-content;
+  margin-top: 0.07em;
   font-size: 1.56em;
   color: var(--orange);
   background: linear-gradient(#ff944a, #ff6325 72%, #f2581a);
@@ -68,9 +73,8 @@
   color: #e0e1e1;
 }
 .dispatchGuide {
-  position: absolute;
-  right: var(--gutter);
-  bottom: calc(var(--inset) + 54px);
+  position: relative;
+  max-width: 36vw;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -1143,6 +1147,7 @@
 }
 @media (max-width: 760px) {
   .welcomeBand {
+    display: block;
     padding-block: 52px 82px;
   }
   .welcomeBand:before {
@@ -1154,9 +1159,6 @@
     background:
       linear-gradient(0deg, var(--bg) 18%, #101113db 36%, transparent 77%),
       linear-gradient(90deg, #0c0e11c7, #0c0e1180 36%, transparent 90%);
-  }
-  .welcomeCopy {
-    max-width: none;
   }
   #main .welcomeCopy h1 {
     font-size: clamp(3.25rem, 12.8vw, 4.8rem);
@@ -1180,9 +1182,6 @@
     gap: 10px;
   }
   .dispatchGuide {
-    position: relative;
-    bottom: auto;
-    right: auto;
     margin-top: 32px;
     max-width: 388px;
     padding-left: 75px;

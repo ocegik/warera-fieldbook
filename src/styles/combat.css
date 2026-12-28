@@ -1,4 +1,8 @@
+.refreshBar:has(#toolsNav:not([hidden])) {
+  flex-wrap: wrap;
+}
 #toolsNav {
+  max-width: 100%;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -313,10 +317,12 @@ body[data-section='combat'] #masthead {
   font-family: var(--mono);
 }
 .simOwner {
+  flex-wrap: wrap;
   padding: 13px 16px 10px;
   border-bottom: 1px solid var(--thin);
 }
 .simOwner b {
+  max-width: 100%;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -590,9 +596,6 @@ body[data-section='combat'] #masthead {
   }
   #simLab .simSwitch button {
     padding: 7px;
-  }
-  .refreshBar:has(#toolsNav:not([hidden])) {
-    flex-wrap: wrap;
   }
   #toolsNav {
     order: 5;

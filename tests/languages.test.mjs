@@ -36,7 +36,7 @@ for (const code of ['es', 'fr', 'de', 'tr']) {
   })
 }
 
-for (const code of ['es', 'fr', 'de']) {
+for (const code of ['es', 'fr', 'de', 'tr']) {
   test(code + ' preserves message fields, unknown names and calculator data', () => {
     const messages = catalog(code)
     assert.deepEqual(Object.keys(messages).sort(), keys)

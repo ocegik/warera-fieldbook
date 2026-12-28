@@ -158,6 +158,9 @@ body[data-section='log'] :is(#feedStatus, #sync) {
 #main .wealthPage h2 {
   margin: 0;
 }
+#main .wealthPage h1 {
+  margin-top: 0.15em;
+}
 #main .wealthPage h2 {
   font: 700 1.55rem var(--headline);
   text-transform: uppercase;

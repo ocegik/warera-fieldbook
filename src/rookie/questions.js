@@ -1,4 +1,4 @@
-import { searchable } from '../i18n/messages.js'
+import { searchText, searchable } from '../i18n/messages.js'
 
 // Topics and search phrases from the 30 Nov – 20 Dec India rookie-chat review.
 // Answers are editorial. Each links back to a numbered, sourced walkthrough.
@@ -548,10 +548,9 @@ add(
 )
 export const questions = entries
 const normalize = (s) =>
-  s
+  searchText(s)
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
-    .toLowerCase()
     .replaceAll('ß', 'ss')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()

@@ -3,7 +3,7 @@ import { mountCheck, comparisons } from './guide-data.js'
 import { marked } from 'marked'
 import DOMPurify from 'dompurify'
 import guides, { guideLanguage, loadGuides, preferGuides } from './guides.js'
-import { searchable } from './i18n/messages.js'
+import { searchText, searchable } from './i18n/messages.js'
 import { languageName } from './guide-text.js'
 import { questions } from './rookie/questions.js'
 import { topics } from './guide-topics.js'
@@ -224,7 +224,7 @@ export function createHandbook({ icon, paint, notify, modal, toolNames }) {
     const current = subjectsBar.querySelector('[aria-current]')
     subjectsBar.scrollLeft = current.offsetLeft - (subjectsBar.clientWidth - current.offsetWidth) / 2
     function draw() {
-      const terms = query.toLowerCase().trim().split(/\s+/)
+      const terms = searchText(query).trim().split(/\s+/)
       const ids = unfiltered ? browseOrder : guides.map((g) => g.n)
       const bookmarks = saved()
       const matches = ids
@@ -239,9 +239,9 @@ export function createHandbook({ icon, paint, notify, modal, toolNames }) {
               ...walkthrough(g.n).flatMap((s) => s.slice(2, 4))
             ]) +
             ' ' +
-            g.md.toLowerCase() +
+            searchText(g.md) +
             ' ' +
-            g.languages.get('en').md.toLowerCase()
+            searchText(g.languages.get('en').md)
           return terms.every((term) => text.includes(term))
         })
       if (query.trim()) {

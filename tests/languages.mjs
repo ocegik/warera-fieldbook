@@ -24,10 +24,11 @@ try {
     ['es', 'Bienvenido a', 'Acero', 'Tu primera sesión', 'empresas'],
     ['fr', 'Bienvenue sur', 'Acier', 'Votre première session', 'entreprises'],
     ['de', 'Willkommen bei', 'Stahl', 'Deine erste Spielrunde', 'Unternehmen'],
+    ['tr', 'hoş geldin', 'Çelik', 'İlk oturumunuz', 'ŞİRKET'],
     ['en', 'Welcome to', 'Steel', 'Your first session', 'companies']
   ]) {
     await select(code)
-    assert.ok((await page.textContent('.welcomeCopy h1')).includes(welcome))
+    assert.ok((await page.textContent('.welcomeCopy h1')).toLowerCase().includes(welcome.toLowerCase()))
     assert.ok((await page.title()).includes(welcome))
     await page.reload()
     await visible('#resumeTasks')
@@ -35,11 +36,19 @@ try {
     for (const width of [320, 390, 768, 1024, 1280, 1440]) {
       await page.setViewportSize({ width, height: 840 })
       assert.ok(
-        await page.evaluate(
-          () =>
+        await page.evaluate(async () => {
+          await document.fonts.ready
+          const box = (selector) => document.querySelector(selector).getBoundingClientRect()
+          const tour = box('#startTour')
+          const card = box('.dispatchGuide')
+          const nav = box('#primary')
+          return (
             document.documentElement.scrollWidth <= innerWidth &&
-            document.querySelector('#startTour').getBoundingClientRect().right <= innerWidth
-        ),
+            tour.right <= innerWidth &&
+            (card.top >= tour.bottom || card.left >= tour.right + 12) &&
+            (!nav.width || nav.left >= box('.wordmark').right + 8)
+          )
+        }),
         code + ' ' + width
       )
     }
@@ -88,6 +97,11 @@ try {
   await visit('guide/34', '#guideText[lang=tr] a[href="#planner"]')
   await page.waitForFunction(() => document.querySelector('#guideIntro')?.textContent.startsWith('51. seviyede'))
   assert.equal(await page.locator('#guideIntro ol, #guideText ol[start]').count(), 0)
+  await page.evaluate(() => localStorage.removeItem('fieldbook.language'))
+  await page.reload()
+  await visible('#guideText[lang=tr]')
+  assert.equal(await page.inputValue('#siteLanguage'), 'tr')
+  assert.equal(await page.getAttribute('#siteLanguage', 'aria-label'), 'Dil')
   console.log('Passed Turkish reader')
   assert.deepEqual(errors, [])
 } finally {

@@ -58,6 +58,11 @@ export function t(source) {
   return source
 }
 
+// Make dotted and dotless I match even on keyboards without Turkish letters.
+export function searchText(text) {
+  return text.toLowerCase().replaceAll('i\u0307', 'i').replaceAll('ı', 'i')
+}
+
 export function searchable(values) {
-  return [...values, ...values.map(t)].join(' ').toLowerCase()
+  return searchText([...values, ...values.map(t)].join(' '))
 }

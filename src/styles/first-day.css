@@ -157,7 +157,7 @@ body[data-section='first-day'] #view {
 }
 .dayIntro h1 {
   font-size: clamp(4.5rem, min(9vw, 15vh), 10.5rem);
-  line-height: 0.9;
+  line-height: 1;
   margin-left: -0.02em;
 }
 .dayIntro h1 em {
