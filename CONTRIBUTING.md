@@ -23,7 +23,7 @@ The reader discovers translated files at build time. No registration or code edi
 
 ## Improve an interface translation
 
-The [interface catalogs](src/i18n/) use English messages as keys. Update the translated value, keeping all placeholders such as `{0}` and `{item}`. For a new message, include the same key in es.json, fr.json, de.json and tr.json. Use plain text without HTML. The browser tests check live switching, stored language preferences, search and calculator values.
+The [interface catalogs](src/i18n/) use English messages as keys. Update the translated value, keeping all placeholders such as `{0}` and `{item}`. For a new message, include the same key in every catalog (ar.json, de.json, es.json, fr.json, it.json and tr.json). Use plain text without HTML. The browser tests check live switching, stored language preferences, search and calculator values.
 
 ## English guides
 

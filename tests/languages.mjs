@@ -25,6 +25,8 @@ try {
     ['fr', 'Bienvenue sur', 'Acier', 'Votre première session', 'entreprises'],
     ['de', 'Willkommen bei', 'Stahl', 'Deine erste Spielrunde', 'Unternehmen'],
     ['tr', 'hoş geldin', 'Çelik', 'İlk oturumunuz', 'ŞİRKET'],
+    ['it', 'Benvenuto su', 'Acciaio', 'La tua prima sessione', 'aziende'],
+    ['ar', 'مرحبًا بك في', 'الفولاذ', 'جلستك الأولى', 'شَرِكَات'],
     ['en', 'Welcome to', 'Steel', 'Your first session', 'companies']
   ]) {
     await select(code)
@@ -33,6 +35,8 @@ try {
     await page.reload()
     await visible('#resumeTasks')
     assert.equal(await page.getAttribute('html', 'lang'), code)
+    const direction = code === 'ar' ? 'rtl' : 'ltr'
+    assert.equal(await page.getAttribute('html', 'dir'), direction)
     for (const width of [320, 390, 768, 1024, 1280, 1281, 1401, 1440, 1536]) {
       await page.setViewportSize({ width, height: 840 })
       assert.ok(
@@ -43,6 +47,8 @@ try {
           const card = box('.dispatchGuide')
           const nav = box('#primary')
           const preview = box('#playGuide')
+          const rtl = document.documentElement.dir === 'rtl'
+          const brand = box('.wordmark')
           return (
             document.documentElement.scrollWidth <= innerWidth &&
             tour.right <= innerWidth &&
@@ -50,8 +56,8 @@ try {
             preview.bottom <= box('#practice').top &&
             preview.width >= Math.min(innerWidth * 0.8, 1160) &&
             preview.right <= innerWidth &&
-            (card.top >= tour.bottom || card.left >= tour.right + 12) &&
-            (!nav.width || nav.left >= box('.wordmark').right + 8)
+            (card.top >= tour.bottom || (rtl ? tour.left >= card.right + 12 : card.left >= tour.right + 12)) &&
+            (!nav.width || (rtl ? brand.left >= nav.right + 8 : nav.left >= brand.right + 8))
           )
         }),
         code + ' ' + width
@@ -101,9 +107,13 @@ try {
     assert.equal(await page.getAttribute('#guideText', 'lang'), code)
     await visit('guide/29', '#stock-steel')
     await page.fill('#stock-steel', '11')
-    const other = code === 'fr' ? 'de' : 'fr'
+    const other = code === 'it' ? 'ar' : code === 'fr' ? 'de' : 'fr'
     await page.selectOption('#guideLanguage', other)
     await visible('#guideText[lang=' + other + ']')
+    for (const id of ['guideText', 'guideTitle', 'guideIntro', 'outline']) {
+      assert.equal(await page.getAttribute('#' + id, 'dir'), other === 'ar' ? 'rtl' : 'ltr')
+    }
+    assert.equal(await page.getAttribute('#supplyPlan', 'dir'), direction)
     assert.equal(await page.inputValue('#stock-steel'), '11')
     assert.equal(await page.getAttribute('html', 'lang'), code)
     await select(code === 'de' ? 'es' : 'de')

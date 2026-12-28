@@ -15,7 +15,7 @@ const skip = [
   'code',
   'textarea',
   '[contenteditable]',
-  '#guideLanguage',
+  '#guideLanguage option',
   '#guideTitle',
   '#guideIntro',
   '#outline',
@@ -91,6 +91,7 @@ async function switchLanguage(code, userChange) {
   useMessages(catalog)
   picker.value = code
   document.documentElement.lang = code
+  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr'
   picker.previousElementSibling.textContent = code.toUpperCase()
   picker.setAttribute('aria-label', t('Language'))
   picker.title = t('Language') + ' · ' + picker.selectedOptions[0].text

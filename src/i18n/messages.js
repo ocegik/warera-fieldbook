@@ -60,7 +60,10 @@ export function t(source) {
 
 // Make dotted and dotless I match even on keyboards without Turkish letters.
 export function searchText(text) {
-  return text.toLowerCase().replaceAll('i\u0307', 'i').replaceAll('ı', 'i')
+  return text.toLowerCase()
+    .replaceAll('i\u0307', 'i').replaceAll('ı', 'i')
+    .replace(/[\u0640\u064B-\u065F\u0670]/g, '') // Arabic elongation and optional vowel marks
+    .replace(/[أإآ]/g, 'ا')
 }
 
 export function searchable(values) {
