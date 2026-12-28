@@ -69,7 +69,8 @@ const saved = () => {
   const entries = get('simBuilds', [])
   return Array.isArray(entries) ? entries.filter(validBuild).map((b) => ({ ...b, reading: null })) : []
 }
-let panel = 0,
+let draftPlayerId = null,
+  panel = 0,
   build = { ...example(), capped: true },
   win = 2,
   pin = null,
@@ -93,10 +94,16 @@ const summary = (x) =>
 function supply(pic, label, html) {
   return `<label class="simSupply">${item(pic) || '<span>—</span>'}<span>${label}</span>${html}</label>`
 }
+export function combatDraft() {
+  return { build: structuredClone(build), version, edited, playerId: draftPlayerId }
+}
 export function simulatePlayer(p, gear) {
-  const next = fromPlayer(p, gear)
+  useDraft(fromPlayer(p, gear), p._id)
+}
+export function useDraft(next, id = null) {
   if (!validBuild(next)) throw Error('Check the imported ranks and equipment.')
-  build = next
+  draftPlayerId = id
+  build = structuredClone(next)
   edited = true
   panel = 0
   version++
@@ -206,6 +213,7 @@ export function combat(ctx) {
         ${metric('Coins', 'Cost · G', x ? fmt(x.spent) : '—')}
         ${metric('Wallet', 'G per 1M dmg', x ? fmt((x.spent * 1e6) / x.damage, 1) : '—')}
       </div>
+      <div class="simDesktopJump">${['Loadout', 'Skills'].map((name, i) => `<button data-edit="${i}" aria-pressed="${i === (panel === 1 ? 1 : 0)}">${name}</button>`).join('')}<a href="#ops">Plan a strike ${icon('ArrowRight')}</a></div>
       <div class="simJump">${['Loadout', 'Skills', 'Forecast'].map((name, i) => `<button data-panel="${i}" aria-pressed="${i === panel}">${name}</button>`).join('')}</div>
       <div class="simGrid" data-active="${panel}">
       <section class="simBox"><div class="simTitle"><h2>${icon('Shield')} Loadout</h2>
@@ -281,6 +289,7 @@ export function combat(ctx) {
         ${line('Dodge chance', fmt((100 * dodge) / (40 + dodge), 1) + '%')}
         ${line('Expected cases · excluded', fmt(x.cases))}
         <p>${summary(x)}</p>${x.i || x.m || x.vPill ? '<button id="ordersNow">Check live supply orders</button>' : ''}
+        <a class="simLink" href="#ops">Plan a strike ${icon('Target')}</a>
         <a class="simLink" href="#battles">Compare on live fronts ${icon('ArrowRight')}</a>`
           : win === 3
             ? '<p>No attacks fit the recorded bars and current settings. Check your food, income or reload the player.</p>'
@@ -333,8 +342,8 @@ export function combat(ctx) {
       const el = e.target.closest('button')
       if (!el) return
       const d = el.dataset
-      if (d.panel) {
-        panel = +d.panel
+      if (d.panel || d.edit) {
+        panel = +(d.panel ?? d.edit)
         draw()
       }
       if (d.window) {
@@ -458,15 +467,19 @@ export function combat(ctx) {
     }
     $('simPin').disabled = !pin && !x
     $('simPin').onclick = () => {
-      pin = pin ? null : { build: b, label: windows[win], win, damage: x.damage, spent: x.spent }
+      pin = pin
+        ? null
+        : { build: b, playerId: draftPlayerId, label: windows[win], win, damage: x.damage, spent: x.spent }
       draw()
     }
     if ($('simRestore'))
       $('simRestore').onclick = () => {
+        draftPlayerId = pin.playerId
         win = pin.win
         change(pin.build, false)
       }
     $('simReset').onclick = () => {
+      draftPlayerId = null
       mode = 'sp'
       change({ ...example(), capped: true })
     }
@@ -598,6 +611,7 @@ export function combat(ctx) {
       ])
       if (!live() || version !== token || myPlayer()?.id !== me.id || p._id !== me.id) return
       const next = fromPlayer(p, g)
+      draftPlayerId = p._id
       win = next.reading ? 3 : 2
       change(next)
       notify(
@@ -628,6 +642,7 @@ export function combat(ctx) {
       const d = e.target.dataset
       if (d.load) {
         dialog()
+        draftPlayerId = null
         change(list[+d.load], false)
       }
       if (d.delete) {
@@ -760,11 +775,12 @@ export function combat(ctx) {
       !edited ||
       confirm(t('Load the level ' + level + ' example? This replaces unsaved simulator changes.'))
     ) {
+      draftPlayerId = null
       build = { ...example(level), capped: true }
       edited = true
       version++
       win = 2
-      panel = 1
+      panel = 0
       mode = 'sp'
     }
     history.replaceState(null, '', '#combat')

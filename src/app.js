@@ -1,3 +1,6 @@
+import { calculatorShortcuts } from './operations/calculators.js'
+import { operations, planPlayer } from './operations/index.js'
+import { records } from './operations/records.js'
 import { searchText, searchable, t } from './i18n/messages.js'
 import { levels } from './rookie/levels.js'
 import { wealthPage } from './rookie/wealth.js'
@@ -96,6 +99,7 @@ import './styles/combat.css'
 import './styles/progress.css'
 import './styles/first-day.css'
 import './styles/decisions.css'
+import './styles/operations.css'
 import { companyPicker } from './planner/companies.js'
 import { firstDay } from './rookie/first-day.js'
 import { combat, currentForecast, useIncome, simulatePlayer } from './combat/lab.js'
@@ -185,6 +189,7 @@ const nav = {
   levels: ['Level guides', 'ChevronsUp'],
   checklist: ['Rookie checklist', 'ListChecks'],
   faq: ['FAQs', 'CircleHelp'],
+  ops: ['Tools', 'Target'],
   tools: ['Calculators', 'Calculator'],
   intel: ['Live intel', 'Radio'],
   combat: ['Combat simulator', 'Crosshair'],
@@ -251,7 +256,7 @@ const on = (id, event, attr, fn) =>
     const t = e.target.closest('[' + attr + ']')
     if (t) fn(t.getAttribute(attr), t)
   })
-const primary = ['rookie', 'guides/All', 'faq', 'tools', 'intel', 'combat']
+const primary = ['rookie', 'guides/All', 'faq', 'ops', 'intel', 'combat']
 put(
   'primary',
   primary.map((k) => link(k, k === 'guides/All' ? 'Guides' : k === 'combat' ? 'Combat' : nav[k][0])).join('')
@@ -292,20 +297,27 @@ const toolNames = {
   live: 'Live rates',
   news: 'Patch check'
 }
+const calcGroups = [
+  ['Production', ['batch', 'upgrade', 'hire', 'tool']],
+  ['Combat', ['rate', 'shot', 'build']],
+  ['Market', ['market', 'live', 'news']]
+]
 put(
   'toolkit',
-  '<div class="eyebrow"><i></i>Player tools</div>' +
-    head(
-      'Calculators',
-      'Estimate output, compare upgrades or price a battle. Replace the examples with your own numbers.'
-    ) +
-    '<div class="tabs">' +
-    Object.entries(toolNames)
-      .map(([k, v]) => link('tools/' + k, v))
-      .join('') +
-    '</div>' +
-    labs(Object.keys(toolNames))
+  `<div class="calcHead"><h1>Calculators</h1>
+<a class="accent" href="#ops">Player tools ${icon('ArrowRight')}</a>
+<select class="calcPicker" aria-label="Calculators">${calcGroups
+    .map(
+      ([name, ids]) =>
+        `<optgroup label="${name}">${ids.map((k) => `<option value="${k}">${toolNames[k]}</option>`).join('')}</optgroup>`
+    )
+    .join('')}</select></div>
+<div class="calcLayout"><div class="calcList">${calcGroups
+    .map(([name, ids]) => `<h3>${name}</h3>${ids.map((k) => link('tools/' + k, toolNames[k])).join('')}`)
+    .join('')}</div>
+<div class="calcBody">${labs(Object.keys(toolNames))}</div></div>`
 )
+$('toolkit').querySelector('select').onchange = (e) => (location.hash = 'tools/' + e.target.value)
 const planner = await import('./planner.js')
 await import('./calculators.js')
 mountBatch(label, icon)
@@ -491,6 +503,7 @@ function bounties() {
     .filter((s) => s.rate > 0)
     .sort((a, b) => b.rate - a.rate)
 }
+const updateShortcuts = calculatorShortcuts({ planner, label, state })
 function updateBountyChoices() {
   const selector = $('frontQuote')
   const fronts = state.battles
@@ -518,6 +531,7 @@ function updateBountyChoices() {
       )
     )
   }
+  updateShortcuts(fronts)
   const checked = state.battleTime?.slice(0, 16).replace('T', ' ')
   selector.onchange = () => {
     const side = fronts[selector.selectedIndex - 1]
@@ -647,6 +661,7 @@ function intel() {
     <div class="eyebrow"><i></i>WarEra world</div>
     ${head('Live intel', 'Check what supplies cost and where players are fighting. Refresh for the latest numbers before you spend coins or Health.')}
     <div class="intelLinks">${[
+      ['ops/fronts', 'Battle mode'],
       ['home', 'Battle map'],
       ['players', 'Player lookup'],
       ['world', 'Countries'],
@@ -854,7 +869,7 @@ function battles() {
     'view',
     head('Battle radar', 'Choose a front to see the live round, orders, bounty and top contributors.') +
       dataNote() +
-      '<div data-unit-strip></div><div id="simFronts"></div><div class="row wrap">' +
+      '<div class="opsLinks"><a href="#ops/fronts">Battle mode →</a></div><div data-unit-strip></div><div id="simFronts"></div><div class="row wrap">' +
       field('bf', 'Country or region') +
       select('mode', options(['Most damage', 'Highest bounty', 'Closest ground', 'Newest'])) +
       check('paidOnly', 'Bounties only') +
@@ -1247,7 +1262,7 @@ function economy() {
   put(
     'view',
     head('Company planner', 'Compare production, ingredients and wages across your active companies.') +
-      '<div class="row wrap rqNext"><a href="#rookie/engine">Compare AE and new company costs →</a><a href="#rookie/chain">Buy or make the input? →</a><a href="#rookie/move">Check a move →</a></div>' +
+      '<div class="row wrap rqNext"><a href="#ops/supply">Fund a strike →</a><a href="#rookie/engine">Compare AE and new company costs →</a><a href="#rookie/chain">Buy or make the input? →</a><a href="#rookie/move">Check a move →</a></div>' +
       '<div id="incoming"></div>' +
       card(
         'Your fleet',
@@ -1744,16 +1759,18 @@ function players() {
       stage.innerHTML = card(
         identity(one) + ' · <span id="profileNation">' + nation(one.country) + '</span>',
         '<div class="row wrap">' +
-          btn('useSim', 'Simulate combat') +
-          btn('useKit', 'Load into planner') +
+          btn('planStrike', 'Plan a strike') +
           btn('makePrimary', myPlayer()?.id === one._id ? 'My player' : 'Set as my player') +
           btn('watch', 'Add to watchlist') +
+          '<details class="profileActions"><summary>More</summary><div>' +
+          btn('useSim', 'Simulate combat') +
+          btn('useKit', 'Load into planner') +
           btn('reloadProfile', 'Reload profile') +
           (one.mu ? link('mu/' + one.mu, 'Military unit', 'quiet') : '') +
           ext('user', one._id, 'Game profile') +
-          '</div><small>Profile checked ' +
+          '</div></details></div><small>Profile checked ' +
           new Date().toISOString().slice(0, 16).replace('T', ' ') +
-          ' UTC · Reloading resets the estimates below.</small><div id="playerStats"></div><details class="dashGear" ' +
+          ' UTC · Reloading resets the estimates below.</small><div id="records"></div><div id="playerStats"></div><details class="dashGear" ' +
           (two ? 'open' : '') +
           '><summary>Gear, skills &amp; comparison</summary><p>Search again and choose Compare to add another player.</p>' +
           (gear ? profileKit(gear) : '<p>Equipment unavailable.</p>') +
@@ -1774,6 +1791,8 @@ function players() {
           ) +
           '</details>'
       )
+      const refreshRecords = records($('records'), ps, [gear, secondGear], planner, notify)
+      bind('planStrike', () => planPlayer(one, gear, notify))
       const refresh = dashboard($('playerStats'), one, gear, planner, {
         load: (budget) => loadBuild(one, gear, budget),
         import: (rows) => {
@@ -1783,6 +1802,7 @@ function players() {
         watch: () => $('watch').click()
       })
       refreshDashboard = () => {
+        refreshRecords()
         refresh()
         if ($('profileNation')) put('profileNation', nation(one.country))
       }
@@ -2339,28 +2359,28 @@ const toolsNav = document.createElement('nav')
 toolsNav.id = 'toolsNav'
 toolsNav.setAttribute('aria-label', 'Player tools')
 document.querySelector('.refreshBar').prepend(toolsNav)
+const sections = [
+  ['Player tools', ['ops', 'players', 'tools', 'log']],
+  ['Combat', ['combat', 'planner', 'battles', 'contracts']],
+  ['Economy', ['economy', 'market']],
+  ['Live intel', ['world', 'rank', 'intel']]
+]
+toolsNav.innerHTML = `<select aria-label="Player tools"><option value="">All tools</option>
+${sections
+  .map(
+    ([group, paths]) =>
+      `<optgroup label="${group}">${paths
+        .map((k) => `<option value="${k}">${k === 'ops' ? 'Strike planner' : nav[k][0]}</option>`)
+        .join('')}</optgroup>`
+  )
+  .join('')}</select>`
+toolsNav.firstElementChild.onchange = (e) => {
+  if (e.target.value) location.hash = e.target.value
+  e.target.value = ''
+}
 function paintView() {
-  const tabs = {
-    combat: 'Combat',
-    planner: 'Planner',
-    battles: 'Battles',
-    economy: 'Companies',
-    market: 'Market',
-    world: 'Countries',
-    players: 'Players',
-    log: 'Wealth'
-  }
   const tab = path === 'battle' ? 'battles' : path
-  toolsNav.hidden = !Object.hasOwn(tabs, tab)
-  toolsNav.innerHTML = Object.entries(tabs)
-    .map(([k, t]) => link(k, icon(nav[k][1]) + t, k === tab ? 'selected' : ''))
-    .join('')
-  if (!toolsNav.hidden)
-    requestAnimationFrame(() => {
-      const a = toolsNav.querySelector('.selected')
-      if (a) toolsNav.scrollLeft = a.offsetLeft - 24
-    })
-
+  toolsNav.hidden = !sections.some(([, paths]) => paths.includes(tab))
   let known = ['home', 'planner', 'log'].includes(path)
     ? path
     : ['guides', 'guide', 'screens'].includes(path)
@@ -2387,7 +2407,7 @@ function paintView() {
   document.body.dataset.section = section
   const needsRefresh =
     section === 'tools'
-      ? arg === 'market'
+      ? ['market', 'upgrade', 'tool', 'rate'].includes(arg)
       : !['guides/All', 'rookie', 'first-day', 'faq', 'about', 'levels'].includes(section)
   document.querySelector('.refreshBar').hidden = !needsRefresh
   document.querySelectorAll('#primary a,#sidebar nav a').forEach((a) => {
@@ -2429,7 +2449,23 @@ function paintView() {
         $('xpGuide').oninput()
       }
     }, routeEvents.signal)
-  } else if (path === 'combat')
+  } else if (path === 'ops')
+    operations({
+      arg,
+      icon,
+      paint,
+      planner,
+      notify,
+      state,
+      nation,
+      country,
+      sides,
+      label,
+      short,
+      account,
+      signal: routeEvents.signal
+    })
+  else if (path === 'combat')
     combat({
       exampleLevel: /^example-(10|15|20|50|70)$/.test(arg) ? Number(arg.slice(8)) : null,
       icon,
@@ -2449,6 +2485,7 @@ function paintView() {
   else if (path === 'screens') handbook.screens()
   else if (path === 'tools') {
     let id = Object.keys(toolNames).includes(arg) ? arg : 'batch'
+    $('toolkit').querySelector('.calcPicker').value = id
     for (let el of $('toolkit').querySelectorAll('.lab')) el.hidden = el.id !== id
     $('toolkit')
       .querySelectorAll('a')
@@ -2581,6 +2618,7 @@ async function sync() {
     ].includes(path)
   )
     paintView()
+  if (path === 'ops') document.dispatchEvent(new Event('fieldbook:operations'))
   if (path === 'players') refreshDashboard?.()
   updateEstimate?.()
   if ($('answer').textContent) run()

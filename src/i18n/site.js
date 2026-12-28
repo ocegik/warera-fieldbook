@@ -6,7 +6,7 @@ import './site.css'
 const picker = document.getElementById('siteLanguage')
 const catalogs = import.meta.glob('./*.json', { import: 'default' })
 const originals = new WeakMap()
-const attrs = ['title', 'alt', 'aria-label', 'placeholder']
+const attrs = ['title', 'alt', 'aria-label', 'placeholder', 'label']
 const skip = [
   '[translate=no]',
   'style',

@@ -229,7 +229,7 @@ export function checklist(root, context, target) {
       <div>${[
         ['levels', 'paper', 'Level guides', 'See what to do at your next level.'],
         ['faq', 'case1', 'FAQs', 'Get answers about companies, gear and combat.'],
-        ['tools', 'hammer', 'Calculators', 'Work out costs, payback and battle damage.'],
+        ['ops', 'hammer', 'Player tools', 'Plan a strike, compare skills and fund supplies.'],
         ['intel', 'tank', 'Live intel', 'Check prices, active battles and bounties.']
       ]
         .map(

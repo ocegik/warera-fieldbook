@@ -82,6 +82,7 @@ try {
   await p.click('#simWork')
   await p.fill('#work-actions', '35')
   await p.click('#workPlan button')
+  await p.click('[data-edit="1"]')
   const income = Number(await p.inputValue('#sim-income'))
   await p.click('[data-step="-0"]')
   assert.ok(Number(await p.inputValue('#sim-income')) < income)
