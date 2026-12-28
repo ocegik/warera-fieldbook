@@ -9,12 +9,23 @@ const catalog = (code) => JSON.parse(read('i18n/' + code + '.json'))
 const keys = Object.keys(catalog('es')).sort()
 const fields = (text) => (text.match(/\{\w+\}/g) || []).sort()
 const numbers = (text) => text.match(/\d+(?:[.,]\d+)*/g)
-for (const code of ['es', 'fr', 'de']) {
+
+// Turkish prose can put the same figures in a different order. Compare each
+// paragraph separately and keep the order of table cells and their values.
+const turkishFigures = (text) =>
+  text.trim().split(/\n\s*\n/).map((block) =>
+    block.startsWith('|')
+      ? block.split('\n').map((row) => row.split('|').map(numbers))
+      : (numbers(block) || []).sort()
+  )
+
+for (const code of ['es', 'fr', 'de', 'tr']) {
   test(code + ' includes all chapters with original numbers and table structure', () => {
     for (const { n } of guides) {
       const original = read('guides/en/' + n + '.md')
       const translated = read('guides/' + code + '/' + n + '.md')
-      assert.deepEqual(numbers(translated), numbers(original), 'chapter ' + n)
+      const figures = code === 'tr' ? turkishFigures : numbers
+      assert.deepEqual(figures(translated), figures(original), 'chapter ' + n)
       const columns = (text) =>
         text
           .split('\n')
@@ -23,6 +34,9 @@ for (const code of ['es', 'fr', 'de']) {
       assert.deepEqual(columns(translated), columns(original), 'chapter ' + n)
     }
   })
+}
+
+for (const code of ['es', 'fr', 'de']) {
   test(code + ' preserves message fields, unknown names and calculator data', () => {
     const messages = catalog(code)
     assert.deepEqual(Object.keys(messages).sort(), keys)

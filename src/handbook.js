@@ -447,7 +447,8 @@ export function createHandbook({ icon, paint, notify, modal, toolNames }) {
       const notice = {
         es: 'Traducción automática con revisión parcial. Si tienes dudas, consulta la versión en inglés.',
         fr: 'Traduction automatique partiellement relue. En cas de doute, consultez la version anglaise.',
-        de: 'Maschinell übersetzt und teilweise geprüft. Im Zweifel gilt die englische Fassung.'
+        de: 'Maschinell übersetzt und teilweise geprüft. Im Zweifel gilt die englische Fassung.',
+        tr: 'Bu çeviri yapay zekâ desteğiyle hazırlandı ve gözden geçirildi. Sayılarda virgül binlik, nokta ondalık ayırıcıdır. Emin değilseniz İngilizce metne bakın.'
       }[language]
       const supply = $('supplyPlan')
       $('guideTitle').textContent = language === 'en' ? topics[g.n][0] : title
