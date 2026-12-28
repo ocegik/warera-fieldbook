@@ -1,3 +1,4 @@
+import { searchable, t } from './i18n/messages.js'
 import { levels } from './rookie/levels.js'
 import { wealthPage } from './rookie/wealth.js'
 import { quote } from './combat/pricing.js'
@@ -339,7 +340,7 @@ function find() {
   const draw = () => {
     let q = $('find').value.toLowerCase().trim()
     let pages = Object.entries(nav)
-      .filter(([k, [t]]) => (k + ' ' + t).toLowerCase().includes(q))
+      .filter(([k, [t]]) => searchable([k, t]).includes(q))
       .map(([k, [t, i]]) => link(k, icon(i) + t))
     pages.push(
       ...['mu', 'government', 'politics', 'economy', 'writers']
@@ -361,15 +362,23 @@ function find() {
           pages.push(link('levels/' + level, icon('ChevronsUp') + 'Reach level ' + level))
       }
       for (const [id, name] of Object.entries(toolNames))
-        if ((name + (id === 'batch' ? ' steel iron recipe production' : '')).toLowerCase().includes(q))
+        if (searchable([name, id === 'batch' ? 'steel iron recipe production' : '']).includes(q))
           pages.push(link('tools/' + id, icon('Calculator') + name))
       chapters.forEach((chapter, i) => {
-        if ([chapter.title, ...chapter.tasks.map((t) => t[2])].join(' ').toLowerCase().includes(q))
+        if (searchable([chapter.title, ...chapter.tasks.map((t) => t[2])]).includes(q))
           pages.push(link('checklist/' + (i + 1), icon('ListChecks') + chapter.title))
       })
     }
     let books = guides
-      .filter((c) => [...topics[c.n], c.title, c.md].join(' ').toLowerCase().includes(q))
+      .filter((c) =>
+        (
+          searchable([...topics[c.n], c.title]) +
+          ' ' +
+          c.md.toLowerCase() +
+          ' ' +
+          c.languages.get('en').md.toLowerCase()
+        ).includes(q)
+      )
       .sort((a, b) => Number(b.title.toLowerCase().includes(q)) - Number(a.title.toLowerCase().includes(q)))
       .map((c) => link('guide/' + c.n, icon('BookOpen') + esc(topics[c.n][0])))
     const rookieHits = q
@@ -1346,7 +1355,10 @@ function economy() {
     bind('replaceFleet', () => {
       const chosen = companies.filter((_, i) => $('inc' + i).checked)
       if (!chosen.length) return notify('Choose at least one company.')
-      if (fleet.length && !confirm('Replace the saved fleet on this device with these selected companies?'))
+      if (
+        fleet.length &&
+        !confirm(t('Replace the saved fleet on this device with these selected companies?'))
+      )
         return
       fleet = chosen
       incomingCompanies = null

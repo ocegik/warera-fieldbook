@@ -21,6 +21,10 @@ You can do this entirely on GitHub.
 
 The reader discovers translated files at build time. No registration or code edits are needed. The language selector appears beside **Written guide** when a second language is available. A merged translation appears on the live site after the next deployment.
 
+## Improve an interface translation
+
+The [interface catalogs](src/i18n/) use English messages as keys. Update the translated value, keeping all placeholders such as `{0}` and `{item}`. For a new message, include the same key in es.json, fr.json and de.json. Use plain text without HTML. The browser tests check live switching, stored language preferences, search and calculator values.
+
 ## English guides
 
 | Chapter | English Markdown |

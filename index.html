@@ -20,6 +20,28 @@
       <button id="menu" aria-label="More pages" aria-controls="sidebar" aria-expanded="false"></button>
       <div id="sidebar"><nav aria-label="All pages"></nav></div>
       <button id="lookup" aria-label="Search ocegik.warera.tools"></button>
+      <label class="languagePicker" translate="no">
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9.5" />
+          <ellipse cx="12" cy="12" rx="4" ry="9.5" />
+          <path d="M2.5 12h19" />
+        </svg>
+        <span aria-hidden="true">EN</span>
+        <select id="siteLanguage" aria-label="Language">
+          <option value="en" lang="en">English</option>
+          <option value="es" lang="es">Español</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="de" lang="de">Deutsch</option>
+        </select>
+      </label>
       <button id="account" aria-haspopup="dialog" aria-label="Save player"></button>
       <a class="playGame" href="https://app.warera.io/" target="_blank" rel="noopener noreferrer"
         >Open WarEra <i data-lucide="arrow-up-right"></i
@@ -43,6 +65,7 @@
     </footer>
     <dialog id="dialog"></dialog>
     <div id="toast" role="status" hidden></div>
+    <script type="module" src="/src/i18n/site.js"></script>
     <script type="module" src="/src/app.js"></script>
   </body>
 </html>

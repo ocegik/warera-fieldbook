@@ -1,3 +1,4 @@
+import { t } from '../i18n/messages.js'
 import { companyPicker } from '../planner/companies.js'
 import { production, quote, incomeFromWork } from './pricing.js'
 import {
@@ -757,7 +758,7 @@ export function combat(ctx) {
     const level = ctx.exampleLevel
     if (
       !edited ||
-      confirm('Load the level ' + level + ' example? This replaces unsaved simulator changes.')
+      confirm(t('Load the level ' + level + ' example? This replaces unsaved simulator changes.'))
     ) {
       build = { ...example(level), capped: true }
       edited = true

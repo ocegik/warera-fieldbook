@@ -6,7 +6,9 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('/src/guides/') && id.includes('.md?')) return 'guide-text'
+          const edition = id.match(/\/src\/guides\/([\w-]+)\/\d+\.md/)
+          if (edition && edition[1] !== 'en') return 'guides-' + edition[1]
+          if (edition) return 'guide-text'
           if (id.endsWith('/src/data/trades.json')) return 'gear-trades'
         }
       }

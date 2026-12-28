@@ -8,7 +8,9 @@ An independent community handbook for WarEra players. Learn the game through 34 
 
 You can contribute a single chapter from your browser. Pick a file from the [English guides](src/guides/en/), copy it into a folder for your language and open a pull request. For example, a French translation of [Your first session](src/guides/en/9.md) belongs in `src/guides/fr/9.md`.
 
-The reader offers a language menu on chapters with translations. It remembers the choice on this device and uses English when a translation is missing. This covers the written guides. Menus, screenshots, walkthroughs and calculators are still in English.
+Use the language menu in the header to switch between English, Spanish, French and German. It updates the interface and selects the matching edition of all 34 guides. The reader also lets you choose a different language for written chapters. Both choices are saved on the device. Missing translations fall back to English. The original game captures and live player content remain unchanged.
+
+The new translations are machine-assisted and partially reviewed. Please report unclear game terminology or edit the chapter directly. Interface messages live in [src/i18n](src/i18n/). The translation pass used local Argos Translate models, including OPUS-MT by Jörg Tiedemann and Santhosh Thottingal. No player data or API keys are sent to a translation service. Run the language checks with the other Chrome tests using `npm run test:browser`.
 
 [How to contribute](CONTRIBUTING.md) · [Browse open translations](https://github.com/ocegik/warera-fieldbook/issues?q=is%3Aissue%20is%3Aopen%20label%3Atranslation) · [Run locally](#start-locally) · [API and methods](API-AND-METHODS.md)
 
